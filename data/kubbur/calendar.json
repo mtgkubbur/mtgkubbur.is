@@ -827,7 +827,15 @@
     "date": "2026-12-03",
     "cube": "Vintage Cube",
     "cube_slug": "vintage-cube",
-    "host": null,
+    "host": "Tommi",
+    "players": 7,
+    "link": null
+  },
+  {
+    "date": "2026-12-10",
+    "cube": "Bygone Basics",
+    "cube_slug": "bygone-basics",
+    "host": "Aron Elvar",
     "players": null,
     "link": null
   },
