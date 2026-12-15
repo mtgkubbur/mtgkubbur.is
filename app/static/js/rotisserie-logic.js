@@ -105,3 +105,51 @@ export function takenBy(draft, card) {
     .map((e) => ({ player: e.player, round: e.round, local: Boolean(e.local) }))
     .reverse();
 }
+
+// ── Combos ──
+// A combo is a list of pieces; each piece is satisfied by any one of its cards
+// ({label, any: [names]}). Every card is either still available or in a pool,
+// so a combo's state follows from the picks alone:
+//   complete  one player holds every piece
+//   partial   a player holds a key piece and can still get the rest
+//   open      nobody is on it and every piece is still available
+//   closed    otherwise (some piece is gone to players who cannot finish it)
+// A "key" piece is one with the fewest alternatives (usually a single named
+// card). Holding one of seventeen free artifacts does not put a player "on" a
+// combo; holding Displacer Kitten does.
+
+export function comboStatus(draft, combo) {
+  const open = new Set(draft.remaining);
+  const owner = new Map();
+  for (const player of draft.players) {
+    for (const card of draft.pools[player] || []) if (!owner.has(card)) owner.set(card, player);
+  }
+  const pieces = combo.pieces.map((piece) => ({
+    label: piece.label || "",
+    cards: piece.any.map((name) => ({ name, by: open.has(name) ? null : owner.get(name) || null })),
+  }));
+  const smallest = Math.min(...pieces.map((p) => p.cards.length));
+  const isKey = (p) => p.cards.length === smallest;
+
+  const players = [];
+  for (const player of draft.players) {
+    const have = pieces.map((p) => p.cards.filter((c) => c.by === player).map((c) => c.name));
+    if (!pieces.some((p, i) => isKey(p) && have[i].length > 0)) continue;
+    const need = pieces
+      .map((p, i) => ({ label: p.label || p.cards[0].name, open: p.cards.filter((c) => c.by === null).map((c) => c.name), i }))
+      .filter((n) => have[n.i].length === 0);
+    players.push({
+      player,
+      have: have.flat(),
+      need: need.map(({ label, open: left }) => ({ label, open: left })),
+      complete: need.length === 0,
+      blocked: need.some((n) => n.open.length === 0),
+    });
+  }
+
+  let status = "closed";
+  if (players.some((p) => p.complete)) status = "complete";
+  else if (players.some((p) => !p.blocked)) status = "partial";
+  else if (pieces.every((p) => p.cards.some((c) => c.by === null))) status = "open";
+  return { status, pieces, players };
+}

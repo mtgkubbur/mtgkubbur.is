@@ -332,3 +332,110 @@ def test_elo_file_covers_the_cube_except_custom_cards():
 def test_page_links_the_elo_file_only_where_it_exists():
     assert "rotisserie_jol_elo.json?v=" in client.get("/rotisserie/jol").text
     assert 'data-rot-elo=""' in client.get("/rotisserie").text
+
+
+# ── role tags and combos ──
+
+ROLES = MODEL.parent / "rotisserie_jol_roles.json"
+COMBOS = MODEL.parent / "rotisserie_jol_combos.json"
+
+
+def cube_names() -> set[str]:
+    state = json.loads(STATE.read_text(encoding="utf-8"))
+    return set(state["remaining"]) | {c for pool in state["pools"].values() for c in pool}
+
+
+def test_role_file_uses_known_roles_and_cube_cards():
+    data = json.loads(ROLES.read_text(encoding="utf-8"))
+    keys = [r["key"] for r in data["roles"]]
+    assert len(keys) == len(set(keys)) and all(r["label"] for r in data["roles"])
+    assert set(data["cards"]) <= cube_names()
+    for name, roles in data["cards"].items():
+        assert roles and set(roles) <= set(keys), name
+    # Every role is worth a menu entry.
+    used = {r for roles in data["cards"].values() for r in roles}
+    assert used == set(keys)
+    assert "counter" in data["cards"]["Force of Will"]
+    assert "reanimation" in data["cards"]["Reanimate"]
+
+
+def test_combo_file_names_only_cube_cards():
+    combos = json.loads(COMBOS.read_text(encoding="utf-8"))
+    cube = cube_names()
+    ids = [c["id"] for c in combos]
+    assert len(ids) == len(set(ids))
+    for combo in combos:
+        assert combo["name"] and combo["what"] and len(combo["pieces"]) >= 2, combo["id"]
+        for piece in combo["pieces"]:
+            assert piece["any"] and set(piece["any"]) <= cube, (combo["id"], set(piece["any"]) - cube)
+            assert len(piece["any"]) == len(set(piece["any"])), combo["id"]
+            assert len(piece["any"]) == 1 or piece["label"], combo["id"]
+
+
+def test_page_links_roles_and_combos_only_where_they_exist():
+    jol, meta = client.get("/rotisserie/jol").text, client.get("/rotisserie").text
+    for token in (
+        "rotisserie_jol_roles.json?v=",
+        "rotisserie_jol_combos.json?v=",
+        'id="rot-role-filter"',
+        'id="rot-combos"',
+    ):
+        assert token in jol, token
+    for token in ('id="rot-role-filter"', 'id="rot-combos"'):
+        assert token not in meta, token
+
+
+COMBO = {
+    "id": "x",
+    "name": "X",
+    "what": "",
+    "pieces": [
+        {"label": "", "any": ["Card 300"]},
+        {"label": "Mana", "any": ["Card 301", "Card 302"]},
+        {"label": "Fodder", "any": ["Card 310", "Card 311", "Card 312", "Card 313", "Card 314"]},
+    ],
+}
+
+
+def combo_state(picks: dict[str, list[str]]) -> dict:
+    """comboStatus for COMBO after the given players took the given cards."""
+    p = payload(0)
+    for player, taken in picks.items():
+        for card in taken:
+            p["pools"][player].append(card)
+            p["remaining"].remove(card)
+    script = LOGIC + (
+        "const s = L.comboStatus(IN.p, IN.combo);"
+        "const who = s.players.map(x => [x.player, x.have, x.need.map(n => n.open.length), x.blocked]);"
+        "console.log(JSON.stringify({status: s.status, players: who}))"
+    )
+    return node(script, {"p": p, "combo": COMBO})
+
+
+@needs_node
+def test_combo_is_open_until_someone_holds_a_key_piece():
+    assert combo_state({}) == {"status": "open", "players": []}
+    # One of five fodder cards is not a key piece: nobody is "on" the combo.
+    assert combo_state({"A": ["Card 310"]}) == {"status": "open", "players": []}
+
+
+@needs_node
+def test_combo_is_partial_for_the_holder_of_a_key_piece():
+    got = combo_state({"B": ["Card 300"], "A": ["Card 301"]})
+    assert got["status"] == "partial"
+    # B has the single piece and still has one mana card and five fodder cards to choose from.
+    # A holds one of two mana cards, which is not a key piece: A is not listed.
+    assert got["players"] == [["B", ["Card 300"], [1, 5], False]]
+
+
+@needs_node
+def test_combo_closes_when_the_last_alternative_goes_elsewhere():
+    got = combo_state({"B": ["Card 300"], "A": ["Card 301"], "C": ["Card 302"]})
+    assert got == {"status": "closed", "players": [["B", ["Card 300"], [0, 5], True]]}
+
+
+@needs_node
+def test_combo_is_complete_when_one_player_holds_every_piece():
+    got = combo_state({"B": ["Card 300", "Card 302", "Card 314"]})
+    assert got["status"] == "complete"
+    assert got["players"] == [["B", ["Card 300", "Card 302", "Card 314"], [], False]]

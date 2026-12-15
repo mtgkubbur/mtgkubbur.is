@@ -1,0 +1,1025 @@
+[
+ {
+  "id": "breach_freeze",
+  "name": "Breach + Brain Freeze",
+  "what": "Óendanlegt storm: millar andstæðinginn út.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Underworld Breach"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Brain Freeze"
+    ]
+   },
+   {
+    "label": "Frítt mana",
+    "any": [
+     "Lion's Eye Diamond",
+     "Black Lotus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "breach_high_tide",
+  "name": "Breach + High Tide + Frantic Search",
+  "what": "Óendanlegt mana og storm með Brain Freeze.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Underworld Breach"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Frantic Search"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "High Tide"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Brain Freeze"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "breach_wheel",
+  "name": "Breach + Wheel of Fortune",
+  "what": "Wheel aftur og aftur úr graveyard.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Underworld Breach"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Wheel of Fortune"
+    ]
+   },
+   {
+    "label": "Mana",
+    "any": [
+     "Lion's Eye Diamond",
+     "Black Lotus",
+     "Hullbreacher"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kitten_teferi",
+  "name": "Displacer Kitten + Teferi, Time Raveler",
+  "what": "Lúppa með ókeypis artifact: dregur allt library.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Displacer Kitten"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Teferi, Time Raveler"
+    ]
+   },
+   {
+    "label": "Ókeypis artifact",
+    "any": [
+     "Sol Ring",
+     "Mana Vault",
+     "Mana Crypt",
+     "Grim Monolith",
+     "Basalt Monolith",
+     "Pentad Prism",
+     "Mox Opal",
+     "Mox Pearl",
+     "Mox Sapphire",
+     "Mox Jet",
+     "Mox Ruby",
+     "Mox Emerald",
+     "Black Lotus",
+     "Lotus Petal",
+     "Lion's Eye Diamond",
+     "Mishra's Bauble",
+     "Urza's Bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kitten_lurrus",
+  "name": "Displacer Kitten + Lurrus",
+  "what": "Lúppa með ókeypis artifact úr graveyard.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Displacer Kitten"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Lurrus of the Dream-Den"
+    ]
+   },
+   {
+    "label": "Ókeypis artifact",
+    "any": [
+     "Lotus Petal",
+     "Lion's Eye Diamond",
+     "Black Lotus",
+     "Mishra's Bauble",
+     "Urza's Bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kitten_emry",
+  "name": "Displacer Kitten + Emry",
+  "what": "Lúppa með ókeypis artifact og Lightning Greaves.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Displacer Kitten"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Emry, Lurker of the Loch"
+    ]
+   },
+   {
+    "label": "Ókeypis artifact",
+    "any": [
+     "Lotus Petal",
+     "Lion's Eye Diamond",
+     "Black Lotus",
+     "Mishra's Bauble",
+     "Urza's Bauble"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Lightning Greaves"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kitten_top",
+  "name": "Displacer Kitten + Top + Geist",
+  "what": "Dregur library með Sensei's Divining Top.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Displacer Kitten"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Sensei's Divining Top"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Geist of Saint Thalia"
+    ]
+   },
+   {
+    "label": "Blink target",
+    "any": [
+     "The One Ring",
+     "Narset, Parter of Veils"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "emry_engine",
+  "name": "Emry + Paradox Engine",
+  "what": "Óendanlegt colourless mana og storm með Sol Ring og bauble.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Emry, Lurker of the Loch"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Paradox Engine"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Sol Ring"
+    ]
+   },
+   {
+    "label": "Bauble",
+    "any": [
+     "Mishra's Bauble",
+     "Urza's Bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gadgeteer_monolith",
+  "name": "Forensic Gadgeteer + Basalt Monolith",
+  "what": "Óendanlegt mana.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Forensic Gadgeteer"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Basalt Monolith"
+    ]
+   },
+   {
+    "label": "Mana sink",
+    "any": [
+     "Walking Ballista",
+     "Retrofitter Foundry",
+     "Urza, Lord High Artificer"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "citadel_top",
+  "name": "Bolas's Citadel + Top",
+  "what": "Spilar allt library af toppnum.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Bolas's Citadel"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Sensei's Divining Top"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Aetherflux Reservoir"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "outcome",
+  "name": "Paradoxical Outcome",
+  "what": "Tekur upp ókeypis artifacts og dregur fyrir hvern.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Paradoxical Outcome"
+    ]
+   },
+   {
+    "label": "Mana",
+    "any": [
+     "Tolarian Academy",
+     "Urza, Lord High Artificer"
+    ]
+   },
+   {
+    "label": "Ókeypis artifact",
+    "any": [
+     "Black Lotus",
+     "Lotus Petal",
+     "Mox Sapphire",
+     "Mox Jet",
+     "Mox Pearl",
+     "Mox Ruby",
+     "Mox Emerald",
+     "Mox Opal",
+     "Mana Crypt",
+     "Mishra's Bauble",
+     "Urza's Bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tinker",
+  "name": "Tinker",
+  "what": "Sækir artifact-bombu beint í play.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Tinker"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Blightsteel Colossus",
+     "Portal to Phyrexia",
+     "Myr Battlesphere",
+     "Kaldra Compleat",
+     "Coveted Jewel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "channel",
+  "name": "Channel",
+  "what": "Borgar líf fyrir colourless bombu á turn 1 eða 2.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Channel"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Blightsteel Colossus",
+     "Portal to Phyrexia",
+     "Kaldra Compleat",
+     "Ugin, Eye of the Storms",
+     "Myr Battlesphere",
+     "Emrakul, the Aeons Torn"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sneak_attack",
+  "name": "Sneak Attack",
+  "what": "Setur risa í play með haste fyrir eitt rautt mana.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Sneak Attack"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Emrakul, the Aeons Torn",
+     "Worldspine Wurm",
+     "Blightsteel Colossus",
+     "Griselbrand",
+     "Atraxa, Grand Unifier",
+     "Archon of Cruelty",
+     "Woodfall Primus",
+     "Vaultborn Tyrant",
+     "Etali, Primal Conqueror",
+     "Craterhoof Behemoth"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "show_and_tell",
+  "name": "Show and Tell",
+  "what": "Setur creature eða artifact úr hendi beint í play.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Show and Tell"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Emrakul, the Aeons Torn",
+     "Worldspine Wurm",
+     "Blightsteel Colossus",
+     "Griselbrand",
+     "Atraxa, Grand Unifier",
+     "Archon of Cruelty",
+     "Woodfall Primus",
+     "Vaultborn Tyrant",
+     "Etali, Primal Conqueror",
+     "Craterhoof Behemoth",
+     "Portal to Phyrexia",
+     "Memnarch, the Warden",
+     "Deep Space 9"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "through_the_breach",
+  "name": "Through the Breach",
+  "what": "Setur risa í play með haste í eina árás.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Through the Breach"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Emrakul, the Aeons Torn",
+     "Worldspine Wurm",
+     "Blightsteel Colossus",
+     "Griselbrand",
+     "Atraxa, Grand Unifier",
+     "Archon of Cruelty"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "oath",
+  "name": "Oath of Druids",
+  "what": "Flippar risa í play ef andstæðingurinn á fleiri creatures.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Oath of Druids"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Emrakul, the Aeons Torn",
+     "Worldspine Wurm",
+     "Griselbrand",
+     "Atraxa, Grand Unifier",
+     "Blightsteel Colossus",
+     "Archon of Cruelty",
+     "Woodfall Primus",
+     "Vaultborn Tyrant"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "natural_order",
+  "name": "Natural Order",
+  "what": "Fórnar grænni creature fyrir grænan risa.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Natural Order"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Vaultborn Tyrant",
+     "Woodfall Primus",
+     "Worldspine Wurm",
+     "Craterhoof Behemoth",
+     "Old One Eye",
+     "Atraxa, Grand Unifier"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reanimator",
+  "name": "Entomb + reanimation",
+  "what": "Risi í graveyard og beint í play á turn 1 til 3.",
+  "pieces": [
+   {
+    "label": "Enabler",
+    "any": [
+     "Entomb",
+     "Bazaar of Baghdad"
+    ]
+   },
+   {
+    "label": "Reanimation",
+    "any": [
+     "Reanimate",
+     "Animate Dead",
+     "Life // Death",
+     "Shallow Grave",
+     "Necromancy"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Griselbrand",
+     "Archon of Cruelty",
+     "Atraxa, Grand Unifier"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grief",
+  "name": "Grief + reanimation",
+  "what": "Evoke Grief og reanimate: tvö spil úr hendi og 3/2 menace.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Grief"
+    ]
+   },
+   {
+    "label": "Reanimation",
+    "any": [
+     "Reanimate",
+     "Animate Dead",
+     "Life // Death",
+     "Shallow Grave",
+     "Necromancy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nightmare",
+  "name": "Recurring Nightmare",
+  "what": "Skiptir creature út fyrir ETB-creature úr graveyard, aftur og aftur.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Recurring Nightmare"
+    ]
+   },
+   {
+    "label": "ETB creature",
+    "any": [
+     "Archon of Cruelty",
+     "Grief",
+     "Atraxa, Grand Unifier",
+     "Metamorphosis Fanatic",
+     "Fury",
+     "Orcish Bowmasters"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sheoldred_griselbrand",
+  "name": "Sheoldred + Griselbrand",
+  "what": "Draw 7 fyrir 7 líf gefur 14 líf til baka.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Sheoldred, the Apocalypse"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Griselbrand"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wheel_lock",
+  "name": "Wheel + draw lock",
+  "what": "Þú dregur sjö, andstæðingurinn í mesta lagi eitt spil.",
+  "pieces": [
+   {
+    "label": "Lock",
+    "any": [
+     "Narset, Parter of Veils",
+     "Hullbreacher",
+     "Leovold, Emissary of Trest"
+    ]
+   },
+   {
+    "label": "Wheel",
+    "any": [
+     "Timetwister",
+     "Time Spiral",
+     "Echo of Eons"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wheel_punish",
+  "name": "Wheel + draw punisher",
+  "what": "Andstæðingurinn dregur sjö og er refsað fyrir hvert spil.",
+  "pieces": [
+   {
+    "label": "Punisher",
+    "any": [
+     "Orcish Bowmasters",
+     "Sheoldred, the Apocalypse"
+    ]
+   },
+   {
+    "label": "Wheel",
+    "any": [
+     "Timetwister",
+     "Echo of Eons",
+     "Time Spiral",
+     "Memory Jar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "power_recast",
+  "name": "Time Walk / Ancestral aftur",
+  "what": "Spilar power-spell aftur úr graveyard.",
+  "pieces": [
+   {
+    "label": "Recursion",
+    "any": [
+     "Snapcaster Mage",
+     "Stingcaster Mage",
+     "Flashback",
+     "Bilbo, Thief in the Night",
+     "Jace, Vryn's Prodigy",
+     "Tamiyo, Inquisitive Student"
+    ]
+   },
+   {
+    "label": "Power",
+    "any": [
+     "Ancestral Recall",
+     "Time Walk"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grist_cauldron",
+  "name": "Grist + Soul Cauldron + Railway Brawler",
+  "what": "Óendanlega mörg insects.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Grist, the Hunger Tide"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Agatha's Soul Cauldron"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Railway Brawler"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bombardment_primus",
+  "name": "Bombardment + Brawler + Woodfall Primus",
+  "what": "Óendanleg fórn: eyðir öllum noncreature permanents og skaðar.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Goblin Bombardment"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Railway Brawler"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Woodfall Primus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fastbond_orb",
+  "name": "Fastbond + Crucible + Zuran Orb",
+  "what": "Óendanlegt landfall og líf.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Fastbond"
+    ]
+   },
+   {
+    "label": "Lands úr graveyard",
+    "any": [
+     "Crucible of Worlds",
+     "Icetill Explorer"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Zuran Orb"
+    ]
+   },
+   {
+    "label": "Payoff",
+    "any": [
+     "Titania, Protector of Argoth",
+     "Baloth Prime"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "strip_lock",
+  "name": "Strip Mine lock",
+  "what": "Eyðir landi andstæðingsins í hverri umferð.",
+  "pieces": [
+   {
+    "label": "Recursion",
+    "any": [
+     "Crucible of Worlds",
+     "Icetill Explorer",
+     "Wrenn and Six"
+    ]
+   },
+   {
+    "label": "Land destruction",
+    "any": [
+     "Strip Mine",
+     "Wasteland"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "titania",
+  "name": "Titania + fetchlands",
+  "what": "5/3 elemental fyrir hvert land sem fer í graveyard.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Titania, Protector of Argoth"
+    ]
+   },
+   {
+    "label": "Recursion",
+    "any": [
+     "Crucible of Worlds",
+     "Icetill Explorer",
+     "Wrenn and Six"
+    ]
+   },
+   {
+    "label": "Land",
+    "any": [
+     "Wooded Foothills",
+     "Bloodstained Mire",
+     "Arid Mesa",
+     "Scalding Tarn",
+     "Misty Rainforest",
+     "Verdant Catacombs",
+     "Windswept Heath",
+     "Prismatic Vista",
+     "Fabled Passage",
+     "Strip Mine",
+     "Wasteland"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gravecrawler",
+  "name": "Gravecrawler + Warren Soultrader",
+  "what": "Óendanleg fórn með öðrum zombie-lausum payoff.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Gravecrawler"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Warren Soultrader"
+    ]
+   },
+   {
+    "label": "Payoff",
+    "any": [
+     "Sephiroth, Fabled SOLDIER",
+     "Mayhem Devil",
+     "Aetherflux Reservoir"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "smog",
+  "name": "Chain of Smog + Witherbloom Apprentice",
+  "what": "Óendanlegt drain: drepur á staðnum.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Chain of Smog"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Witherbloom Apprentice"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stoneforge",
+  "name": "Stoneforge Mystic",
+  "what": "Sækir equipment og setur það í play fyrir tvö mana.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Stoneforge Mystic"
+    ]
+   },
+   {
+    "label": "Equipment",
+    "any": [
+     "Batterskull",
+     "Kaldra Compleat",
+     "Umezawa's Jitte",
+     "Embercleave"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "skullclamp",
+  "name": "Skullclamp + tokens",
+  "what": "Hver 1/1 token verður að tveimur spilum.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Skullclamp"
+    ]
+   },
+   {
+    "label": "Token maker",
+    "any": [
+     "Voice of Victory",
+     "Adeline, Resplendent Cathar",
+     "Elspeth, Storm Slayer",
+     "Ocelot Pride",
+     "Seasoned Pyromancer",
+     "Lingering Souls",
+     "Retrofitter Foundry",
+     "Monastery Mentor",
+     "Grist, the Hunger Tide",
+     "Pest Infestation",
+     "Orcish Bowmasters",
+     "Malevolent Rumble",
+     "Springheart Nantuko",
+     "Myr Battlesphere",
+     "Daretti, Ingenious Iconoclast"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "survival",
+  "name": "Survival of the Fittest + reanimation",
+  "what": "Sækir risa, hendir honum í graveyard og reanimate-ar hann.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Survival of the Fittest"
+    ]
+   },
+   {
+    "label": "Reanimation",
+    "any": [
+     "Reanimate",
+     "Animate Dead",
+     "Necromancy",
+     "Life // Death",
+     "Recurring Nightmare"
+    ]
+   },
+   {
+    "label": "Target",
+    "any": [
+     "Griselbrand",
+     "Archon of Cruelty",
+     "Atraxa, Grand Unifier"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ephemerate",
+  "name": "Ephemerate + evoke",
+  "what": "Evoke frítt og blink: creature-ið verður eftir og ETB gerist tvisvar.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Ephemerate"
+    ]
+   },
+   {
+    "label": "Elemental",
+    "any": [
+     "Grief",
+     "Solitude",
+     "Fury"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "balance_orb",
+  "name": "Balance + Zuran Orb",
+  "what": "Fórnar öllum löndum og Balance tekur lönd andstæðingsins líka.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Balance"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Zuran Orb"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nadu_greaves",
+  "name": "Nadu + Lightning Greaves",
+  "what": "Equip {0} aftur og aftur: tvö spil eða lönd fyrir hvert creature í hverri umferð.",
+  "pieces": [
+   {
+    "label": "",
+    "any": [
+     "Nadu, Winged Wisdom"
+    ]
+   },
+   {
+    "label": "",
+    "any": [
+     "Lightning Greaves"
+    ]
+   }
+  ]
+ }
+]

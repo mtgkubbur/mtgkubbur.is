@@ -3,13 +3,15 @@
 // pick log. Picks the visitor adds by hand between sheet syncs are laid over
 // the published state (rotisserie-logic.js); the opt-in bot panel loads its
 // model only when switched on (rotisserie-bots.js).
-import { applyLocal, groupQueue, takenBy, turnInfo, upcoming } from "./rotisserie-logic.js?v=1";
+import { applyLocal, comboStatus, groupQueue, takenBy, turnInfo, upcoming } from "./rotisserie-logic.js?v=3";
 
 const S = window.STR;
 const ROOT = document.querySelector(".rot-content");
 const NS = ROOT?.dataset.rotNs || "";
 const BOTS_URL = ROOT?.dataset.rotBots || "";
 const ELO_URL = ROOT?.dataset.rotElo || "";
+const ROLES_URL = ROOT?.dataset.rotRoles || "";
+const COMBOS_URL = ROOT?.dataset.rotCombos || "";
 
 // localStorage can throw (private mode, blocked storage); the page works
 // without it, it just forgets.
@@ -42,6 +44,8 @@ const els = {
   me: document.getElementById("rot-me"),
   local: document.getElementById("rot-local"),
   bots: document.getElementById("rot-bots"),
+  roleFilter: document.getElementById("rot-role-filter"),
+  combos: document.getElementById("rot-combos"),
   pools: document.getElementById("rot-pools"),
   poolOrder: document.getElementById("rot-pool-order"),
   remaining: document.getElementById("rot-remaining"),
@@ -63,6 +67,8 @@ let me = "";
 let cards = {};
 let fetchedAt = 0;
 let elo = null; // card name -> Cube Cobra Elo, when the draft has that file
+let roles = null; // {roles: [{key, label}], cards: {name: [keys]}}, when the draft has that file
+let combos = null; // [{id, name, what, pieces: [{label, any: [names]}]}], likewise
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -362,6 +368,8 @@ function initSeatAndLocal() {
     me = ev.target.value;
     store.set(ME_KEY, me || null);
     renderMe();
+    renderRemaining();
+    renderCombos();
     renderBots();
   });
   els.local.addEventListener("submit", (ev) => {
@@ -474,7 +482,7 @@ function initLightbox() {
 }
 
 // ── 3. Remaining pool browser ──
-const filters = { text: "", colours: new Set(), cmc: new Set(), type: "" };
+const filters = { text: "", colours: new Set(), cmc: new Set(), type: "", role: "" };
 
 // Two sorts depend on data that may not be there: Elo needs the draft's Elo
 // file, and "what the bots would take for this pool" needs the bot panel on
@@ -515,11 +523,28 @@ function matchesFilters({ name, card }) {
   if (filters.colours.size > 0 && !filters.colours.has(colourGroup(card))) return false;
   if (filters.cmc.size > 0 && !filters.cmc.has(cmcBucket(card))) return false;
   if (filters.type && primaryType(card) !== filters.type) return false;
+  if (filters.role && !hasRole(name, filters.role)) return false;
   return true;
 }
 
+// Roles say what a card does (counterspell, tutor, reanimation…), from a small
+// per-draft file. A card can have several. They are a way to find
+// alternatives, not a rating: nothing here says which card is better.
+const hasRole = (name, role) => Boolean(roles?.cards?.[name]?.includes(role));
+
+function roleCountLine() {
+  if (!filters.role || !roles) return "";
+  const label = roles.roles.find((r) => r.key === filters.role)?.label || filters.role;
+  const open = draft.remaining.filter((n) => hasRole(n, filters.role)).length;
+  const mine = me ? (draft.pools[me] || []).filter((n) => hasRole(n, filters.role)).length : 0;
+  const counts = me
+    ? fill(S.rotisserie_role_count_me, { mine, open })
+    : fill(S.rotisserie_role_count, { open });
+  return `<p class="rot-role-count"><b>${esc(label)}</b> · ${esc(counts)}</p>`;
+}
+
 function filtersActive() {
-  return Boolean(filters.text || filters.colours.size || filters.cmc.size || filters.type);
+  return Boolean(filters.text || filters.colours.size || filters.cmc.size || filters.type || filters.role);
 }
 
 function clearFilters() {
@@ -527,8 +552,10 @@ function clearFilters() {
   filters.colours.clear();
   filters.cmc.clear();
   filters.type = "";
+  filters.role = "";
   els.search.value = "";
   els.typeFilter.value = "";
+  if (els.roleFilter) els.roleFilter.value = "";
   for (const btn of document.querySelectorAll(".rot-colour-btn, .rot-cmc-btn")) {
     btn.setAttribute("aria-pressed", "false");
   }
@@ -584,6 +611,20 @@ function buildFilterControls() {
     renderRemaining(true);
   });
 
+  if (els.roleFilter) {
+    if (roles) {
+      els.roleFilter.innerHTML =
+        `<option value="">${esc(S.rotisserie_role_all)}</option>` +
+        roles.roles.map((r) => `<option value="${esc(r.key)}">${esc(r.label)}</option>`).join("");
+      els.roleFilter.addEventListener("change", () => {
+        filters.role = els.roleFilter.value;
+        renderRemaining(true);
+      });
+    } else {
+      els.roleFilter.hidden = true;
+    }
+  }
+
   els.sort.addEventListener("change", () => {
     remainingSort = els.sort.value;
     renderRemaining(true);
@@ -615,6 +656,7 @@ function renderRemaining(forceOpen = false) {
 
   const summary = `${shown.length} / ${entries.length} ${esc(S.rotisserie_cards_count)}`;
   const body =
+    roleCountLine() +
     takenLines() +
     (shown.length === 0
       ? `<p class="empty-state">${esc(S.rotisserie_no_matches)}</p>`
@@ -663,6 +705,107 @@ function renderLog() {
       </li>`,
     )
     .join("")}</ul>`;
+}
+
+// ── 4b. Combos ──
+// Well-known combinations in this cube, with which pieces are still available.
+// Public information only (what the cards do together and who holds what);
+// the state of each comes from comboStatus in rotisserie-logic.js.
+const COMBO_THUMBS = 6;
+const COMBO_ORDER = { partial: 0, open: 1, complete: 2, closed: 3 };
+let comboFilter = "all";
+
+function comboPiece(piece, index) {
+  // Held cards first is wrong for scanning what is left: available first.
+  const sorted = piece.cards.slice().sort((a, b) => (a.by === null ? 0 : 1) - (b.by === null ? 0 : 1));
+  const thumbs = sorted
+    .slice(0, COMBO_THUMBS)
+    .map((c) => {
+      const card = cards[c.name];
+      const label = c.by ? `${card?.name || c.name} — ${c.by}` : card?.name || c.name;
+      const state = c.by ? (c.by === me ? " is-mine" : " is-gone") : "";
+      return card?.img_small
+        ? `<img class="rot-card rot-bot-thumb${state}" loading="lazy" src="${esc(card.img_small)}"
+             data-full="${esc(card.img_normal || "")}" alt="${esc(label)}" title="${esc(label)}" tabindex="0" role="button" />`
+        : `<span class="rot-combo-name${state}">${esc(label)}</span>`;
+    })
+    .join("");
+  const more = sorted.length > COMBO_THUMBS ? `<span class="rot-combo-more">+${sorted.length - COMBO_THUMBS}</span>` : "";
+  const open = piece.cards.filter((c) => c.by === null).length;
+  const label = piece.cards.length > 1 ? `<em>${esc(piece.label)} ${open}/${piece.cards.length}</em>` : "";
+  const plus = index > 0 ? '<span class="rot-combo-plus">+</span>' : "";
+  return `<span class="rot-combo-step">${plus}<span class="rot-combo-piece">${label}${thumbs}${more}</span></span>`;
+}
+
+function comboWho(state) {
+  return state.players
+    .map((p) => {
+      const need = p.need
+        .map((n) => `${esc(n.label)}${n.open.length === 0 ? ` (${esc(S.rotisserie_combo_none_left)})` : ""}`)
+        .join(", ");
+      const tail = p.need.length > 0 ? ` · ${esc(S.rotisserie_combo_needs)} ${need}` : "";
+      return `<li>${esc(fill(S.rotisserie_combo_has, { who: p.player }))} ${esc(p.have.join(", "))}${tail}</li>`;
+    })
+    .join("");
+}
+
+function renderCombos() {
+  if (!els.combos) return;
+  if (!combos) {
+    els.combos.closest("section").hidden = true;
+    return;
+  }
+  const rows = combos
+    .map((combo) => ({ combo, state: comboStatus(draft, combo) }))
+    .filter(({ state }) => {
+      if (comboFilter === "mine") return state.players.some((p) => p.player === me);
+      if (comboFilter === "live") return state.status === "open" || state.status === "partial";
+      return true;
+    })
+    .sort((a, b) => COMBO_ORDER[a.state.status] - COMBO_ORDER[b.state.status]);
+
+  const options = [
+    ["all", S.rotisserie_combos_all],
+    ["live", S.rotisserie_combos_live],
+    ...(me ? [["mine", S.rotisserie_combos_mine]] : []),
+  ];
+  if (!options.some(([key]) => key === comboFilter)) comboFilter = "all";
+  const wasOpen = els.combos.querySelector("details")?.open ? " open" : "";
+
+  const items = rows
+    .map(({ combo, state }) => {
+      const who = comboWho(state);
+      return `<li class="rot-combo is-${state.status}">
+          <div class="rot-combo-head">
+            <b>${esc(combo.name)}</b>
+            <span class="rot-combo-status">${esc(S[`rotisserie_combo_${state.status}`])}</span>
+          </div>
+          <p class="rot-help">${esc(combo.what)}</p>
+          <div class="rot-combo-pieces">${state.pieces.map(comboPiece).join("")}</div>
+          ${who ? `<ul class="rot-combo-who">${who}</ul>` : ""}
+        </li>`;
+    })
+    .join("");
+
+  els.combos.innerHTML = `<details class="rot-remaining"${wasOpen}>
+      <summary>${rows.length} / ${combos.length}</summary>
+      <p class="rot-help">${esc(S.rotisserie_combos_intro)}</p>
+      <div class="rot-toolbar">
+        <select id="rot-combo-filter" class="mtg-select" aria-label="${esc(S.rotisserie_combos_title)}">
+          ${options.map(([key, label]) => `<option value="${key}"${key === comboFilter ? " selected" : ""}>${esc(label)}</option>`).join("")}
+        </select>
+      </div>
+      ${items ? `<ul class="rot-combo-list">${items}</ul>` : `<p class="empty-state">${esc(S.rotisserie_combos_empty)}</p>`}
+    </details>`;
+}
+
+function initCombos() {
+  if (!els.combos) return;
+  els.combos.addEventListener("change", (ev) => {
+    if (ev.target.id !== "rot-combo-filter") return;
+    comboFilter = ev.target.value;
+    renderCombos();
+  });
 }
 
 // ── 5. Draft bots (opt-in) ──
@@ -918,15 +1061,20 @@ async function load() {
   fetchedAt = Date.now();
 }
 
-// Optional: without it the Elo sort is simply not offered.
-async function loadElo() {
-  if (!ELO_URL) return;
+// Optional per-draft files: without one, its feature is simply not offered.
+async function optional(url) {
+  if (!url) return null;
   try {
-    const resp = await fetch(ELO_URL);
-    if (resp.ok) elo = await resp.json();
+    const resp = await fetch(url);
+    return resp.ok ? await resp.json() : null;
   } catch (err) {
     console.error(err);
+    return null;
   }
+}
+
+async function loadExtras() {
+  [elo, roles, combos] = await Promise.all([optional(ELO_URL), optional(ROLES_URL), optional(COMBOS_URL)]);
 }
 
 // Recompute the effective state from the published one plus local picks, then
@@ -945,6 +1093,7 @@ function refresh() {
   renderPools();
   renderRemaining();
   renderLog();
+  renderCombos();
   resetBotResult();
   renderBots();
 }
@@ -971,13 +1120,14 @@ async function init() {
   // doesn't match the shape the renderers need (e.g. players present but
   // pools missing) must surface the same error state, not throw past it.
   try {
-    await Promise.all([load(), loadElo()]);
+    await Promise.all([load(), loadExtras()]);
     me = store.get(ME_KEY) || "";
     local = loadLocal();
     buildPoolOrderControl();
     buildFilterControls();
     initSeatAndLocal();
     initBots();
+    initCombos();
     initLightbox();
     initRefetch();
     refresh();

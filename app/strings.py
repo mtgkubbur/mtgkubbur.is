@@ -182,6 +182,26 @@ STRINGS: dict[str, dict[str, str]] = {
         ),
         "rotisserie_bots_sim_top": "Oftast farið",
         "rotisserie_sort_elo": "Cube Cobra Elo",
+        # Role filter and combo list (public card facts, no ratings).
+        "rotisserie_role_all": "Öll hlutverk",
+        "rotisserie_role_count": "{open} laus",
+        "rotisserie_role_count_me": "{mine} hjá þér · {open} laus",
+        "rotisserie_combos_title": "Combos",
+        "rotisserie_combos_intro": (
+            "Þekktar samsetningar í kubbnum og hvaða hlutar eru enn lausir. Dofin spil eru farin; "
+            "þar sem margir kostir eru nægir einn þeirra."
+        ),
+        "rotisserie_combos_all": "Öll combo",
+        "rotisserie_combos_mine": "Þar sem ég á hluta",
+        "rotisserie_combos_live": "Opin eða í gangi",
+        "rotisserie_combos_empty": "Ekkert combo passar",
+        "rotisserie_combo_open": "Opið",
+        "rotisserie_combo_partial": "Í gangi",
+        "rotisserie_combo_complete": "Komið",
+        "rotisserie_combo_closed": "Lokað",
+        "rotisserie_combo_has": "{who} á",
+        "rotisserie_combo_needs": "vantar",
+        "rotisserie_combo_none_left": "ekkert laust",
         "rotisserie_sort_bots": "Bottar",
         "rotisserie_bots_horizon_turn": "Fram að næsta vali",
         "rotisserie_bots_horizon_n": "Næstu {n} val",

@@ -43,7 +43,8 @@ DRAFT_PAGES: dict[str, dict[str, str]] = {
 
 def _extra_url(slug: str, suffix: str) -> str:
     """An optional per-draft file from scripts/rotisserie/build_bot_model.py:
-    the draft-bot model (`_bots.bin`) or the Elo table (`_elo.json`).
+    the draft-bot model (`_bots.bin`), the Elo table (`_elo.json`), the role
+    tags (`_roles.json`) or the combo list (`_combos.json`).
     "" when it has not been built, which hides the feature on the page."""
     name = f"rotisserie{suffix}" if slug == "meta" else f"rotisserie_{slug}{suffix}"
     path = STATIC_DIR / "data" / name
@@ -57,6 +58,8 @@ def _rot(slug: str) -> dict[str, str]:
     return {
         "bots_url": _extra_url(slug, "_bots.bin"),
         "elo_url": _extra_url(slug, "_elo.json"),
+        "roles_url": _extra_url(slug, "_roles.json"),
+        "combos_url": _extra_url(slug, "_combos.json"),
         "slug": slug,
         "home_url": cfg["base"],
         "deck_url": f"{cfg['base']}/deck",

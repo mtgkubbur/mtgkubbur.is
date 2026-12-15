@@ -1402,6 +1402,25 @@
 .rot-bots button[disabled] { opacity: 0.5; cursor: default; }
 .rot-bots .rot-toolbar { flex-wrap: wrap; }
 
+/* Role count and combo list */
+.rot-role-count { margin: 0 0 0.75rem; font-size: 0.92rem; }
+.rot-combo-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0.75rem; }
+.rot-combo { border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 0.6rem 0.75rem; background: var(--surface-card); min-width: 0; }
+.rot-combo.is-closed { opacity: 0.6; }
+.rot-combo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; font-size: 0.95rem; }
+.rot-combo-status { flex: 0 0 auto; font-size: 0.75rem; border: 1px solid var(--border-default); border-radius: 999px; padding: 0 0.5rem; white-space: nowrap; }
+.rot-combo.is-partial .rot-combo-status, .rot-combo.is-complete .rot-combo-status { border-color: var(--mtg-gold); box-shadow: inset 0 0 0 1px var(--mtg-gold); }
+.rot-combo .rot-help { margin: 0.2rem 0 0.5rem; }
+.rot-combo-pieces { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.35rem; }
+.rot-combo-step { display: flex; align-items: flex-end; gap: 0.35rem; min-width: 0; }
+.rot-combo .is-mine { outline: 2px solid var(--mtg-gold); outline-offset: 1px; }
+.rot-combo-piece { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.2rem; }
+.rot-combo-piece em { flex: 1 0 100%; font-style: normal; font-size: 0.72rem; opacity: 0.7; white-space: nowrap; }
+.rot-combo-plus, .rot-combo-more { font-size: 0.85rem; opacity: 0.6; padding-bottom: 0.7rem; }
+.rot-combo .is-gone { opacity: 0.3; filter: grayscale(1); }
+.rot-combo-name { font-size: 0.8rem; }
+.rot-combo-who { list-style: none; margin: 0.5rem 0 0; padding: 0; font-size: 0.82rem; }
+
 @media (max-width: 640px) {
   /* Height stays derived from the inherited aspect-ratio (146:204), so the
      narrower 120px card is still ~168px tall and the -135px overlap below
