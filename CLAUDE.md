@@ -13,7 +13,10 @@ deletes it (happened 2026-08-02; fixed in cube_rankings `b1f4293`).
 
 ```bash
 uv sync --extra dev
-uv run uvicorn app.main:app --reload          # dev server :8000
+uv run uvicorn app.main:app --reload          # dev server :8000 (by hand)
+# Via the browser pane: preview_start {name: "mtgkubbur-is"} → :8011. The name is
+# hyphenated and lives in ../.claude/launch.json; "mtgkubbur.is" is NOT a server name,
+# and plain "mtgkubbur" is the retired Quarto site.
 uv run --extra dev --extra data pytest tests/ # tests
 uv run --extra dev ruff check .               # lint
 ./scripts/build-css.sh                        # rebuild tailwind.css
