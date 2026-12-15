@@ -9,6 +9,7 @@ const S = window.STR;
 const ROOT = document.querySelector(".rot-content");
 const NS = ROOT?.dataset.rotNs || "";
 const BOTS_URL = ROOT?.dataset.rotBots || "";
+const ELO_URL = ROOT?.dataset.rotElo || "";
 
 // localStorage can throw (private mode, blocked storage); the page works
 // without it, it just forgets.
@@ -61,6 +62,7 @@ let queue = []; // upcoming picks, in order
 let me = "";
 let cards = {};
 let fetchedAt = 0;
+let elo = null; // card name -> Cube Cobra Elo, when the draft has that file
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -474,12 +476,36 @@ function initLightbox() {
 // ── 3. Remaining pool browser ──
 const filters = { text: "", colours: new Set(), cmc: new Set(), type: "" };
 
+// Two sorts depend on data that may not be there: Elo needs the draft's Elo
+// file, and "what the bots would take for this pool" needs the bot panel on
+// and its model loaded. `when` hides a sort until it can work. A card without
+// a value (a custom card) sorts last.
+const byValue = (value) => (a, b) => (value(b.name) ?? -Infinity) - (value(a.name) ?? -Infinity) || byName(a, b);
+
 const SORTS = [
   { key: "curve", label: () => S.rotisserie_order_curve, cmp: byCurve },
   { key: "name", label: () => S.rotisserie_sort_name, cmp: byName },
   { key: "colour", label: () => S.rotisserie_order_colour, cmp: byColour },
+  { key: "elo", label: () => S.rotisserie_sort_elo, cmp: byValue((n) => elo?.[n]), when: () => elo !== null },
+  {
+    key: "bots",
+    label: () => `${S.rotisserie_sort_bots}: ${bots.seat}`,
+    cmp: byValue((n) => bots.fit?.get(n)),
+    when: () => bots.on && bots.fit !== null,
+  },
 ];
 let remainingSort = "curve";
+
+// Rebuild the sort menu from the sorts that can work right now; a chosen sort
+// that stopped being available falls back to the curve.
+function buildSortOptions() {
+  const usable = SORTS.filter((s) => !s.when || s.when());
+  if (!usable.some((s) => s.key === remainingSort)) remainingSort = "curve";
+  els.sort.innerHTML = usable
+    .map((s) => `<option value="${s.key}">${esc(S.rotisserie_order_label)}: ${esc(s.label())}</option>`)
+    .join("");
+  els.sort.value = remainingSort;
+}
 
 function matchesFilters({ name, card }) {
   if (filters.text) {
@@ -529,10 +555,7 @@ function buildFilterControls() {
     `<option value="">${esc(S.rotisserie_type_all)}</option>` +
     TYPES.map((t) => `<option value="${t.key}">${esc(t.label())}</option>`).join("");
 
-  els.sort.innerHTML = SORTS.map(
-    (s) => `<option value="${s.key}">${esc(S.rotisserie_order_label)}: ${esc(s.label())}</option>`,
-  ).join("");
-  els.sort.value = remainingSort;
+  buildSortOptions();
 
   els.colourFilters.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-colour]");
@@ -653,7 +676,7 @@ const BOT_SIMS = 300;
 const BOT_GONE_SHOWN = 12;
 const BOT_HORIZONS = [8, 16, 24];
 
-const bots = { on: false, lib: null, model: null, error: false, loading: false, seat: "", horizon: "turn", result: null, busy: false, run: 0 };
+const bots = { fit: null, fitKey: "", on: false, lib: null, model: null, error: false, loading: false, seat: "", horizon: "turn", result: null, busy: false, run: 0 };
 
 async function ensureModel() {
   if (bots.model || bots.error || bots.loading) return;
@@ -699,8 +722,22 @@ function botThumb(name) {
     : `<span class="rot-bot-thumb"></span>`;
 }
 
+// The bot's preference for every remaining card given the chosen pool, kept
+// for the card list's "Bottar" sort. When it changes (seat, picks, panel
+// switched on or off) the sort menu and, if that sort is active, the list
+// are redrawn.
+function setBotFit(fit, key) {
+  if (key === bots.fitKey) return;
+  const wasSorting = remainingSort === "bots";
+  bots.fit = fit;
+  bots.fitKey = key;
+  buildSortOptions();
+  if (wasSorting) renderRemaining();
+}
+
 function renderBots() {
   if (!els.bots) return;
+  if (!bots.on || !bots.model) setBotFit(null, "");
   const toggle = `<button type="button" class="rot-clear-btn" data-bots="toggle" aria-pressed="${bots.on}">
       ${esc(bots.on ? S.rotisserie_bots_hide : S.rotisserie_bots_show)}</button>`;
   if (!bots.on) {
@@ -721,8 +758,10 @@ function renderBots() {
   const { model, lib } = bots;
   const state = botState();
   const seat = draft.players.indexOf(bots.seat);
-  const ranked = lib.rank(model, state.pools[seat], state.left, BOT_TOP);
+  const all = lib.rank(model, state.pools[seat], state.left, model.names.length);
+  const ranked = all.slice(0, BOT_TOP);
   const best = ranked[0]?.p || 1;
+  setBotFit(new Map(all.map((r) => [r.name, r.p])), `${bots.seat}|${draft.remaining.length}|${draft.log[0]?.card || ""}`);
   const result = bots.result;
 
   const seatOptions = draft.players
@@ -781,6 +820,7 @@ function renderBots() {
           <select id="rot-bots-seat" class="mtg-select">${seatOptions}</select>
         </div>
         <h3 class="rot-bots-head">${esc(S.rotisserie_bots_rank_title)}</h3>
+        <p class="rot-help">${esc(fill(S.rotisserie_bots_rank_help, { who: bots.seat }))}</p>
         <ol class="rot-bot-list">${rankRows}</ol>
       </div>
       <div>
@@ -790,12 +830,21 @@ function renderBots() {
             ${esc(S.rotisserie_bots_run)}</button>
         </div>
         <h3 class="rot-bots-head">${esc(S.rotisserie_bots_sim_title)}</h3>
+        <p class="rot-help">${esc(
+          bots.horizon === "turn"
+            ? fill(S.rotisserie_bots_sim_help_turn, { who: bots.seat, sims: BOT_SIMS })
+            : fill(S.rotisserie_bots_sim_help_n, { n: bots.horizon, sims: BOT_SIMS }),
+        )}</p>
         <p class="rot-help" id="rot-bots-progress">${
           order.length === 0
             ? esc(S.rotisserie_bots_none)
             : `${esc(fill(S.rotisserie_bots_order, { n: order.length }))}: ${who}`
         }</p>
-        ${goneRows ? `<ol class="rot-bot-list">${goneRows}</ol>` : ""}
+        ${
+          goneRows
+            ? `<h3 class="rot-bots-head">${esc(S.rotisserie_bots_sim_top)}</h3><ol class="rot-bot-list">${goneRows}</ol>`
+            : ""
+        }
       </div>
     </div>`;
 }
@@ -869,6 +918,17 @@ async function load() {
   fetchedAt = Date.now();
 }
 
+// Optional: without it the Elo sort is simply not offered.
+async function loadElo() {
+  if (!ELO_URL) return;
+  try {
+    const resp = await fetch(ELO_URL);
+    if (resp.ok) elo = await resp.json();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
 // Recompute the effective state from the published one plus local picks, then
 // redraw everything that depends on it. Local picks the sheet has caught up
 // with fall away here.
@@ -911,7 +971,7 @@ async function init() {
   // doesn't match the shape the renderers need (e.g. players present but
   // pools missing) must surface the same error state, not throw past it.
   try {
-    await load();
+    await Promise.all([load(), loadElo()]);
     me = store.get(ME_KEY) || "";
     local = loadLocal();
     buildPoolOrderControl();

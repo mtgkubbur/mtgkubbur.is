@@ -41,10 +41,11 @@ DRAFT_PAGES: dict[str, dict[str, str]] = {
 }
 
 
-def _bots_url(slug: str) -> str:
-    """The draft-bot model for this cube, if one has been built
-    (scripts/rotisserie/build_bot_model.py); "" hides the bot panel."""
-    name = "rotisserie_bots.bin" if slug == "meta" else f"rotisserie_{slug}_bots.bin"
+def _extra_url(slug: str, suffix: str) -> str:
+    """An optional per-draft file from scripts/rotisserie/build_bot_model.py:
+    the draft-bot model (`_bots.bin`) or the Elo table (`_elo.json`).
+    "" when it has not been built, which hides the feature on the page."""
+    name = f"rotisserie{suffix}" if slug == "meta" else f"rotisserie_{slug}{suffix}"
     path = STATIC_DIR / "data" / name
     if not path.is_file():
         return ""
@@ -54,7 +55,8 @@ def _bots_url(slug: str) -> str:
 def _rot(slug: str) -> dict[str, str]:
     cfg = DRAFT_PAGES[slug]
     return {
-        "bots_url": _bots_url(slug),
+        "bots_url": _extra_url(slug, "_bots.bin"),
+        "elo_url": _extra_url(slug, "_elo.json"),
         "slug": slug,
         "home_url": cfg["base"],
         "deck_url": f"{cfg['base']}/deck",

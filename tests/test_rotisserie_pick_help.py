@@ -313,3 +313,22 @@ def test_model_file_is_served():
     r = client.get("/static/data/rotisserie_jol_bots.bin")
     assert r.status_code == 200
     assert len(r.content) == MODEL.stat().st_size
+
+
+# ── Elo for the card list's sort ──
+
+
+def test_elo_file_covers_the_cube_except_custom_cards():
+    state = json.loads(STATE.read_text(encoding="utf-8"))
+    cube = set(state["remaining"]) | {c for pool in state["pools"].values() for c in pool}
+    elo = json.loads((MODEL.parent / "rotisserie_jol_elo.json").read_text(encoding="utf-8"))
+    assert set(elo) <= cube
+    # The model's unknown cards are the custom ones; they have no Elo of their own.
+    assert cube - set(elo) == set(model_header()["unknown"])
+    assert max(elo, key=elo.get) == "Black Lotus"
+    assert all(isinstance(v, int) and 500 < v < 4000 for v in elo.values())
+
+
+def test_page_links_the_elo_file_only_where_it_exists():
+    assert "rotisserie_jol_elo.json?v=" in client.get("/rotisserie/jol").text
+    assert 'data-rot-elo=""' in client.get("/rotisserie").text

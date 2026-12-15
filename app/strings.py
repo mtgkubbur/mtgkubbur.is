@@ -165,14 +165,30 @@ STRINGS: dict[str, dict[str, str]] = {
         "rotisserie_bots_loading": "Sæki módelið (1,8 MB)…",
         "rotisserie_bots_failed": "Tókst ekki að sækja módelið",
         "rotisserie_bots_seat": "Pool",
-        "rotisserie_bots_rank_title": "Bottinn myndi velja",
-        "rotisserie_bots_sim_title": "Hvað gæti horfið?",
+        "rotisserie_bots_rank_title": "Bottinn myndi velja núna",
+        "rotisserie_bots_rank_help": (
+            "Röðin sem botti með pool {who} myndi velja úr því sem er eftir. "
+            "Súlan sýnir hve sterkt hann kýs spilið miðað við það efsta."
+        ),
+        "rotisserie_bots_sim_title": "Hvað verður farið?",
+        "rotisserie_bots_sim_help_turn": (
+            "Bottar velja fyrir hina, {sims} sinnum. Talan sýnir í hve mörgum hermunum spilið var farið "
+            "áður en röðin kom aftur að {who}. Hún sýnir ekki hver tók það, "
+            "og gerir ekki ráð fyrir neinu vali hjá {who}."
+        ),
+        "rotisserie_bots_sim_help_n": (
+            "Bottar velja næstu {n} val, {sims} sinnum. Talan sýnir í hve mörgum hermunum spilið var farið "
+            "eftir þau. Hún sýnir ekki hver tók það."
+        ),
+        "rotisserie_bots_sim_top": "Oftast farið",
+        "rotisserie_sort_elo": "Cube Cobra Elo",
+        "rotisserie_sort_bots": "Bottar",
         "rotisserie_bots_horizon_turn": "Fram að næsta vali",
         "rotisserie_bots_horizon_n": "Næstu {n} val",
         "rotisserie_bots_run": "Keyra hermun",
         "rotisserie_bots_running": "Hermi… {k} / {n}",
         "rotisserie_bots_order": "{n} val",
-        "rotisserie_bots_gone": "horfið í {k} af {n}",
+        "rotisserie_bots_gone": "farið í {k} af {n}",
         "rotisserie_bots_none": "Engin val eftir til að herma",
         "rotisserie_bots_caveat": (
             "Módelið er frá Cube Cobra og lærði á booster draft. Það metur almennt power vel "

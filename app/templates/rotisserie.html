@@ -6,7 +6,7 @@
 
 {% block content %} {% include "components/page_header.html" %}
 
-<div class="rot-content" data-rot-data="{{ rot.data_url }}" data-rot-ns="{{ rot.ns }}" data-rot-bots="{{ rot.bots_url }}">
+<div class="rot-content" data-rot-data="{{ rot.data_url }}" data-rot-ns="{{ rot.ns }}" data-rot-bots="{{ rot.bots_url }}" data-rot-elo="{{ rot.elo_url }}">
   <p class="rd-link"><a href="{{ rot.deck_url }}">{{ S.rotisserie_deck_link }}</a></p>
   <div class="rot-top">
     <div id="rot-status" class="rot-status"></div>
@@ -56,5 +56,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script type="module" src="/static/js/rotisserie.js?v=5"></script>
+<script type="module" src="/static/js/rotisserie.js?v=6"></script>
 {% endblock %}

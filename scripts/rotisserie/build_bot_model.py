@@ -10,6 +10,9 @@ per card), `known`, `version`, and the weights of the encoder (cards -> 512 -> 2
 -> 128) and draft decoder (128 -> 256 -> 512 -> cards). `--names` is a TSV with
 `id` and `name` columns that gives each slug its card name.
 
+Also writes `<state>_elo.json` (card name -> Cube Cobra Elo, from the same TSV's
+`elo` column) for the page's "sort by Elo".
+
 Output layout (little-endian):
     uint32   header length in bytes
     header   UTF-8 JSON, space-padded so the weights start on an even offset
@@ -85,6 +88,19 @@ def site_names(ids: list[str], names_tsv: Path, slug: str, cube: set[str]) -> tu
     return names, sorted(custom.values())
 
 
+def site_elo(names_tsv: Path, slug: str, cube: set[str]) -> dict[str, int]:
+    """Cube Cobra's Elo per card name, for the page's sort. A custom card has
+    only its stand-in's Elo, which says nothing about it, so it gets none."""
+    stand_ins = set(CUSTOM_BASE.get(slug, {}).values())
+    with names_tsv.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    return {
+        r["name"]: round(float(r["elo"]))
+        for r in rows
+        if r["name"] in cube and r["name"] not in stand_ins and r.get("elo")
+    }
+
+
 def pack(z, names: list[str], unknown: list[str]) -> bytes:
     known = {n for n, k in zip(names, z["known"].tolist(), strict=True) if k} - set(unknown)
     arrays = []
@@ -124,6 +140,11 @@ def main(argv: list[str] | None = None) -> int:
     out = OUT_DIR / draft.state_file.replace(".json", "_bots.bin")
     out.write_bytes(blob)
     print(f"{out.relative_to(REPO)}: {len(names)} cards, {len(unknown)} unknown, {len(blob) / 1e6:.2f} MB")
+
+    elo = site_elo(args.names, draft.slug, cube)
+    elo_out = OUT_DIR / draft.state_file.replace(".json", "_elo.json")
+    elo_out.write_text(json.dumps(elo, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"{elo_out.relative_to(REPO)}: {len(elo)} cards with an Elo")
     return 0
 
 
