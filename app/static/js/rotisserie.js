@@ -448,13 +448,17 @@ function renderLog() {
 }
 
 // ── Boot ──
+// Which draft: the template names its data endpoint (/data/rotisserie for
+// Meta Memories, /data/rotisserie/<slug> for the others).
+const DATA_URL = document.querySelector(".rot-content")?.dataset.rotData || "/data/rotisserie";
+
 async function init() {
   els.status.innerHTML = `<p class="empty-state">${esc(S.loading)}</p>`;
   // Render calls live inside this try/catch too: a payload that parses but
   // doesn't match the shape the renderers need (e.g. players present but
   // pools missing) must surface the same error state, not throw past it.
   try {
-    const resp = await fetch("/data/rotisserie");
+    const resp = await fetch(DATA_URL);
     if (!resp.ok) throw new Error(String(resp.status));
     const payload = await resp.json();
     draft = payload.draft;

@@ -1,8 +1,12 @@
-"""Rotisserie draft page — unlisted.
+"""Rotisserie draft pages — unlisted.
 
 Deliberately absent from the nav and marked noindex. No authentication: the
-source Google Sheet is already world-readable, so the page discloses nothing
+source Google Sheets are already world-readable, so the pages disclose nothing
 new and auth would be theatre. See the design spec for the full reasoning.
+
+One status page + deckbuilder pair per draft. The original Meta Memories draft
+keeps the bare /rotisserie URLs (links to it are out in the wild, and its
+deckbuilder state lives under the un-namespaced localStorage keys).
 """
 
 from fastapi import APIRouter, Request
@@ -14,22 +18,69 @@ from app.templating import templates
 router = APIRouter()
 _S = STRINGS["is"]
 
+# slug -> page config. `ns` namespaces the deckbuilder's localStorage keys:
+# several players are in more than one draft, and their decks must not mix.
+DRAFT_PAGES: dict[str, dict[str, str]] = {
+    "meta": {
+        "base": "/rotisserie",
+        "data_url": "/data/rotisserie",
+        "ns": "",
+        "title": "rotisserie_title",
+        "desc": "rotisserie_desc",
+        "deck_desc": "rotisserie_deck_desc",
+    },
+    "jol": {
+        "base": "/rotisserie/jol",
+        "data_url": "/data/rotisserie/jol",
+        "ns": "jol:",
+        "title": "rotisserie_jol_title",
+        "desc": "rotisserie_jol_desc",
+        "deck_desc": "rotisserie_jol_deck_desc",
+    },
+}
 
-@router.get("/rotisserie", response_class=HTMLResponse)
-async def rotisserie(request: Request):
-    ctx = {
-        "page": "rotisserie",
-        "header_h1": _S["rotisserie_title"],
-        "header_desc": _S["rotisserie_desc"],
+
+def _rot(slug: str) -> dict[str, str]:
+    cfg = DRAFT_PAGES[slug]
+    return {
+        "slug": slug,
+        "home_url": cfg["base"],
+        "deck_url": f"{cfg['base']}/deck",
+        "data_url": cfg["data_url"],
+        "ns": cfg["ns"],
     }
-    return templates.TemplateResponse(request, "rotisserie.html", ctx)
 
 
-@router.get("/rotisserie/deck", response_class=HTMLResponse)
-async def rotisserie_deck(request: Request):
-    ctx = {
-        "page": "rotisserie_deck",
-        "header_h1": _S["rotisserie_deck_title"],
-        "header_desc": _S["rotisserie_deck_desc"],
-    }
-    return templates.TemplateResponse(request, "rotisserie_deck.html", ctx)
+def _status_page(slug: str):
+    cfg = DRAFT_PAGES[slug]
+
+    async def page(request: Request):
+        ctx = {
+            "page": "rotisserie",
+            "header_h1": _S[cfg["title"]],
+            "header_desc": _S[cfg["desc"]],
+            "rot": _rot(slug),
+        }
+        return templates.TemplateResponse(request, "rotisserie.html", ctx)
+
+    return page
+
+
+def _deck_page(slug: str):
+    cfg = DRAFT_PAGES[slug]
+
+    async def page(request: Request):
+        ctx = {
+            "page": "rotisserie_deck",
+            "header_h1": _S["rotisserie_deck_title"],
+            "header_desc": _S[cfg["deck_desc"]],
+            "rot": _rot(slug),
+        }
+        return templates.TemplateResponse(request, "rotisserie_deck.html", ctx)
+
+    return page
+
+
+for _slug, _cfg in DRAFT_PAGES.items():
+    router.add_api_route(_cfg["base"], _status_page(_slug), methods=["GET"], response_class=HTMLResponse)
+    router.add_api_route(f"{_cfg['base']}/deck", _deck_page(_slug), methods=["GET"], response_class=HTMLResponse)

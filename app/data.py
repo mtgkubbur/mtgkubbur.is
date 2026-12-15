@@ -81,12 +81,30 @@ def load_head_to_head() -> list[dict]:
     return _cached("h2h", lambda: load_json(KUBBUR_DIR / "head_to_head.json") or [])
 
 
-def load_rotisserie() -> dict:
-    return _cached("rotisserie", lambda: load_json(KUBBUR_DIR / "rotisserie.json") or {})
+# Rotisserie drafts: slug -> (state file, card cache file). Mirrors the
+# build-side registry in scripts/rotisserie/drafts.py (pinned by
+# tests/test_rotisserie_drafts.py); kept separate because the image ships
+# app/ and data/ only, not scripts/.
+ROTISSERIE_FILES: dict[str, tuple[str, str]] = {
+    "meta": ("rotisserie.json", "rotisserie_cards.json"),
+    "jol": ("rotisserie_jol.json", "rotisserie_jol_cards.json"),
+}
 
 
-def load_rotisserie_cards() -> dict:
-    return _cached("rotisserie_cards", lambda: load_json(KUBBUR_DIR / "rotisserie_cards.json") or {})
+def load_rotisserie(slug: str = "meta") -> dict:
+    state_file = ROTISSERIE_FILES[slug][0]
+    return _cached(f"rotisserie:{slug}", lambda: load_json(KUBBUR_DIR / state_file) or {})
+
+
+def load_rotisserie_cards(slug: str = "meta") -> dict:
+    cards_file = ROTISSERIE_FILES[slug][1]
+    return _cached(f"rotisserie_cards:{slug}", lambda: load_json(KUBBUR_DIR / cards_file) or {})
+
+
+def _prewarm_rotisserie() -> None:
+    for slug in ROTISSERIE_FILES:
+        load_rotisserie(slug)
+        load_rotisserie_cards(slug)
 
 
 # --- Per-entity files -------------------------------------------------------
@@ -135,8 +153,7 @@ def prewarm() -> None:
         load_calendar,
         load_cubes_index,
         load_head_to_head,
-        load_rotisserie,
-        load_rotisserie_cards,
+        _prewarm_rotisserie,
         player_index,
         cube_index,
     ):

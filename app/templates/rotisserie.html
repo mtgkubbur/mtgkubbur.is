@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% block title %}{{ S.rotisserie_title }} — {{ S.brand }}{% endblock %}
+{% extends "base.html" %} {% block title %}{{ header_h1 }} — {{ S.brand }}{% endblock %}
 
 {% block head %}
 <meta name="robots" content="noindex, nofollow" />
@@ -6,8 +6,8 @@
 
 {% block content %} {% include "components/page_header.html" %}
 
-<div class="rot-content">
-  <p class="rd-link"><a href="/rotisserie/deck">{{ S.rotisserie_deck_link }}</a></p>
+<div class="rot-content" data-rot-data="{{ rot.data_url }}">
+  <p class="rd-link"><a href="{{ rot.deck_url }}">{{ S.rotisserie_deck_link }}</a></p>
   <div id="rot-status" class="rot-status"></div>
 
   <h2 class="rot-section-title">{{ S.rotisserie_pools }}</h2>
@@ -40,5 +40,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script type="module" src="/static/js/rotisserie.js?v=3"></script>
+<script type="module" src="/static/js/rotisserie.js?v=4"></script>
 {% endblock %}

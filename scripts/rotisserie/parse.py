@@ -41,8 +41,11 @@ class Pick:
 @dataclass(frozen=True)
 class DraftGrid:
     players: tuple[str, ...]
-    rounds_total: int
+    rounds_total: int  # numbered grid rows = picks per player
     cells: tuple[tuple[str, ...], ...]  # cells[round_index][player_index]
+    # Rows after this many are taken two at a time (Lucky Paper "Double Picks
+    # After"); None = single picks throughout, the Meta Memories shape.
+    double_after: int | None = None
 
 
 def csv_url(gid: str, sheet_id: str = SHEET_ID) -> str:
@@ -88,7 +91,8 @@ def clean_player_name(raw: str) -> str:
     fully repaired, undoubled sheet yields a bare name, which must pass
     through untouched.
     """
-    text = raw.strip()
+    # The Lucky Paper template frames the seat that picks next: '◈  Anna  ◈'.
+    text = raw.replace("◈", " ").strip()
     marker = "#REF!"
     if marker in text:
         text = text.rsplit(marker, 1)[1].strip()
@@ -99,12 +103,12 @@ def _rows(csv_text: str) -> list[list[str]]:
     return list(csv.reader(io.StringIO(csv_text)))
 
 
-def parse_grid(csv_text: str) -> DraftGrid:
+def parse_grid(csv_text: str, header_row: int = 0, double_after: int | None = None) -> DraftGrid:
     rows = _rows(csv_text)
-    if not rows:
+    if len(rows) <= header_row:
         raise ValueError("draft grid: empty CSV")
 
-    header = rows[0]
+    header = rows[header_row]
     raw_names: list[str] = []
     for col in range(_FIRST_PLAYER_COL, len(header)):
         if not header[col].strip():
@@ -129,7 +133,7 @@ def parse_grid(csv_text: str) -> DraftGrid:
         players.append(name)
 
     cells: list[tuple[str, ...]] = []
-    for row in rows[1:]:
+    for row in rows[header_row + 1 :]:
         if len(row) <= _ROUND_COL or not row[_ROUND_COL].strip().isdigit():
             continue
         slice_ = row[_FIRST_PLAYER_COL : _FIRST_PLAYER_COL + len(players)]
@@ -139,7 +143,12 @@ def parse_grid(csv_text: str) -> DraftGrid:
     if not cells:
         raise ValueError("draft grid: no numbered round rows found")
 
-    return DraftGrid(players=tuple(players), rounds_total=len(cells), cells=tuple(cells))
+    if double_after is not None and not 0 <= double_after <= len(cells):
+        raise ValueError(f"draft grid: double_after={double_after} outside 0..{len(cells)} rows")
+
+    return DraftGrid(
+        players=tuple(players), rounds_total=len(cells), cells=tuple(cells), double_after=double_after
+    )
 
 
 def parse_cube_list(csv_text: str) -> list[str]:
@@ -173,19 +182,55 @@ def normalise_card(card: str, cube_counts: Mapping[str, int]) -> str:
     return card
 
 
+def canonical_cube_names(names: Sequence[str]) -> list[str]:
+    """Fold a list's own duplicate numbering ('Steam Vents 2') onto the base name.
+
+    The Lucky Paper template requires unique names, so Nerva's Cube lists its
+    second copies as 'Steam Vents 2' etc. Canonicalising makes the list look
+    like Meta Memories' (a name listed twice), so normalise_card() maps either
+    spelling of a pick onto it and the card cache needs one real name. Only
+    folds when the base name is itself listed: a real card whose name ends in
+    a number is left alone.
+    """
+    listed = set(names)
+    out: list[str] = []
+    for name in names:
+        base, sep, num = name.rpartition(" ")
+        out.append(base if sep and num.isdigit() and base in listed else name)
+    return out
+
+
+def pick_slots(grid: DraftGrid) -> list[tuple[int, int]]:
+    """Every (row_index, player_index) cell in draft order, filled or not.
+
+    The draft snakes in steps: a step is one row, or - after double_after
+    rows - a pair of rows that each player fills both of before passing on
+    (so the end seats take four in a row). Odd steps run left-to-right, even
+    steps reverse. Within a pair, a player's upper cell comes first.
+    """
+    n_rows, n_players = grid.rounds_total, len(grid.players)
+    single = n_rows if grid.double_after is None else grid.double_after
+    steps = [[r] for r in range(single)]
+    steps += [list(range(r, min(r + 2, n_rows))) for r in range(single, n_rows, 2)]
+
+    slots: list[tuple[int, int]] = []
+    for step_index, rows in enumerate(steps):
+        order = range(n_players) if step_index % 2 == 0 else reversed(range(n_players))
+        for player_index in order:
+            slots.extend((r, player_index) for r in rows)
+    return slots
+
+
 def pick_sequence(grid: DraftGrid) -> list[Pick]:
-    """Picks in draft order. Odd rounds run left-to-right, even rounds reverse."""
+    """Filled cells in draft order (see pick_slots), numbered by seq."""
     picks: list[Pick] = []
     seq = 0
-    for round_index, row in enumerate(grid.cells):
-        round_no = round_index + 1
-        order = range(len(grid.players)) if round_no % 2 == 1 else reversed(range(len(grid.players)))
-        for player_index in order:
-            card = row[player_index]
-            if not card:
-                continue
-            seq += 1
-            picks.append(Pick(round=round_no, seq=seq, player=grid.players[player_index], card=card))
+    for row_index, player_index in pick_slots(grid):
+        card = grid.cells[row_index][player_index]
+        if not card:
+            continue
+        seq += 1
+        picks.append(Pick(round=row_index + 1, seq=seq, player=grid.players[player_index], card=card))
     return picks
 
 

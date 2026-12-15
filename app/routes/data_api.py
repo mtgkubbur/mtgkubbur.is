@@ -44,3 +44,11 @@ async def head_to_head_data():
 async def rotisserie_data():
     """Draft state plus the card cache in one payload, so the page fetches once."""
     return {"draft": data.load_rotisserie(), "cards": data.load_rotisserie_cards()}
+
+
+@router.get("/rotisserie/{slug}")
+async def rotisserie_draft_data(slug: str):
+    """Same payload for any other registered draft (e.g. /data/rotisserie/jol)."""
+    if slug not in data.ROTISSERIE_FILES:
+        raise HTTPException(status_code=404)
+    return {"draft": data.load_rotisserie(slug), "cards": data.load_rotisserie_cards(slug)}

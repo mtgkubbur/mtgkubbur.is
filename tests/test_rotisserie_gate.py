@@ -41,5 +41,12 @@ def test_emit_appends_github_output(tmp_path: Path):
     assert out.read_text(encoding="utf-8").splitlines() == ["changed=true", "changed=false"]
 
 
+def test_emit_lists_the_changed_drafts(tmp_path: Path):
+    out = tmp_path / "gh_output"
+    gate.emit(True, str(out), ["jol"])
+    gate.emit(False, str(out), [])
+    assert out.read_text(encoding="utf-8").splitlines() == ["changed=true", "drafts=jol", "changed=false", "drafts="]
+
+
 def test_emit_without_github_output_does_not_raise():
     gate.emit(True, None)

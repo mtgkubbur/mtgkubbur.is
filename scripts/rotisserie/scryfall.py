@@ -78,6 +78,30 @@ def fetch_one(name: str) -> dict | None:
     return None
 
 
+def fetch_by_id(scryfall_id: str) -> dict | None:
+    card = _request(f"{API}/cards/{urllib.parse.quote(scryfall_id)}")
+    time.sleep(REQUEST_PAUSE_S)
+    return card
+
+
+def build_pinned(pins: dict[str, str], fetch: Callable[[str], dict | None] | None = None) -> dict[str, dict]:
+    """Cache entries for names pinned to one Scryfall printing, keyed by the sheet's name.
+
+    For printings whose printed name is not the oracle name - the Through the
+    Omenpaths reskins ('Cam and Farrik, Havoc Duo' is oracle 'Hobgoblin,
+    Mantled Marauder') - which a name lookup cannot find. The entry keeps the
+    sheet's name and that printing's art.
+    """
+    fetch = fetch or fetch_by_id  # looked up at call time, so tests can patch it
+    out: dict[str, dict] = {}
+    for name, scryfall_id in pins.items():
+        card = fetch(scryfall_id)
+        if not card:
+            raise ValueError(f"Scryfall has no card with id {scryfall_id} (pinned for {name!r})")
+        out[name] = {**flatten_card(card), "name": name}
+    return out
+
+
 def flatten_card(card: dict) -> dict:
     """Reduce a Scryfall card to what the page renders.
 
@@ -203,8 +227,19 @@ def build_cache(names: Sequence[str]) -> dict[str, dict]:
     return cache
 
 
-def merge_cache(existing: dict[str, dict], names: Iterable[str]) -> dict[str, dict]:
+def merge_cache(
+    existing: dict[str, dict],
+    names: Iterable[str],
+    overrides: dict[str, dict] | None = None,
+    pins: dict[str, str] | None = None,
+) -> dict[str, dict]:
     """Fetch only names absent from the existing cache; drop names no longer in the cube.
+
+    `overrides` are a cube's custom cards: written as given, never sent to
+    Scryfall (whose fuzzy lookup would happily resolve 'Excavate' to some
+    real card), and re-applied every run so an edit to the table lands.
+    `pins` map a sheet name to a Scryfall id (see build_pinned); fetched only
+    when not already cached.
 
     A cache-format version marker (CACHE_META_KEY) forces a full rebuild
     whenever it is missing or stale, so a change to flatten_card's output
@@ -215,11 +250,18 @@ def merge_cache(existing: dict[str, dict], names: Iterable[str]) -> dict[str, di
     is_current = isinstance(marker, dict) and marker.get("version") == CACHE_VERSION
     live = {n: c for n, c in existing.items() if n != CACHE_META_KEY} if is_current else {}
 
+    overrides = overrides or {}
     wanted = list(dict.fromkeys(names))
-    missing = [n for n in wanted if n not in live]
-    fresh = build_cache(missing) if missing else {}
+    pins = pins or {}
+    missing = [n for n in wanted if n not in live and n not in overrides]
+    fresh = build_pinned({n: pins[n] for n in missing if n in pins})
+    unpinned = [n for n in missing if n not in pins]
+    if unpinned:
+        fresh.update(build_cache(unpinned))
 
     def resolved(name: str) -> dict:
+        if name in overrides:
+            return overrides[name]
         if name in live:
             return live[name]
         if name in fresh:

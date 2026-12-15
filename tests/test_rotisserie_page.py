@@ -24,8 +24,9 @@ _JINJA_SYNTAX = re.compile(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", re.DOTALL)
 # -- it is deliberately not reused as that test's "must not be hard-coded" key
 # list, because a list scanned/fixed from the template under audit is exactly
 # what made the previous version of this test circular.
+# (rotisserie_title is no longer here: the route passes each draft's title in
+# as header_h1; tests/test_rotisserie_drafts.py checks the rendered titles.)
 RENDERED_KEYS = {
-    "rotisserie_title",
     "rotisserie_pools",
     "rotisserie_remaining",
     "rotisserie_search",

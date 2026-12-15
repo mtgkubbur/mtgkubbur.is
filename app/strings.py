@@ -112,6 +112,9 @@ STRINGS: dict[str, dict[str, str]] = {
         # ---- Rotisserie (/rotisserie, unlisted) ----
         "rotisserie_title": "Rotisserie-draft",
         "rotisserie_desc": "Meta Memories — staðan í drafti",
+        "rotisserie_jol_title": "Jóla-rotisserie",
+        "rotisserie_jol_desc": "Nerva’s Cube — staðan í drafti",
+        "rotisserie_jol_deck_desc": "Nerva’s Cube — smíðaðu deck úr þínu pooli",
         "rotisserie_round": "Umferð",
         "rotisserie_of": "af",
         "rotisserie_picks": "Picks",

@@ -37,8 +37,14 @@ const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const BASICS = ["Plains", "Island", "Swamp", "Mountain", "Forest"];
-const STORAGE_PREFIX = "rot-deck:";
-const LAST_PLAYER_KEY = "rot-deck:last-player";
+// Per-draft config from the template. The namespace keeps decks of players
+// who are in several drafts apart; Meta Memories' is "" so its existing
+// rot-deck:<player> keys keep working.
+const CFG = document.querySelector(".rd-content")?.dataset || {};
+const DATA_URL = CFG.rotData || "/data/rotisserie";
+const DECK_URL = CFG.rotDeck || "/rotisserie/deck";
+const STORAGE_PREFIX = `rot-deck:${CFG.rotNs || ""}`;
+const LAST_PLAYER_KEY = `${STORAGE_PREFIX}last-player`;
 const STATE_VERSION = 1;
 const DECK_TARGET = 40;
 const UNDO_CAP = 20;
@@ -1126,7 +1132,7 @@ function b64urlDecode(b64) {
 
 function shareUrl() {
   const payload = { v: 1, p: player, st: state };
-  return `${location.origin}/rotisserie/deck#share=${b64urlEncode(JSON.stringify(payload))}`;
+  return `${location.origin}${DECK_URL}#share=${b64urlEncode(JSON.stringify(payload))}`;
 }
 
 function parseShareHash() {
@@ -1564,7 +1570,7 @@ function enterReadOnly(share) {
 async function init() {
   els.counts.innerHTML = `<span>${esc(S.loading)}</span>`;
   try {
-    const resp = await fetch("/data/rotisserie");
+    const resp = await fetch(DATA_URL);
     if (!resp.ok) throw new Error(String(resp.status));
     const payload = await resp.json();
     draft = payload.draft;

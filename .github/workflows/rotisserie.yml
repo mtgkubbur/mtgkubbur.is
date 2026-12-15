@@ -1,11 +1,12 @@
 name: Rotisserie sync
 
 on:
-  # The half-hourly schedule was retired 2026-08-10: the Meta Memories draft is
-  # over, so every run since 2026-08-05 hit the gate and skipped the sync. The
-  # workflow stays dispatch-only so a corrected sheet cell can still be synced
-  # on demand (Actions → Rotisserie sync → Run workflow). To resume polling,
-  # restore:  schedule: [{cron: "17,47 * * * *"}]
+  # Half-hourly poll, restored 2026-12-15 for the Christmas draft on Nerva's
+  # Cube (it was off 2026-08-10 → 2026-12-15 after Meta Memories ended). The
+  # gate checks every draft in scripts/rotisserie/drafts.py and rebuilds only
+  # the ones whose sheet changed. Retire the schedule again once the last
+  # active draft is over; dispatch stays for corrected sheet cells.
+  schedule: [{cron: "17,47 * * * *"}]
   workflow_dispatch: {}
 
 permissions:
@@ -20,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.gate.outputs.changed }}
+      drafts: ${{ steps.gate.outputs.drafts }}
+      failed: ${{ steps.gate.outputs.failed }}
     steps:
       - uses: actions/checkout@v5
       # Deliberately no dependency-install step here: scripts/rotisserie/parse.py
@@ -32,6 +35,8 @@ jobs:
     needs: check
     if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      build_failed: ${{ steps.rebuild.outputs.build_failed }}
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
@@ -39,8 +44,25 @@ jobs:
       - run: uv python install 3.12
       - run: uv sync --extra dev --extra data
 
+      # Only the drafts the gate saw change: a rebuild stamps generated_at, so
+      # rebuilding an unchanged draft would commit noise. Each draft builds on
+      # its own: a draft that fails validation writes nothing (fetch_rotisserie
+      # writes only after validate()), the others still publish, and the
+      # report job below turns the run red.
       - name: Rebuild the published JSON
-        run: uv run --extra data python scripts/fetch_rotisserie.py
+        id: rebuild
+        env:
+          DRAFTS: ${{ needs.check.outputs.drafts }}
+        run: |
+          set -uo pipefail
+          failed=""
+          for d in $DRAFTS; do
+            if ! uv run --extra data python scripts/fetch_rotisserie.py --draft "$d"; then
+              echo "::error::rotisserie build failed for draft '$d'"
+              failed="$failed $d"
+            fi
+          done
+          echo "build_failed=${failed# }" >> "$GITHUB_OUTPUT"
 
       # Validate before committing, so a bad build fails red and leaves the
       # published state untouched.
@@ -52,15 +74,19 @@ jobs:
         id: push
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/kubbur/rotisserie.json data/kubbur/rotisserie_cards.json; then
+          if [ -z "$(git status --porcelain -- 'data/kubbur/rotisserie*.json')" ]; then
             echo "No file changes after rebuild"
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kubbur/rotisserie.json data/kubbur/rotisserie_cards.json
+          git add -- 'data/kubbur/rotisserie*.json'
           git commit -m "data: sync rotisserie draft state"
+          # The nightly cube_rankings publish pushes to this branch too; with
+          # the poll back on, rebase onto it rather than fail non-fast-forward.
+          # (Its rsync excludes rotisserie*, so the two never touch the same files.)
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
@@ -74,3 +100,14 @@ jobs:
         run: flyctl deploy --remote-only
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  # Red build for any draft that could not be read or built, after the
+  # healthy drafts have been published.
+  report:
+    needs: [check, sync]
+    if: always() && (needs.check.outputs.failed != '' || needs.sync.outputs.build_failed != '')
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::sheet unreadable: '${{ needs.check.outputs.failed }}'; build failed: '${{ needs.sync.outputs.build_failed }}'"
+          exit 1

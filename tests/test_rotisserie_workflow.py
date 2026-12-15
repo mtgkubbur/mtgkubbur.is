@@ -13,16 +13,27 @@ def test_workflow_exists():
     assert WF.exists()
 
 
-def test_runs_on_demand_only():
-    """The draft is over: polling was retired 2026-08-10, manual sync kept.
-
-    The cron assertion is inverted rather than deleted so a re-enabled
-    schedule is a deliberate edit here, not an accidental revert.
-    """
+def test_polls_while_a_draft_is_live():
+    """Polling restored 2026-12-15 for the Christmas draft (off 2026-08-10 →
+    2026-12-15). When the last draft ends, flip this back to asserting no
+    active cron line, so retiring it again is a deliberate edit here."""
     text = WF.read_text(encoding="utf-8")
     assert "workflow_dispatch" in text
     active_lines = [ln for ln in text.splitlines() if not ln.lstrip().startswith("#")]
-    assert not any("cron:" in ln for ln in active_lines)
+    assert any("cron:" in ln for ln in active_lines)
+
+
+def test_sync_rebuilds_only_the_drafts_the_gate_flagged():
+    text = WF.read_text(encoding="utf-8")
+    assert "drafts: ${{ steps.gate.outputs.drafts }}" in text
+    assert "needs.check.outputs.drafts" in text
+    assert '--draft "$d"' in text
+
+
+def test_push_rebases_onto_concurrent_publishes():
+    """The nightly cube_rankings publish pushes to the same branch."""
+    text = WF.read_text(encoding="utf-8")
+    assert text.index("git pull --rebase") < text.index("git push")
 
 
 def test_sync_job_is_gated_on_the_check_output():
@@ -50,3 +61,15 @@ def test_sync_job_deploys_itself():
 def test_validation_precedes_the_commit():
     text = WF.read_text(encoding="utf-8")
     assert text.index("validate_publish.py") < text.index("git commit")
+
+
+def test_one_drafts_failure_does_not_block_the_others():
+    """Each draft builds on its own; failures turn the run red afterwards."""
+    text = WF.read_text(encoding="utf-8")
+    rebuild = text.split("Rebuild the published JSON", 1)[1].split("validate_publish", 1)[0]
+    assert "set -euo" not in rebuild  # -e would stop the loop at the first failure
+    assert "build_failed=" in rebuild
+    report = text.split("report:", 1)[1]
+    assert "always()" in report
+    assert "needs.check.outputs.failed" in report and "needs.sync.outputs.build_failed" in report
+    assert "exit 1" in report

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Gate job: publish only when the draft state actually changed.
+"""Gate job: publish only when a draft's state actually changed.
 
 Runs on the Actions runner's bare python3 — no uv, no dependency install. Keep
-this and scripts/rotisserie/parse.py free of third-party imports.
+this and scripts/rotisserie/{parse,drafts}.py free of third-party imports.
+
+Checks the drafts with poll=True (every draft on a manual dispatch) and emits
+`changed` (any draft changed), `drafts` (space-separated slugs to rebuild) and
+`failed` (slugs whose sheet could not be read or parsed). One draft's failure
+never stops the others: it is reported, and the workflow's report job turns
+the run red after the healthy drafts have synced.
 """
 
 from __future__ import annotations
@@ -15,9 +21,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts.rotisserie import parse  # noqa: E402
+from scripts.rotisserie import drafts, parse  # noqa: E402
 
-STATE_PATH = ROOT / "data" / "kubbur" / "rotisserie.json"
+KUBBUR = ROOT / "data" / "kubbur"
+STATE_PATH = KUBBUR / drafts.META.state_file
 
 
 def committed_digest(path: Path) -> str | None:
@@ -36,23 +43,49 @@ def decide(current: str, previous: str | None) -> bool:
     return previous is None or current != previous
 
 
-def emit(changed: bool, out_path: str | None) -> None:
-    value = "true" if changed else "false"
-    print(f"changed={value}")
+def current_digest(draft: drafts.Draft) -> str:
+    grid = parse.parse_grid(
+        parse.fetch_csv(draft.grid_url), header_row=draft.header_row, double_after=draft.double_after
+    )
+    cube = parse.parse_cube_list(parse.fetch_csv(draft.list_url))
+    return parse.state_digest(grid, cube)
+
+
+def emit(changed: bool, out_path: str | None, slugs: list[str] | None = None, failed: list[str] | None = None) -> None:
+    lines = [f"changed={'true' if changed else 'false'}"]
+    if slugs is not None:
+        lines.append(f"drafts={' '.join(slugs)}")
+    if failed is not None:
+        lines.append(f"failed={' '.join(failed)}")
+    for line in lines:
+        print(line)
     if out_path:
         with open(out_path, "a", encoding="utf-8") as fh:
-            fh.write(f"changed={value}\n")
+            fh.writelines(f"{line}\n" for line in lines)
+
+
+def drafts_to_check(event: str | None) -> list[drafts.Draft]:
+    """Every draft on a manual dispatch; only polled ones on the schedule."""
+    every = list(drafts.DRAFTS.values())
+    return every if event == "workflow_dispatch" else [d for d in every if d.poll]
 
 
 def main(argv: list[str] | None = None) -> int:
     del argv
-    grid = parse.parse_grid(parse.fetch_csv(parse.csv_url(parse.GRID_GID)))
-    cube = parse.parse_cube_list(parse.fetch_csv(parse.csv_url(parse.LIST_GID)))
-    current = parse.state_digest(grid, cube)
-    previous = committed_digest(STATE_PATH)
-    changed = decide(current, previous)
-    print(f"current={current}\nprevious={previous}")
-    emit(changed, os.environ.get("GITHUB_OUTPUT"))
+    changed_slugs: list[str] = []
+    failed: list[str] = []
+    for draft in drafts_to_check(os.environ.get("GITHUB_EVENT_NAME")):
+        try:
+            current = current_digest(draft)
+        except Exception as exc:  # noqa: BLE001 - isolate drafts from each other
+            print(f"::error::[{draft.slug}] could not read the sheet: {type(exc).__name__}: {exc}")
+            failed.append(draft.slug)
+            continue
+        previous = committed_digest(KUBBUR / draft.state_file)
+        print(f"[{draft.slug}] current={current}\n[{draft.slug}] previous={previous}")
+        if decide(current, previous):
+            changed_slugs.append(draft.slug)
+    emit(bool(changed_slugs), os.environ.get("GITHUB_OUTPUT"), changed_slugs, failed)
     return 0
 
 

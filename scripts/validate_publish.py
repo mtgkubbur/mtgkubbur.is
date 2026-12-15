@@ -20,6 +20,11 @@ SINGLE = {
     "rotisserie.schema.json": "rotisserie.json",
     "rotisserie_cards.schema.json": "rotisserie_cards.json",
 }
+# Further drafts reuse the same two schemas (see scripts/rotisserie/drafts.py).
+EXTRA = [
+    ("rotisserie.schema.json", "rotisserie_jol.json"),
+    ("rotisserie_cards.schema.json", "rotisserie_jol_cards.json"),
+]
 MULTI = {
     "player.schema.json": "players/*.json",
     "cube_detail.schema.json": "cubes/*.json",
@@ -32,7 +37,7 @@ def _load(p: Path):
 
 def main() -> int:
     errors: list[str] = []
-    for schema_name, data_name in SINGLE.items():
+    for schema_name, data_name in [*SINGLE.items(), *EXTRA]:
         sp, dp = SCHEMAS / schema_name, DATA / data_name
         if not sp.exists() or not dp.exists():
             errors.append(f"missing {schema_name} or {data_name}")
