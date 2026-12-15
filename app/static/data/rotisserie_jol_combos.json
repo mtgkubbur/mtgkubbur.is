@@ -366,7 +366,7 @@
  {
   "id": "channel",
   "name": "Channel",
-  "what": "Borgar líf fyrir colourless bombu á turn 1 eða 2.",
+  "what": "Borgar líf fyrir colourless-bombu á turn 1 eða 2.",
   "pieces": [
    {
     "label": "",
@@ -834,7 +834,7 @@
  {
   "id": "gravecrawler",
   "name": "Gravecrawler + Warren Soultrader",
-  "what": "Óendanleg fórn með öðrum zombie-lausum payoff.",
+  "what": "Fórnar Gravecrawler aftur og aftur fyrir Treasure og 1 líf í hvert sinn.",
   "pieces": [
    {
     "label": "",

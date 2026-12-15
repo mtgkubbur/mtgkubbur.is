@@ -159,7 +159,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "rotisserie_local_tag": "óstaðfest",
         # Opt-in draft-bot panel (model from Cube Cobra, run in the browser).
         "rotisserie_bots_title": "Bottar",
-        "rotisserie_bots_intro": "Hvað myndi draft-botti velja? Slökkt þar til þú kveikir.",
+        "rotisserie_bots_intro": "Hvað myndi draftbotti velja? Slökkt þar til þú kveikir.",
         "rotisserie_bots_show": "Sýna bottana",
         "rotisserie_bots_hide": "Fela bottana",
         "rotisserie_bots_loading": "Sæki módelið (1,8 MB)…",
@@ -170,15 +170,15 @@ STRINGS: dict[str, dict[str, str]] = {
             "Röðin sem botti með pool {who} myndi velja úr því sem er eftir. "
             "Súlan sýnir hve sterkt hann kýs spilið miðað við það efsta."
         ),
-        "rotisserie_bots_sim_title": "Hvað verður farið?",
+        "rotisserie_bots_sim_title": "Hvaða spil verða farin?",
         "rotisserie_bots_sim_help_turn": (
             "Bottar velja fyrir hina, {sims} sinnum. Talan sýnir í hve mörgum hermunum spilið var farið "
-            "áður en röðin kom aftur að {who}. Hún sýnir ekki hver tók það, "
+            "áður en röðin kom aftur að {who}. Hún sýnir ekki hver tók það "
             "og gerir ekki ráð fyrir neinu vali hjá {who}."
         ),
         "rotisserie_bots_sim_help_n": (
             "Bottar velja næstu {n} val, {sims} sinnum. Talan sýnir í hve mörgum hermunum spilið var farið "
-            "eftir þau. Hún sýnir ekki hver tók það."
+            "að þeim loknum. Hún sýnir ekki hver tók það."
         ),
         "rotisserie_bots_sim_top": "Oftast farið",
         "rotisserie_sort_elo": "Cube Cobra Elo",
