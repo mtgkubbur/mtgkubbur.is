@@ -137,6 +137,48 @@ STRINGS: dict[str, dict[str, str]] = {
         "rotisserie_sort_name": "Nafni",
         "rotisserie_cmc_label": "Mana value",
         "rotisserie_clear": "Hreinsa síur",
+        "rotisserie_updated": "Uppfært",
+        "rotisserie_me_label": "Ég er",
+        "rotisserie_me_none": "— veldu —",
+        "rotisserie_turn_now": "Þú átt {n} val núna",
+        "rotisserie_turn_wait": "{n} val hjá öðrum þar til þú átt næst",
+        "rotisserie_turn_done": "Þú átt ekki fleiri val",
+        "rotisserie_queue_label": "Næstu val",
+        "rotisserie_taken": "Tekið",
+        # Picks the visitor adds by hand between sheet syncs (browser-only).
+        "rotisserie_local_title": "Val sem vantar á síðuna",
+        "rotisserie_local_help": (
+            "Síðan les skjalið á hálftíma fresti. Bættu hér við spilum sem hafa verið valin síðan. "
+            "Þetta sést aðeins í þínum vafra og hverfur þegar skjalið nær því."
+        ),
+        "rotisserie_local_placeholder": "Nafn á spili…",
+        "rotisserie_local_add": "Bæta við",
+        "rotisserie_local_undo": "Taka síðasta til baka",
+        "rotisserie_local_clear": "Hreinsa allt",
+        "rotisserie_local_missing": "Þetta spil er ekki eftir í kubbnum",
+        "rotisserie_local_tag": "óstaðfest",
+        # Opt-in draft-bot panel (model from Cube Cobra, run in the browser).
+        "rotisserie_bots_title": "Bottar",
+        "rotisserie_bots_intro": "Hvað myndi draft-botti velja? Slökkt þar til þú kveikir.",
+        "rotisserie_bots_show": "Sýna bottana",
+        "rotisserie_bots_hide": "Fela bottana",
+        "rotisserie_bots_loading": "Sæki módelið (1,8 MB)…",
+        "rotisserie_bots_failed": "Tókst ekki að sækja módelið",
+        "rotisserie_bots_seat": "Pool",
+        "rotisserie_bots_rank_title": "Bottinn myndi velja",
+        "rotisserie_bots_sim_title": "Hvað gæti horfið?",
+        "rotisserie_bots_horizon_turn": "Fram að næsta vali",
+        "rotisserie_bots_horizon_n": "Næstu {n} val",
+        "rotisserie_bots_run": "Keyra hermun",
+        "rotisserie_bots_running": "Hermi… {k} / {n}",
+        "rotisserie_bots_order": "{n} val",
+        "rotisserie_bots_gone": "horfið í {k} af {n}",
+        "rotisserie_bots_none": "Engin val eftir til að herma",
+        "rotisserie_bots_caveat": (
+            "Módelið er frá Cube Cobra og lærði á booster draft. Það metur almennt power vel "
+            "en vanmetur þröng combo-spil. Þetta er annað álit og hermun, ekki spá."
+        ),
+        "rotisserie_bots_unknown": "Módelið þekkir ekki custom spilin ({n}).",
         # ---- Rotisserie deckbuilder (/rotisserie/deck, unlisted) ----
         "rotisserie_deck_title": "Deckbuilder",
         "rotisserie_deck_desc": "Meta Memories — smíðaðu deck úr þínu pooli",

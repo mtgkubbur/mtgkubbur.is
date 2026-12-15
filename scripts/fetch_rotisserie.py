@@ -133,6 +133,9 @@ def build_payload(
         "current_round": _current_round(grid, slots),
         "next_player": _next_player(grid, slots),
         "players": list(grid.players),
+        # Every [row, player index] cell in draft order, so the page can show
+        # whose turns are coming without re-deriving the double-pick snake.
+        "slots": [[r, p] for r, p in slots],
         "pools": pools,
         "remaining": remaining,
         "log": log,
@@ -200,8 +203,7 @@ def validate(payload: dict, cube_names: list[str], previous: dict | None) -> Non
         if mutated:
             changes = [f"{cell}: {old_cells[cell]!r} -> {new_cells[cell]!r}" for cell in mutated[:10]]
             raise ValueError(
-                "previously observed pick(s) were mutated, not retracted "
-                f"(card changed at the same cell): {changes}"
+                f"previously observed pick(s) were mutated, not retracted (card changed at the same cell): {changes}"
             )
 
 

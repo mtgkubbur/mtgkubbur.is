@@ -12,6 +12,7 @@ deckbuilder state lives under the un-namespaced localStorage keys).
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
+from app.config import STATIC_DIR
 from app.strings import STRINGS
 from app.templating import templates
 
@@ -40,9 +41,20 @@ DRAFT_PAGES: dict[str, dict[str, str]] = {
 }
 
 
+def _bots_url(slug: str) -> str:
+    """The draft-bot model for this cube, if one has been built
+    (scripts/rotisserie/build_bot_model.py); "" hides the bot panel."""
+    name = "rotisserie_bots.bin" if slug == "meta" else f"rotisserie_{slug}_bots.bin"
+    path = STATIC_DIR / "data" / name
+    if not path.is_file():
+        return ""
+    return f"/static/data/{name}?v={int(path.stat().st_mtime)}"
+
+
 def _rot(slug: str) -> dict[str, str]:
     cfg = DRAFT_PAGES[slug]
     return {
+        "bots_url": _bots_url(slug),
         "slug": slug,
         "home_url": cfg["base"],
         "deck_url": f"{cfg['base']}/deck",

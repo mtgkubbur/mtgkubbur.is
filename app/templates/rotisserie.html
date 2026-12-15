@@ -6,18 +6,34 @@
 
 {% block content %} {% include "components/page_header.html" %}
 
-<div class="rot-content" data-rot-data="{{ rot.data_url }}">
+<div class="rot-content" data-rot-data="{{ rot.data_url }}" data-rot-ns="{{ rot.ns }}" data-rot-bots="{{ rot.bots_url }}">
   <p class="rd-link"><a href="{{ rot.deck_url }}">{{ S.rotisserie_deck_link }}</a></p>
-  <div id="rot-status" class="rot-status"></div>
+  <div class="rot-top">
+    <div id="rot-status" class="rot-status"></div>
+    <div id="rot-me" class="rot-me"></div>
+    <div id="rot-local"></div>
+    <nav class="rot-jump">
+      <a href="#rot-pools-title">{{ S.rotisserie_pools }}</a>
+      <a href="#rot-remaining-title">{{ S.rotisserie_remaining }}</a>
+      <a href="#rot-log-title">{{ S.rotisserie_log }}</a>
+    </nav>
+  </div>
 
-  <h2 class="rot-section-title">{{ S.rotisserie_pools }}</h2>
+  {% if rot.bots_url %}
+  <section>
+    <h2 class="rot-section-title">{{ S.rotisserie_bots_title }}</h2>
+    <div id="rot-bots" class="rot-bots"></div>
+  </section>
+  {% endif %}
+
+  <h2 id="rot-pools-title" class="rot-section-title">{{ S.rotisserie_pools }}</h2>
   <div class="rot-toolbar">
     <label for="rot-pool-order">{{ S.rotisserie_order_label }}:</label>
     <select id="rot-pool-order" class="mtg-select"></select>
   </div>
   <div id="rot-pools"></div>
 
-  <h2 class="rot-section-title">{{ S.rotisserie_remaining }}</h2>
+  <h2 id="rot-remaining-title" class="rot-section-title">{{ S.rotisserie_remaining }}</h2>
   <div class="rot-filters">
     <input id="rot-search" type="search" placeholder="{{ S.rotisserie_search }}" aria-label="{{ S.rotisserie_search }}" />
     <div id="rot-colour-filters" class="rot-colour-filters"></div>
@@ -30,7 +46,7 @@
   </div>
   <div id="rot-remaining"></div>
 
-  <h2 class="rot-section-title">{{ S.rotisserie_log }}</h2>
+  <h2 id="rot-log-title" class="rot-section-title">{{ S.rotisserie_log }}</h2>
   <div id="rot-log"></div>
 </div>
 
@@ -40,5 +56,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script type="module" src="/static/js/rotisserie.js?v=4"></script>
+<script type="module" src="/static/js/rotisserie.js?v=5"></script>
 {% endblock %}

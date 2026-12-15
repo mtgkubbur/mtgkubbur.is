@@ -1353,6 +1353,55 @@
 }
 .rot-lightbox img { max-width: min(94vw, 488px); max-height: 92vh; border-radius: 12px; }
 
+/* Seat strip, local picks and bot panel */
+.rot-top { display: flex; flex-direction: column; gap: 0.75rem; }
+.rot-help { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 0.6rem; max-width: 46rem; }
+.rot-me { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: 0.92rem; }
+.rot-me-pick { display: flex; align-items: center; gap: 0.5rem; }
+.rot-turn { margin: 0; font-weight: 600; }
+.rot-turn.is-now { color: var(--mtg-gold); }
+.rot-queue { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 100%; min-width: 0; }
+.rot-queue > span { flex: 0 0 auto; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.75; }
+.rot-queue ol { display: flex; gap: 0.3rem; list-style: none; margin: 0; padding: 0 0 0.25rem; overflow-x: auto; }
+.rot-queue li {
+  flex: 0 0 auto; border: 1px solid var(--border-default); border-radius: 999px;
+  padding: 0.1rem 0.55rem; font-size: 0.85rem; white-space: nowrap; background: var(--surface-soft);
+}
+.rot-queue li.is-me { border-color: var(--mtg-gold); box-shadow: inset 0 0 0 1px var(--mtg-gold); font-weight: 600; }
+.rot-jump { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9rem; }
+
+.rot-local { border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 0.5rem 0.75rem; background: var(--surface-card); }
+.rot-local[open] { padding-bottom: 0.75rem; }
+.rot-local summary { cursor: pointer; font-size: 0.92rem; }
+.rot-local .rot-help { margin-top: 0.5rem; }
+.rot-local-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
+.rot-local-form input {
+  flex: 1 1 12rem; min-width: 0; border: 1px solid var(--border-default); border-radius: 6px;
+  padding: 0.3rem 0.5rem; background: var(--surface-soft); color: var(--text-primary); font-size: 1rem;
+}
+.rot-local-msg { margin: 0.5rem 0 0; font-size: 0.88rem; color: var(--mtg-red, #b3312b); }
+.rot-local-list { margin: 0.6rem 0 0; padding-left: 1.4rem; font-size: 0.92rem; }
+.rot-local-actions { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+.rot-local-tag { font-style: normal; font-size: 0.75rem; opacity: 0.7; border: 1px solid var(--border-default); border-radius: 999px; padding: 0 0.4rem; }
+.rot-taken { list-style: none; margin: 0 0 0.75rem; padding: 0; font-size: 0.92rem; }
+.rot-taken span { opacity: 0.65; }
+
+.rot-bots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem 2rem; margin-top: 0.75rem; }
+.rot-bots-head { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.75; margin: 0 0 0.4rem; }
+.rot-bot-list { list-style: none; margin: 0; padding: 0; counter-reset: bot; }
+.rot-bot-list li {
+  counter-increment: bot; display: grid; grid-template-columns: 1.4rem 30px minmax(0, 1fr) 4.5rem auto;
+  align-items: center; gap: 0.5rem; padding: 0.2rem 0; border-bottom: 1px solid var(--border-default); font-size: 0.92rem;
+}
+.rot-bot-list li::before { content: counter(bot); opacity: 0.6; font-variant-numeric: tabular-nums; text-align: right; }
+.rot-bot-thumb { width: 30px; height: 42px; border-radius: 3px; object-fit: cover; display: block; }
+.rot-bot-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rot-bot-bar { height: 6px; border-radius: 3px; background: var(--surface-soft); overflow: hidden; }
+.rot-bot-bar i { display: block; height: 100%; background: var(--mtg-gold); }
+.rot-bot-gone { font-size: 0.8rem; opacity: 0.75; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rot-bots button[disabled] { opacity: 0.5; cursor: default; }
+.rot-bots .rot-toolbar { flex-wrap: wrap; }
+
 @media (max-width: 640px) {
   /* Height stays derived from the inherited aspect-ratio (146:204), so the
      narrower 120px card is still ~168px tall and the -135px overlap below
@@ -1361,6 +1410,10 @@
   .rot-stack .rot-card + .rot-card { margin-top: -135px; }
   .rot-log-list li { grid-template-columns: 2.5rem 1fr; }
   .rot-log-list li .rot-log-card { grid-column: 1 / -1; }
+  .rot-status .player-summary { flex-wrap: wrap; row-gap: 0.75rem; }
+  .rot-status .player-summary .stat { padding: 0 0.9rem; }
+  .rot-bot-list li { grid-template-columns: 1.2rem 30px minmax(0, 1fr) 3rem; }
+  .rot-bot-list li .rot-bot-gone { grid-column: 3 / -1; }
 }\n
 /* ── Rotisserie deckbuilder (/rotisserie/deck) ─────────────────────────── */
 .rd-back, .rd-link { margin: 0; font-size: 0.9rem; }

@@ -1,9 +1,46 @@
 // Rotisserie draft page — one fetch of /data/rotisserie, then render status,
-// per-player pools, the remaining pool browser and the pick log.
+// whose turn is coming, per-player pools, the remaining pool browser and the
+// pick log. Picks the visitor adds by hand between sheet syncs are laid over
+// the published state (rotisserie-logic.js); the opt-in bot panel loads its
+// model only when switched on (rotisserie-bots.js).
+import { applyLocal, groupQueue, takenBy, turnInfo, upcoming } from "./rotisserie-logic.js?v=1";
+
 const S = window.STR;
+const ROOT = document.querySelector(".rot-content");
+const NS = ROOT?.dataset.rotNs || "";
+const BOTS_URL = ROOT?.dataset.rotBots || "";
+
+// localStorage can throw (private mode, blocked storage); the page works
+// without it, it just forgets.
+const store = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {
+      /* forget */
+    }
+  },
+};
+// Shared with the deckbuilder, so choosing yourself once covers both pages.
+const ME_KEY = `rot-deck:${NS}last-player`;
+const LOCAL_KEY = `rot-local:${NS}`;
+const BOTS_KEY = `rot-bots:${NS}`;
+
+const fill = (template, values) => String(template).replace(/\{(\w+)\}/g, (_, k) => values[k] ?? "");
 
 const els = {
   status: document.getElementById("rot-status"),
+  me: document.getElementById("rot-me"),
+  local: document.getElementById("rot-local"),
+  bots: document.getElementById("rot-bots"),
   pools: document.getElementById("rot-pools"),
   poolOrder: document.getElementById("rot-pool-order"),
   remaining: document.getElementById("rot-remaining"),
@@ -17,8 +54,13 @@ const els = {
   lightbox: document.getElementById("rot-lightbox"),
 };
 
-let draft = null;
+let published = null; // the state as the site serves it
+let draft = null; // published + the visitor's local picks; what everything renders
+let local = []; // [{slot, card}], see applyLocal
+let queue = []; // upcoming picks, in order
+let me = "";
 let cards = {};
+let fetchedAt = 0;
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -198,7 +240,138 @@ function renderStatus() {
                <span class="stat-value">${esc(fmtSeen(lastSeen))}</span></div>`
           : ""
       }
+      ${
+        draft.generated_at
+          ? `<div class="stat"><span class="stat-label">${esc(S.rotisserie_updated)}</span>
+               <span class="stat-value">${esc(fmtSeen(draft.generated_at))}</span></div>`
+          : ""
+      }
     </div>`;
+}
+
+// ── 1b. My seat and the turns coming up ──
+// A draft-order question the sheet answers only by counting cells: how many
+// cards go before I pick again. Counted in picks, not players, because after
+// the double-pick switch one player's turn is two cards (four at the ends).
+const QUEUE_SHOWN = 24;
+
+function renderMe() {
+  const options = [`<option value="">${esc(S.rotisserie_me_none)}</option>`]
+    .concat(draft.players.map((p) => `<option value="${esc(p)}"${p === me ? " selected" : ""}>${esc(p)}</option>`))
+    .join("");
+
+  let turn = "";
+  if (me && queue.length > 0) {
+    const info = turnInfo(queue, me);
+    const parts = [];
+    if (info.now > 0) parts.push(fill(S.rotisserie_turn_now, { n: info.now }));
+    if (info.next) parts.push(fill(S.rotisserie_turn_wait, { n: info.between.length }));
+    else if (info.now === 0) parts.push(S.rotisserie_turn_done);
+    turn = `<p class="rot-turn${info.now > 0 ? " is-now" : ""}">${esc(parts.join(" · "))}</p>`;
+  }
+
+  const chips = groupQueue(queue.slice(0, QUEUE_SHOWN))
+    .map(
+      (g) =>
+        `<li class="${g.player === me ? "is-me" : ""}">${esc(g.player)}${g.n > 1 ? ` <b>×${g.n}</b>` : ""}</li>`,
+    )
+    .join("");
+
+  els.me.innerHTML = `
+    <label class="rot-me-pick">${esc(S.rotisserie_me_label)}
+      <select id="rot-me-select" class="mtg-select">${options}</select></label>
+    ${turn}
+    ${chips ? `<div class="rot-queue"><span>${esc(S.rotisserie_queue_label)}</span><ol>${chips}</ol></div>` : ""}`;
+}
+
+// ── 1c. Picks the sheet sync has not caught up with ──
+// The site reads the sheet every half hour. In between, the visitor can add
+// the cards picked since; they go to whoever is next in the real order and
+// live only in this browser. Everything on the page, bots included, then
+// works from the adjusted state.
+function saveLocal() {
+  store.set(LOCAL_KEY, local.length > 0 ? JSON.stringify(local) : null);
+}
+
+function loadLocal() {
+  try {
+    const parsed = JSON.parse(store.get(LOCAL_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.filter((e) => Number.isInteger(e?.slot) && typeof e?.card === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function renderLocal(message = "") {
+  const wasOpen = els.local.querySelector("details")?.open;
+  const open = wasOpen || local.length > 0 ? " open" : "";
+  const names = [...new Set(draft.remaining)].sort((a, b) => a.localeCompare(b, "is"));
+  const next = queue[0]?.player;
+  const rows = draft.log
+    .filter((e) => e.local)
+    .reverse()
+    .map((e) => `<li><b>${esc(e.player)}</b> ${esc(cards[e.card]?.name || e.card)}</li>`)
+    .join("");
+
+  els.local.innerHTML = `<details class="rot-local"${open}>
+      <summary>${esc(S.rotisserie_local_title)}${local.length > 0 ? ` <b>(${local.length})</b>` : ""}</summary>
+      <p class="rot-help">${esc(S.rotisserie_local_help)}</p>
+      ${
+        next
+          ? `<form id="rot-local-form" class="rot-local-form">
+               <span>${esc(S.rotisserie_next)}: <b>${esc(next)}</b></span>
+               <input id="rot-local-input" list="rot-local-names" autocomplete="off"
+                 placeholder="${esc(S.rotisserie_local_placeholder)}" aria-label="${esc(S.rotisserie_local_placeholder)}" />
+               <datalist id="rot-local-names">${names.map((n) => `<option value="${esc(n)}"></option>`).join("")}</datalist>
+               <button type="submit" class="rot-clear-btn">${esc(S.rotisserie_local_add)}</button>
+             </form>`
+          : ""
+      }
+      ${message ? `<p class="rot-local-msg" role="status">${esc(message)}</p>` : ""}
+      ${rows ? `<ol class="rot-local-list">${rows}</ol>` : ""}
+      ${
+        local.length > 0
+          ? `<div class="rot-local-actions">
+               <button type="button" class="rot-clear-btn" data-local="undo">${esc(S.rotisserie_local_undo)}</button>
+               <button type="button" class="rot-clear-btn" data-local="clear">${esc(S.rotisserie_local_clear)}</button>
+             </div>`
+          : ""
+      }
+    </details>`;
+}
+
+function addLocalPick(text) {
+  const wanted = text.trim().toLowerCase();
+  if (!wanted || queue.length === 0) return;
+  const card = draft.remaining.find((n) => n.toLowerCase() === wanted);
+  if (!card) {
+    renderLocal(S.rotisserie_local_missing);
+    document.getElementById("rot-local-input")?.focus();
+    return;
+  }
+  local.push({ slot: queue[0].slot, card });
+  refresh();
+  document.getElementById("rot-local-input")?.focus();
+}
+
+function initSeatAndLocal() {
+  els.me.addEventListener("change", (ev) => {
+    if (ev.target.id !== "rot-me-select") return;
+    me = ev.target.value;
+    store.set(ME_KEY, me || null);
+    renderMe();
+    renderBots();
+  });
+  els.local.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    addLocalPick(document.getElementById("rot-local-input")?.value || "");
+  });
+  els.local.addEventListener("click", (ev) => {
+    const action = ev.target.closest?.("button[data-local]")?.dataset.local;
+    if (!action) return;
+    local = action === "undo" ? local.slice(0, -1) : [];
+    refresh();
+  });
 }
 
 // The sheet carries no timestamps, so this is when the sync job first observed
@@ -419,15 +592,35 @@ function renderRemaining(forceOpen = false) {
 
   const summary = `${shown.length} / ${entries.length} ${esc(S.rotisserie_cards_count)}`;
   const body =
-    shown.length === 0
+    takenLines() +
+    (shown.length === 0
       ? `<p class="empty-state">${esc(S.rotisserie_no_matches)}</p>`
-      : `<div class="rot-grid">${shown.map(cardTile).join("")}</div>`;
+      : `<div class="rot-grid">${shown.map(cardTile).join("")}</div>`);
 
   // <details> keeps 531 images collapsed on day one without any JS state.
   const open = els.remaining.querySelector("details")?.open || forceOpen ? " open" : "";
   els.remaining.innerHTML = `<details class="rot-remaining"${open}>
       <summary>${summary}</summary>${body}
     </details>`;
+}
+
+// A search for a card that is gone should say who has it, not just "no match".
+const TAKEN_MIN_CHARS = 3;
+const TAKEN_SHOWN = 6;
+
+function takenLines() {
+  if (filters.text.length < TAKEN_MIN_CHARS) return "";
+  const names = [...new Set(draft.log.map((e) => e.card))].filter((name) =>
+    `${name} ${cards[name]?.name || ""}`.toLowerCase().includes(filters.text),
+  );
+  const lines = names.slice(0, TAKEN_SHOWN).flatMap((name) =>
+    takenBy(draft, name).map(
+      (t) =>
+        `<li>${esc(S.rotisserie_taken)}: <b>${esc(cards[name]?.name || name)}</b> — ${esc(t.player)}
+           <span>(${esc(S.rotisserie_round)} ${t.round})</span></li>`,
+    ),
+  );
+  return lines.length > 0 ? `<ul class="rot-taken">${lines.join("")}</ul>` : "";
 }
 
 // ── 4. Pick log ──
@@ -441,16 +634,276 @@ function renderLog() {
       (e) => `<li>
         <span class="rot-log-round">${esc(S.rotisserie_round)} ${e.round}</span>
         <span class="rot-log-player">${esc(e.player)}</span>
-        <span class="rot-log-card">${esc(cards[e.card]?.name || e.card)}</span>
+        <span class="rot-log-card">${esc(cards[e.card]?.name || e.card)}${
+          e.local ? ` <em class="rot-local-tag">${esc(S.rotisserie_local_tag)}</em>` : ""
+        }</span>
       </li>`,
     )
     .join("")}</ul>`;
 }
 
+// ── 5. Draft bots (opt-in) ──
+// Cube Cobra's draft-bot model for this cube, run here in the browser. Off
+// until the visitor asks: nobody gets machine advice they did not want, and
+// the 1.8 MB model is only fetched then. Shows ranks and how often cards
+// vanish in simulated continuations, never a bare probability: the model
+// learned booster drafts, so its numbers are not forecasts for this draft.
+const BOT_TOP = 10;
+const BOT_SIMS = 300;
+const BOT_GONE_SHOWN = 12;
+const BOT_HORIZONS = [8, 16, 24];
+
+const bots = { on: false, lib: null, model: null, error: false, loading: false, seat: "", horizon: "turn", result: null, busy: false, run: 0 };
+
+async function ensureModel() {
+  if (bots.model || bots.error || bots.loading) return;
+  bots.loading = true;
+  try {
+    const [lib, resp] = await Promise.all([import("./rotisserie-bots.js?v=1"), fetch(BOTS_URL)]);
+    if (!resp.ok) throw new Error(String(resp.status));
+    bots.lib = lib;
+    bots.model = lib.parseModel(await resp.arrayBuffer());
+  } catch (err) {
+    console.error(err);
+    bots.error = true;
+  }
+  bots.loading = false;
+  renderBots();
+}
+
+function botState() {
+  const { model } = bots;
+  const left = new Int16Array(model.names.length);
+  for (const name of draft.remaining) {
+    const i = model.index.get(name);
+    if (i !== undefined) left[i] += 1;
+  }
+  const pools = draft.players.map((p) =>
+    (draft.pools[p] || []).map((name) => model.index.get(name)).filter((i) => i !== undefined),
+  );
+  return { left, pools };
+}
+
+// The picks to simulate: the other players' picks before the chosen seat's
+// next turn, or simply the next N picks.
+function botOrder() {
+  const slots = bots.horizon === "turn" ? turnInfo(queue, bots.seat).between : queue.slice(0, Number(bots.horizon));
+  return slots.map((q) => draft.players.indexOf(q.player));
+}
+
+function botThumb(name) {
+  const card = cards[name];
+  return card?.img_small
+    ? `<img class="rot-card rot-bot-thumb" loading="lazy" src="${esc(card.img_small)}"
+         data-full="${esc(card.img_normal || "")}" alt="${esc(card.name || name)}" tabindex="0" role="button" />`
+    : `<span class="rot-bot-thumb"></span>`;
+}
+
+function renderBots() {
+  if (!els.bots) return;
+  const toggle = `<button type="button" class="rot-clear-btn" data-bots="toggle" aria-pressed="${bots.on}">
+      ${esc(bots.on ? S.rotisserie_bots_hide : S.rotisserie_bots_show)}</button>`;
+  if (!bots.on) {
+    els.bots.innerHTML = `<p class="rot-help">${esc(S.rotisserie_bots_intro)}</p>${toggle}`;
+    return;
+  }
+  if (bots.error) {
+    els.bots.innerHTML = `${toggle}<p class="rot-help">${esc(S.rotisserie_bots_failed)}</p>`;
+    return;
+  }
+  if (!bots.model) {
+    els.bots.innerHTML = `${toggle}<p class="rot-help">${esc(S.rotisserie_bots_loading)}</p>`;
+    ensureModel();
+    return;
+  }
+
+  if (!draft.players.includes(bots.seat)) bots.seat = me || draft.next_player || draft.players[0];
+  const { model, lib } = bots;
+  const state = botState();
+  const seat = draft.players.indexOf(bots.seat);
+  const ranked = lib.rank(model, state.pools[seat], state.left, BOT_TOP);
+  const best = ranked[0]?.p || 1;
+  const result = bots.result;
+
+  const seatOptions = draft.players
+    .map((p) => `<option value="${esc(p)}"${p === bots.seat ? " selected" : ""}>${esc(p)}</option>`)
+    .join("");
+  const goneText = (card) =>
+    result ? `<span class="rot-bot-gone">${esc(fill(S.rotisserie_bots_gone, { k: result.gone[card], n: result.sims }))}</span>` : "";
+  const rankRows = ranked
+    .map(
+      (r) => `<li>${botThumb(r.name)}
+          <span class="rot-bot-name">${esc(cards[r.name]?.name || r.name)}</span>
+          <span class="rot-bot-bar"><i style="width:${Math.max(4, Math.round((100 * r.p) / best))}%"></i></span>
+          ${goneText(r.card)}</li>`,
+    )
+    .join("");
+
+  const order = botOrder();
+  const horizonOptions = [`<option value="turn"${bots.horizon === "turn" ? " selected" : ""}>${esc(
+    S.rotisserie_bots_horizon_turn,
+  )}: ${esc(bots.seat)}</option>`]
+    .concat(
+      BOT_HORIZONS.map(
+        (n) =>
+          `<option value="${n}"${String(n) === String(bots.horizon) ? " selected" : ""}>${esc(
+            fill(S.rotisserie_bots_horizon_n, { n }),
+          )}</option>`,
+      ),
+    )
+    .join("");
+  const who = groupQueue(order.map((i) => ({ player: draft.players[i] })))
+    .map((g) => `${esc(g.player)}${g.n > 1 ? ` ×${g.n}` : ""}`)
+    .join(" · ");
+
+  let goneRows = "";
+  if (result) {
+    goneRows = Array.from(result.gone, (k, card) => ({ k, card }))
+      .filter((r) => r.k > 0)
+      .sort((a, b) => b.k - a.k)
+      .slice(0, BOT_GONE_SHOWN)
+      .map(
+        (r) => `<li>${botThumb(model.names[r.card])}
+            <span class="rot-bot-name">${esc(cards[model.names[r.card]]?.name || model.names[r.card])}</span>
+            <span class="rot-bot-bar"><i style="width:${Math.max(4, Math.round((100 * r.k) / result.sims))}%"></i></span>
+            ${goneText(r.card)}</li>`,
+      )
+      .join("");
+  }
+
+  els.bots.innerHTML = `${toggle}
+    <p class="rot-help">${esc(S.rotisserie_bots_caveat)}
+      ${model.unknown.length > 0 ? esc(fill(S.rotisserie_bots_unknown, { n: model.unknown.length })) : ""}</p>
+    <div class="rot-bots-grid">
+      <div>
+        <div class="rot-toolbar">
+          <label for="rot-bots-seat">${esc(S.rotisserie_bots_seat)}:</label>
+          <select id="rot-bots-seat" class="mtg-select">${seatOptions}</select>
+        </div>
+        <h3 class="rot-bots-head">${esc(S.rotisserie_bots_rank_title)}</h3>
+        <ol class="rot-bot-list">${rankRows}</ol>
+      </div>
+      <div>
+        <div class="rot-toolbar">
+          <select id="rot-bots-horizon" class="mtg-select" aria-label="${esc(S.rotisserie_bots_sim_title)}">${horizonOptions}</select>
+          <button type="button" class="rot-clear-btn" data-bots="run"${order.length === 0 || bots.busy ? " disabled" : ""}>
+            ${esc(S.rotisserie_bots_run)}</button>
+        </div>
+        <h3 class="rot-bots-head">${esc(S.rotisserie_bots_sim_title)}</h3>
+        <p class="rot-help" id="rot-bots-progress">${
+          order.length === 0
+            ? esc(S.rotisserie_bots_none)
+            : `${esc(fill(S.rotisserie_bots_order, { n: order.length }))}: ${who}`
+        }</p>
+        ${goneRows ? `<ol class="rot-bot-list">${goneRows}</ol>` : ""}
+      </div>
+    </div>`;
+}
+
+async function runBots() {
+  const order = botOrder();
+  if (!bots.model || bots.busy || order.length === 0) return;
+  const run = ++bots.run;
+  const state = botState();
+  bots.busy = true;
+  renderBots();
+  const result = await bots.lib.simulate(bots.model, {
+    pools: state.pools,
+    left: state.left,
+    order,
+    sims: BOT_SIMS,
+    onProgress: (k, n) => {
+      const el = document.getElementById("rot-bots-progress");
+      if (el && run === bots.run) el.textContent = fill(S.rotisserie_bots_running, { k, n });
+    },
+  });
+  bots.busy = false;
+  // The draft moved or the question changed while this ran: drop the answer.
+  if (run === bots.run) bots.result = result;
+  renderBots();
+}
+
+// Any change to the state or the question makes an earlier simulation stale.
+function resetBotResult() {
+  bots.result = null;
+  bots.run += 1;
+  bots.busy = false;
+}
+
+function initBots() {
+  if (!els.bots) return;
+  bots.on = store.get(BOTS_KEY) === "1";
+  els.bots.addEventListener("click", (ev) => {
+    const action = ev.target.closest?.("button[data-bots]")?.dataset.bots;
+    if (action === "toggle") {
+      bots.on = !bots.on;
+      store.set(BOTS_KEY, bots.on ? "1" : null);
+      renderBots();
+    } else if (action === "run") {
+      runBots();
+    }
+  });
+  els.bots.addEventListener("change", (ev) => {
+    if (ev.target.id === "rot-bots-seat") bots.seat = ev.target.value;
+    else if (ev.target.id === "rot-bots-horizon") bots.horizon = ev.target.value;
+    else return;
+    resetBotResult();
+    renderBots();
+  });
+}
+
 // ── Boot ──
 // Which draft: the template names its data endpoint (/data/rotisserie for
 // Meta Memories, /data/rotisserie/<slug> for the others).
-const DATA_URL = document.querySelector(".rot-content")?.dataset.rotData || "/data/rotisserie";
+const DATA_URL = ROOT?.dataset.rotData || "/data/rotisserie";
+
+async function load() {
+  const resp = await fetch(DATA_URL);
+  if (!resp.ok) throw new Error(String(resp.status));
+  const payload = await resp.json();
+  if (!payload.draft || !payload.draft.players || !payload.draft.pools) {
+    throw new Error("malformed rotisserie payload");
+  }
+  published = payload.draft;
+  cards = payload.cards || {};
+  fetchedAt = Date.now();
+}
+
+// Recompute the effective state from the published one plus local picks, then
+// redraw everything that depends on it. Local picks the sheet has caught up
+// with fall away here.
+function refresh() {
+  const applied = applyLocal(published, local);
+  draft = applied.draft;
+  local = applied.kept;
+  saveLocal();
+  queue = upcoming(draft);
+  if (me && !draft.players.includes(me)) me = "";
+  renderStatus();
+  renderMe();
+  renderLocal();
+  renderPools();
+  renderRemaining();
+  renderLog();
+  resetBotResult();
+  renderBots();
+}
+
+// A tab left open shows an old draft with no sign of it; refetch when the
+// visitor comes back to it.
+const REFETCH_AFTER_MS = 2 * 60 * 1000;
+
+function initRefetch() {
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState !== "visible" || Date.now() - fetchedAt < REFETCH_AFTER_MS) return;
+    try {
+      await load();
+      refresh();
+    } catch (err) {
+      console.error(err); // keep showing what we have
+    }
+  });
+}
 
 async function init() {
   els.status.innerHTML = `<p class="empty-state">${esc(S.loading)}</p>`;
@@ -458,21 +911,16 @@ async function init() {
   // doesn't match the shape the renderers need (e.g. players present but
   // pools missing) must surface the same error state, not throw past it.
   try {
-    const resp = await fetch(DATA_URL);
-    if (!resp.ok) throw new Error(String(resp.status));
-    const payload = await resp.json();
-    draft = payload.draft;
-    cards = payload.cards || {};
-    if (!draft || !draft.players || !draft.pools) {
-      throw new Error("malformed rotisserie payload");
-    }
-    renderStatus();
+    await load();
+    me = store.get(ME_KEY) || "";
+    local = loadLocal();
     buildPoolOrderControl();
-    renderPools();
     buildFilterControls();
-    renderRemaining();
-    renderLog();
+    initSeatAndLocal();
+    initBots();
     initLightbox();
+    initRefetch();
+    refresh();
   } catch (err) {
     console.error(err);
     els.status.innerHTML = `<p class="empty-state">${esc(S.error)}</p>`;
