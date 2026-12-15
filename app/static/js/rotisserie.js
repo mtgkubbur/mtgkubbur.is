@@ -825,7 +825,7 @@ async function ensureModel() {
   if (bots.model || bots.error || bots.loading) return;
   bots.loading = true;
   try {
-    const [lib, resp] = await Promise.all([import("./rotisserie-bots.js?v=1"), fetch(BOTS_URL)]);
+    const [lib, resp] = await Promise.all([import("./rotisserie-bots.js?v=2"), fetch(BOTS_URL)]);
     if (!resp.ok) throw new Error(String(resp.status));
     bots.lib = lib;
     bots.model = lib.parseModel(await resp.arrayBuffer());
@@ -953,8 +953,12 @@ function renderBots() {
       .join("");
   }
 
+  const twinList = Object.entries(model.twins)
+    .map(([custom, twin]) => fill(S.rotisserie_bots_twin_pair, { custom, twin }))
+    .join(", ");
   els.bots.innerHTML = `${toggle}
     <p class="rot-help">${esc(S.rotisserie_bots_caveat)}
+      ${twinList ? esc(fill(S.rotisserie_bots_twins, { list: twinList })) : ""}
       ${model.unknown.length > 0 ? esc(fill(S.rotisserie_bots_unknown, { n: model.unknown.length })) : ""}</p>
     <div class="rot-bots-grid">
       <div>

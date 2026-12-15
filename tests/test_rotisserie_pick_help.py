@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from scripts import fetch_rotisserie
-from scripts.rotisserie import parse
+from scripts.rotisserie import drafts, parse
 
 ROOT = Path(__file__).parent.parent
 JS = ROOT / "app" / "static" / "js"
@@ -27,6 +27,16 @@ client = TestClient(app)
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
 
 PLAYERS = ("A", "B", "C", "D", "E", "F", "G", "H")
+
+# The Christmas cube's custom cards and the real card the bots treat each one as.
+TWINS = {
+    "Piercing Glare": "Night's Whisper",
+    "Breath of Belzenlok": "Read the Bones",
+    "Demonic Revelation": "Corpse Churn",
+    "Merchant's Plunder": "Ransack the Lab",
+    "Treasure Whelp": "Goldhound",
+    "Excavate": "Goblin Engineer",
+}
 
 
 def node(script: str, payload: dict | None = None):
@@ -270,6 +280,77 @@ def test_bots_never_rank_a_card_that_is_gone_or_unknown():
     assert got["n"] == 555 - 1 - got["unknown"]
 
 
+def test_every_custom_card_has_a_twin_and_none_is_unknown():
+    header = model_header()
+    assert header["twins"] == TWINS
+    assert header["unknown"] == []
+    assert set(TWINS) == {c.name for c in drafts.JOL.custom_cards}
+
+
+@needs_node
+def test_a_custom_card_scores_exactly_as_its_in_cube_twin():
+    """Night's Whisper is in the cube, so Piercing Glare must tie with it for every
+    pool, and holding both must count as holding one (the model's input is 0/1)."""
+    script = BOTS + (
+        "const ix = (n) => model.index.get(n);"
+        "const [glare, whisper] = [ix('Piercing Glare'), ix(\"Night's Whisper\")];"
+        "const pools = IN.map((p) => p.map(ix));"
+        "const same = pools.map((p) => { const s = B.scores(model, p); return s[glare] === s[whisper]; });"
+        "const one = B.scores(model, [whisper]);"
+        "const both = B.scores(model, [whisper, glare]);"
+        "const custom = B.scores(model, [glare]);"
+        "const eq = (a, b) => a.every((x, i) => x === b[i]);"
+        "console.log(JSON.stringify({same, bothIsOne: eq(one, both), customIsTwin: eq(one, custom)}))"
+    )
+    got = node(script, [[], ["Entomb", "Reanimate", "Underground Sea"], ["Tolarian Academy", "Tinker", "Mox Sapphire"]])
+    assert got["same"] == [True, True, True]
+    assert got["bothIsOne"] and got["customIsTwin"]
+
+
+@needs_node
+def test_out_of_cube_twins_follow_their_archetype():
+    """Excavate (as Goblin Engineer) and Treasure Whelp (as Goldhound) are wanted by
+    the decks their twins belong to and by nobody from an empty pool."""
+    script = BOTS + (
+        "const left = new Int16Array(model.names.length).fill(1);"
+        "const out = {};"
+        "for (const [k, pool] of Object.entries(IN)) {"
+        "  const names = B.rank(model, pool.map(n => model.index.get(n)), left, 600).map(x => x.name);"
+        "  out[k] = {excavate: names.indexOf('Excavate') + 1, whelp: names.indexOf('Treasure Whelp') + 1};"
+        "}"
+        "console.log(JSON.stringify(out))"
+    )
+    got = node(
+        script,
+        {
+            "empty": [],
+            "welder": ["Goblin Welder", "Daretti, Scrap Savant", "Mox Ruby"],
+            "aggro": ["Ragavan, Nimble Pilferer", "Monastery Swiftspear", "Dragon's Rage Channeler"],
+        },
+    )
+    assert 0 < got["welder"]["excavate"] < 60
+    assert got["empty"]["excavate"] > 200
+    assert 0 < got["aggro"]["whelp"] < 160
+    assert got["empty"]["whelp"] > 400
+
+
+@needs_node
+def test_a_card_the_model_does_not_know_adds_nothing_to_a_pool():
+    """Before the twins, a drafted custom card fed its unrelated Cube Cobra stand-in
+    into the pool. An unknown card must leave the scores as they were."""
+    script = BOTS + (
+        "const lotus = model.index.get('Black Lotus');"
+        "const before = B.scores(model, [lotus]);"
+        "model.known[lotus] = 0;"
+        "const after = B.scores(model, [lotus]);"
+        "const empty = B.scores(model, []);"
+        "const eq = (a, b) => a.every((x, i) => x === b[i]);"
+        "console.log(JSON.stringify({changedWhenKnown: !eq(before, empty), ignoredWhenUnknown: eq(after, empty)}))"
+    )
+    got = node(script)
+    assert got["changedWhenKnown"] and got["ignoredWhenUnknown"]
+
+
 @needs_node
 def test_simulation_is_repeatable_and_takes_one_card_per_pick():
     script = BOTS + (
@@ -323,8 +404,8 @@ def test_elo_file_covers_the_cube_except_custom_cards():
     cube = set(state["remaining"]) | {c for pool in state["pools"].values() for c in pool}
     elo = json.loads((MODEL.parent / "rotisserie_jol_elo.json").read_text(encoding="utf-8"))
     assert set(elo) <= cube
-    # The model's unknown cards are the custom ones; they have no Elo of their own.
-    assert cube - set(elo) == set(model_header()["unknown"])
+    # A custom card has no Elo of its own, even where the bots score it as a twin.
+    assert cube - set(elo) == {c.name for c in drafts.JOL.custom_cards}
     assert max(elo, key=elo.get) == "Black Lotus"
     assert all(isinstance(v, int) and 500 < v < 4000 for v in elo.values())
 

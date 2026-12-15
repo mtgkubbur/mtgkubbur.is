@@ -6,6 +6,11 @@
 // per card. A bot's pick probability is the softmax of the scores over the cards
 // still available. File layout: scripts/rotisserie/build_bot_model.py.
 //
+// A cube's custom cards are unknown to Cube Cobra. The model file gives each one
+// the rows of a real "twin" card (header.twins: custom name -> twin name), so the
+// bots treat it as that card. A card with no twin is `unknown`: never ranked or
+// taken, and ignored in a pool.
+//
 // The model learned from booster drafts. Faced with a whole cube it still ranks
 // generic power sensibly, but it takes narrow build-around cards far later than
 // a rotisserie drafter would: its output is a second opinion, not a forecast.
@@ -40,7 +45,14 @@ export function parseModel(buffer) {
   const index = new Map(header.names.map((name, i) => [name, i]));
   const known = new Uint8Array(header.names.length).fill(1);
   for (const name of header.unknown) known[index.get(name)] = 0;
-  return { names: header.names, index, known, unknown: header.unknown, version: header.version, w };
+  // same[i] is the card that i counts as in a pool: itself, or its twin where the
+  // twin is in the cube too (the model's input is 0/1 per real card).
+  const twins = header.twins || {};
+  const same = Int32Array.from(header.names, (_, i) => i);
+  for (const [custom, twin] of Object.entries(twins)) {
+    if (index.has(custom) && index.has(twin)) same[index.get(custom)] = index.get(twin);
+  }
+  return { names: header.names, index, known, same, twins, unknown: header.unknown, version: header.version, w };
 }
 
 // out[i] = bias[i] + rows[i]·x, with an optional relu. rows is [nOut][nIn].
@@ -56,11 +68,14 @@ function dense(rows, bias, x, nOut, relu) {
 }
 
 // Raw score per card for a pool given as card indexes. A card held twice
-// (a second fetch land) counts once, as it does on Cube Cobra.
+// (a second fetch land, or a custom card beside its in-cube twin) counts once,
+// as it does on Cube Cobra; a card the model does not know counts for nothing.
 export function scores(model, pool) {
   const { w } = model;
   const h = Float32Array.from(w.e1b);
-  for (const card of new Set(pool)) {
+  const held = new Set();
+  for (const card of pool) if (model.known[card]) held.add(model.same[card]);
+  for (const card of held) {
     const at = card * 512;
     for (let j = 0; j < 512; j++) h[j] += w.e1w[at + j];
   }

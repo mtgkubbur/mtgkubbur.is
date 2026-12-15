@@ -215,6 +215,8 @@ STRINGS: dict[str, dict[str, str]] = {
             "en vanmetur þröng combo-spil. Þetta er annað álit og hermun, ekki spá."
         ),
         "rotisserie_bots_unknown": "Módelið þekkir ekki custom spilin ({n}).",
+        "rotisserie_bots_twins": "Módelið þekkir ekki custom spilin og metur þau því eins og svipuð spil: {list}.",
+        "rotisserie_bots_twin_pair": "{custom} sem {twin}",
         # ---- Rotisserie deckbuilder (/rotisserie/deck, unlisted) ----
         "rotisserie_deck_title": "Deckbuilder",
         "rotisserie_deck_desc": "Meta Memories — smíðaðu deck úr þínu pooli",
