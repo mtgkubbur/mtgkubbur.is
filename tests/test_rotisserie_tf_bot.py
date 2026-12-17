@@ -111,3 +111,40 @@ def test_js_scores_empty_and_nonempty_pool_and_subset_parity(tmp_path: Path):
     assert "Black Lotus" in res["top5"]
     assert "Time Walk" in res["top5"]
     assert "Ancestral Recall" in res["top5"]
+
+
+def test_tf_bot_binary_carries_the_rotisserie_layer():
+    header, _ = _read_header(BIN_FILE)
+    roto = header["roto"]
+    assert roto["tau"] > 0 and roto["offsets"][0] == 0.0 and len(roto["offsets"]) == 3
+    assert len(roto["land_class"]) == len(header["names"])
+    by_name = dict(zip(header["names"], roto["land_class"], strict=True))
+    assert set(by_name.values()) == {0, 1, 2}
+    # a dual, a fetch land and a land that finds any basic are fixing lands; a utility land is not
+    assert [by_name[n] for n in ("Tundra", "Arid Mesa", "Prismatic Vista", "Fabled Passage")] == [1, 1, 1, 1]
+    assert [by_name[n] for n in ("Strip Mine", "Library of Alexandria")] == [2, 2]
+    assert [by_name[n] for n in ("Black Lotus", "Lightning Bolt")] == [0, 0]
+    assert all(by_name[n] == 0 for n in header["unknown"])
+
+
+@needs_node
+def test_js_roto_values_are_the_layer_on_the_scores(tmp_path: Path):
+    res = _run_node(
+        tmp_path,
+        """
+        const s = T.scores(model, []);
+        const v = T.rotoValues(model, s);
+        const r = model.roto;
+        let worst = 0, kept = true;
+        for (let i = 0; i < s.length; i++) {
+          const want = r.tau * s[i] + r.offsets[r.landClass[i]];
+          if (Number.isFinite(s[i])) worst = Math.max(worst, Math.abs(v[i] - want));
+          else kept = kept && v[i] === -Infinity;
+        }
+        let refused = false;
+        try { T.rotoValues({ ...model, roto: null }, s); } catch { refused = true; }
+        console.log(JSON.stringify({ worst, kept, refused, tau: r.tau, n: v.length, names: model.names.length }));
+        """,
+    )
+    assert res["worst"] == 0 and res["kept"] is True and res["refused"] is True
+    assert res["n"] == res["names"] and res["tau"] > 0

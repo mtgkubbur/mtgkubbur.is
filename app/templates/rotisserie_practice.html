@@ -11,7 +11,6 @@
   data-rot-data="{{ rot.data_url }}"
   data-rot-ns="{{ rot.ns }}"
   data-rot-slug="{{ rot.slug }}"
-  data-rot-bots="{{ rot.bots_url }}"
   data-rot-tf-bots="{{ rot.tf_bots_url }}"
   data-rot-roles="{{ rot.roles_url }}"
 >
@@ -19,71 +18,14 @@
 
   <section id="rp-setup" class="rp-panel">
     <h2 class="rot-section-title" style="margin-top:0;">{{ S.rotisserie_practice_setup }}</h2>
-    <div class="rp-setup-grid">
-      <div class="rp-field">
-        <label for="rp-format">{{ S.rotisserie_practice_format }}</label>
-        <select id="rp-format" class="mtg-select">
-          <option value="rotisserie">{{ S.rotisserie_practice_rotisserie }}</option>
-          <option value="booster">{{ S.rotisserie_practice_booster }}</option>
-        </select>
-      </div>
-      <div class="rp-field">
-        <label for="rp-seats">{{ S.rotisserie_practice_seats }}</label>
-        <select id="rp-seats" class="mtg-select">
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-          <option value="7">7</option>
-          <option value="8" selected>8</option>
-        </select>
-      </div>
-      <div class="rp-field">
-        <label for="rp-your-seat">{{ S.rotisserie_practice_your_seat }}</label>
-        <select id="rp-your-seat" class="mtg-select"></select>
-      </div>
-      <div class="rp-field" id="rp-roto-opts">
-        <label for="rp-rounds">{{ S.rotisserie_practice_rounds }}</label>
-        <div class="rp-inline">
-          <input id="rp-rounds" type="number" min="1" max="60" value="45" class="rp-num" />
-          <label class="rp-chk">
-            <input id="rp-double-after" type="checkbox" checked />
-            {{ S.rotisserie_practice_double_after }}
-          </label>
-        </div>
-      </div>
-      <div class="rp-field" id="rp-booster-opts" hidden>
-        <label for="rp-packs">{{ S.rotisserie_practice_packs }}</label>
-        <div class="rp-inline">
-          <input id="rp-packs" type="number" min="1" max="10" value="3" class="rp-num" />
-          <span class="rp-muted">×</span>
-          <input id="rp-psize" type="number" min="2" max="30" value="15" class="rp-num" />
-        </div>
-      </div>
-      <div class="rp-field">
-        <label for="rp-mode">{{ S.rotisserie_practice_mode }}</label>
-        <select id="rp-mode" class="mtg-select">
-          <option value="argmax" selected>{{ S.rotisserie_practice_mode_argmax }}</option>
-          <option value="sample">{{ S.rotisserie_practice_mode_sample }}</option>
-        </select>
-      </div>
-      <div class="rp-field">
-        <label for="rp-seed">{{ S.rotisserie_practice_seed }}</label>
-        <input id="rp-seed" type="text" class="rp-input" placeholder="{{ S.rotisserie_practice_seed_ph }}" />
-      </div>
+    <p id="rp-setup-note" class="rp-note" style="margin-top:0;"></p>
+    <div class="rp-field">
+      <label for="rp-your-seat">{{ S.rotisserie_practice_your_seat }}</label>
+      <select id="rp-your-seat" class="mtg-select"></select>
     </div>
-
-    <div class="rp-inline rp-fill-row">
-      <span class="rp-muted">{{ S.rotisserie_practice_fill_all }}</span>
-      <select id="rp-fill-bot" class="mtg-select"></select>
-      <button type="button" id="rp-fill-btn" class="rot-clear-btn">{{ S.rotisserie_practice_apply }}</button>
-    </div>
-
-    <div id="rp-seats-grid" class="rp-seats-grid"></div>
 
     <div class="rp-inline rp-actions-row">
-      <button type="button" id="rp-start-btn" class="rp-btn-primary">{{ S.rotisserie_practice_start }}</button>
+      <button type="button" id="rp-start-btn" class="rp-btn-primary" disabled>{{ S.rotisserie_practice_start }}</button>
       <button type="button" id="rp-resume-btn" class="rot-clear-btn" hidden></button>
       <span id="rp-setup-status" class="rp-muted"></span>
       <span id="rp-setup-err" class="rp-err"></span>
@@ -98,19 +40,9 @@
         <span id="rp-sub" class="rp-muted"></span>
         <span class="rp-spacer"></span>
         <label class="rp-chk">
-          <input id="rp-peek" type="checkbox" />
+          <input id="rp-peek" type="checkbox" checked />
           {{ S.rotisserie_practice_peek }}
         </label>
-        <label id="rp-topk-wrap" class="rp-inline rp-topk-wrap" hidden>
-          <span class="rp-muted">{{ S.rotisserie_practice_top }}:</span>
-          <select id="rp-topk" class="mtg-select">
-            <option value="1">1</option>
-            <option value="3" selected>3</option>
-            <option value="5">5</option>
-            <option value="8">8</option>
-          </select>
-        </label>
-        <select id="rp-pack-sort" class="mtg-select" aria-label="{{ S.rotisserie_order_label }}" hidden></select>
         <button type="button" id="rp-undo-btn" class="rot-clear-btn" disabled>{{ S.rotisserie_practice_undo }}</button>
         <button type="button" id="rp-auto-btn" class="rot-clear-btn">{{ S.rotisserie_practice_auto }}</button>
         <button type="button" id="rp-stop-btn" class="rot-clear-btn rp-btn-danger" hidden>{{ S.rotisserie_practice_stop }}</button>
@@ -137,8 +69,7 @@
           </label>
           <span id="rp-shown" class="rp-muted rp-mono" style="margin-left:auto;"></span>
         </div>
-        <div id="rp-topk-strip"></div>
-        <p id="rp-caveat" class="rp-note" hidden>{{ S.rotisserie_bots_caveat }}</p>
+        <p id="rp-caveat" class="rp-note" hidden>{{ S.rotisserie_practice_caveat }}</p>
         <div id="rp-board"></div>
       </div>
 
@@ -181,5 +112,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script type="module" src="/static/js/rotisserie-practice.js?v=2"></script>
+<script type="module" src="/static/js/rotisserie-practice.js?v=3"></script>
 {% endblock %}

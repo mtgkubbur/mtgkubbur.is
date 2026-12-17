@@ -116,6 +116,22 @@ export function parseTfModel(buffer) {
   for (const name of header.untrained || []) {
     if (index.has(name)) trained[index.get(name)] = 0;
   }
+  // The run's rotisserie layer, when the file carries one: see rotoValues().
+  let roto = null;
+  if (header.roto) {
+    const { tau, offsets, land_class: landClass } = header.roto;
+    const ok =
+      tau > 0 && Array.isArray(offsets) && offsets.every(Number.isFinite) &&
+      Array.isArray(landClass) && landClass.length === n &&
+      landClass.every((c) => Number.isInteger(c) && c >= 0 && c < offsets.length);
+    if (!ok) throw new Error("tf bot model: bad rotisserie layer");
+    roto = {
+      tau,
+      offsets: Float64Array.from(offsets),
+      landClass: Uint8Array.from(landClass),
+      source: header.roto.source || "",
+    };
+  }
   const qCube = precomputeQueries(w, n, d, known);
   const layers = [];
   for (let l = 0; l < header.n_pool_layers; l++) {
@@ -145,6 +161,7 @@ export function parseTfModel(buffer) {
     untrained: header.untrained || [],
     version: header.version,
     beta: header.beta ?? 1.0,
+    roto,
     d,
     heads: header.heads,
     dFf: header.d_ff,
@@ -309,6 +326,21 @@ export function scores(model, pool, candidates = null) {
     for (const ci of candidates) scoreOne(ci);
   } else {
     for (let ci = 0; ci < n; ci++) scoreOne(ci);
+  }
+  return out;
+}
+
+// A card's value in a rotisserie: `tau * u + offset` of its land class (no land, a land
+// of two or more colours, another land), where `u` is scores()' output. The three
+// numbers were fitted to rotisserie picks on these frozen weights, so they belong to
+// this file's model and to rotisserie drafts only: a booster pack is read with `beta`.
+// Cards without a score (unknown, or not among the candidates) stay at -Infinity.
+export function rotoValues(model, s) {
+  const r = model.roto;
+  if (!r) throw new Error("tf bot model: no rotisserie layer");
+  const out = new Float64Array(s.length).fill(-Infinity);
+  for (let i = 0; i < s.length; i++) {
+    if (Number.isFinite(s[i])) out[i] = r.tau * s[i] + r.offsets[r.landClass[i]];
   }
   return out;
 }

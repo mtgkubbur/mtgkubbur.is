@@ -23,11 +23,19 @@ Output layout (little-endian):
     header   UTF-8 JSON, space-padded so ``4 + len(header)`` is 4-byte aligned
     weights  contiguous ``<f4`` (default) or ``<f2`` tensors in header order
 
+``--layer`` adds the run's rotisserie layer (``draft_models``' ``rotolayer``:
+``value = tau * u + offset`` by land class, fitted to rotisserie picks on these
+frozen weights) to the header as ``roto``: the multiplier, the offsets by class
+and every cube card's class. A rotisserie reads the model through it; a booster
+draft never does. The layer belongs to one run and one set of weights (averaged
+or raw), and the export refuses any other.
+
 Re-export after a better model finishes training (run with ``draft_models`` venv
-so ``torch`` and ``numpy`` are available):
+so ``torch``, ``numpy`` and ``draftmodels`` are available):
 
     ../draft_models/.venv/bin/python scripts/rotisserie/build_tf_bot_model.py \\
         --weights ../draft_models/runs/tf-bp2-iia-nerva50-h10-min200/weights.pt \\
+        --layer ../draft_models/results/roto-layer-nerva50-h10/layer.json \\
         --draft jol --beta 0.926
 """
 
@@ -87,8 +95,15 @@ def pack_transformer(
     beta: float = 1.0,
     use_ema: bool = True,
     dtype: str = "f4",
+    roto: dict | None = None,
 ) -> bytes:
-    """Pack a DraftTransformer checkpoint dict into the format-2 binary blob."""
+    """Pack a DraftTransformer checkpoint dict into the format-2 binary blob.
+
+    ``roto`` is the rotisserie layer for these weights: ``tau`` (above zero),
+    ``offsets`` (one per land class, the first for cards that are no land) and
+    ``land_class`` (a class per name, in the order of ``names``). A card the
+    model does not know gets class 0; it has no score to shift.
+    """
     if dtype not in ("f4", "f2"):
         raise ValueError(f"Unsupported dtype {dtype!r}; expected 'f4' or 'f2'")
     cfg = dict(ckpt["config"])
@@ -176,6 +191,19 @@ def pack_transformer(
         ]
     )
 
+    if roto is not None:
+        tau, offsets = float(roto["tau"]), [float(x) for x in roto["offsets"]]
+        land_class = [int(c) for c in roto["land_class"]]
+        if not (np.isfinite([tau, *offsets]).all() and tau > 0):
+            raise ValueError("The layer's multiplier must be above zero and every number finite")
+        if len(land_class) != n_cards or any(not 0 <= c < len(offsets) for c in land_class):
+            raise ValueError("The layer needs one land class per card, each with an offset")
+        if offsets[0] != 0.0:
+            raise ValueError("A card that is no land has no offset")
+        gone = set(unknown)
+        land_class = [0 if name in gone else c for name, c in zip(names, land_class, strict=True)]
+        roto = {"tau": tau, "offsets": offsets, "land_class": land_class, "source": str(roto.get("source", ""))}
+
     header = {
         "format": 2,
         "dtype": dtype,
@@ -190,6 +218,7 @@ def pack_transformer(
         "unknown": sorted(unknown),
         "untrained": sorted(untrained),
         "twins": dict(sorted(twins.items())),
+        **({"roto": roto} if roto is not None else {}),
         "tensors": [{"name": name, "shape": list(arr.shape)} for name, arr in tensors],
     }
     raw = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -207,6 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--weights", type=Path, required=True, help="path to DraftTransformer weights.pt")
     ap.add_argument("--draft", choices=sorted(drafts.DRAFTS), required=True)
     ap.add_argument("--beta", type=float, default=1.0, help="calibrated inverse-temperature multiplier")
+    ap.add_argument("--layer", type=Path, help="the run's rotisserie layer (draft_models' layer.json)")
     ap.add_argument("--version", default="", help="override version label (default: run folder + -ema)")
     ap.add_argument("--dtype", choices=("f4", "f2"), default="f4")
     ap.add_argument("--no-ema", action="store_true", help="export raw state_dict even when ema_state_dict exists")
@@ -240,8 +270,37 @@ def main(argv: list[str] | None = None) -> int:
     run_name = args.weights.parent.name
     version = args.version or (f"{run_name}-ema" if use_ema else run_name)
 
+    roto = None
+    if args.layer:
+        layer = json.loads(args.layer.read_text(encoding="utf-8"))
+        weights = "ema" if use_ema else "raw"
+        if args.weights.name != "weights.pt":
+            # the layer is fitted to the run's kept pass, which is what `rotolayer.load_run` reads
+            raise SystemExit(f"{args.weights}: a layer goes with the run's weights.pt, not with another pass")
+        if (layer.get("run"), layer.get("weights")) != (run_name, weights):
+            raise SystemExit(
+                f"{args.layer}: fitted to {layer.get('run')} ({layer.get('weights')}), not to {run_name} ({weights})"
+            )
+        from draftmodels.rotolayer import card_land_classes  # needs draft_models' environment
+
+        classes = card_land_classes(args.index_map.parent)
+        roto = {
+            "tau": layer["tau"],
+            "offsets": [0.0, layer["fix"], layer["other"]],
+            "land_class": [0 if ci is None else int(classes[ci]) for ci in card_indices],
+            "source": f"{args.layer.parent.name}/{args.layer.name}",
+        }
+
     blob = pack_transformer(
-        ckpt, names, card_indices, version=version, twins=twins, beta=args.beta, use_ema=use_ema, dtype=args.dtype
+        ckpt,
+        names,
+        card_indices,
+        version=version,
+        twins=twins,
+        beta=args.beta,
+        use_ema=use_ema,
+        dtype=args.dtype,
+        roto=roto,
     )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -256,6 +315,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     if hdr["unknown"]:
         print(f"  unknown: {', '.join(hdr['unknown'])}")
+    if "roto" in hdr:
+        r = hdr["roto"]
+        counts = [r["land_class"].count(c) for c in range(len(r["offsets"]))]
+        print(f"  rotisserie layer: tau={r['tau']:.4f}, offsets={r['offsets']}, cards by land class={counts}")
     return 0
 
 

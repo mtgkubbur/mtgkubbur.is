@@ -68,7 +68,8 @@ def _rot(slug: str) -> dict[str, str]:
         "slug": slug,
         "home_url": cfg["base"],
         "deck_url": f"{cfg['base']}/deck",
-        "practice_url": f"{cfg['base']}/practice" if (bots_url or tf_bots_url) else "",
+        # the practice page runs the Transformer alone, so Cube Cobra's file does not make one
+        "practice_url": f"{cfg['base']}/practice" if tf_bots_url else "",
         "data_url": cfg["data_url"],
         "ns": cfg["ns"],
     }
