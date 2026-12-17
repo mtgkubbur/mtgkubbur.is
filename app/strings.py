@@ -247,6 +247,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "rotisserie_combo_needs": "vantar",
         "rotisserie_combo_none_left": "ekkert laust",
         "rotisserie_sort_bots": "Bottar",
+        "rotisserie_sort_gpt": "CubeGPT",
+        "rotisserie_gpt_unknown": "CubeGPT metur ekki þessi spil og þau lenda því aftast: {list}.",
         "rotisserie_bots_horizon_turn": "Fram að næsta vali",
         "rotisserie_bots_horizon_n": "Næstu {n} val",
         "rotisserie_bots_run": "Keyra hermun",

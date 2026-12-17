@@ -2,7 +2,8 @@
 // whose turn is coming, per-player pools, the remaining pool browser and the
 // pick log. Picks the visitor adds by hand between sheet syncs are laid over
 // the published state (rotisserie-logic.js); the opt-in bot panel loads its
-// model only when switched on (rotisserie-bots.js).
+// model only when switched on (rotisserie-bots.js), and the site's own pick
+// model only when the card list is sorted by it (rotisserie-tf-bot.js).
 import { applyLocal, comboStatus, groupQueue, takenBy, turnInfo, upcoming } from "./rotisserie-logic.js?v=3";
 
 const S = window.STR;
@@ -10,6 +11,7 @@ const ROOT = document.querySelector(".rot-content");
 const NS = ROOT?.dataset.rotNs || "";
 const BOTS_URL = ROOT?.dataset.rotBots || "";
 const ELO_URL = ROOT?.dataset.rotElo || "";
+const TF_BOTS_URL = ROOT?.dataset.rotTfBots || "";
 const ROLES_URL = ROOT?.dataset.rotRoles || "";
 const COMBOS_URL = ROOT?.dataset.rotCombos || "";
 
@@ -368,6 +370,7 @@ function initSeatAndLocal() {
     me = ev.target.value;
     store.set(ME_KEY, me || null);
     renderMe();
+    buildSortOptions(); // the CubeGPT sort is named after the seat
     renderRemaining();
     renderCombos();
     renderBots();
@@ -484,11 +487,76 @@ function initLightbox() {
 // ── 3. Remaining pool browser ──
 const filters = { text: "", colours: new Set(), cmc: new Set(), type: "", role: "" };
 
-// Two sorts depend on data that may not be there: Elo needs the draft's Elo
-// file, and "what the bots would take for this pool" needs the bot panel on
-// and its model loaded. `when` hides a sort until it can work. A card without
-// a value (a custom card) sorts last.
+// Three sorts depend on data that may not be there: Elo needs the draft's Elo
+// file, "what the bots would take for this pool" needs the bot panel on and
+// its model loaded, and CubeGPT needs the draft to have the site's own model.
+// `when` hides a sort until it can work. A card without a value (a custom
+// card under Elo, a card the model has no row for under CubeGPT) sorts last.
 const byValue = (value) => (a, b) => (value(b.name) ?? -Infinity) - (value(a.name) ?? -Infinity) || byName(a, b);
+
+// CubeGPT: the site's own pick model, the one the practice page drafts with.
+// Its value of a card depends on the cards held, so the sort is for the
+// remembered seat's pool, or for an empty pool when no seat is chosen. The
+// model is fetched the first time the sort is chosen; until it is there the
+// list stays in curve order. A sort order only: no number is shown. A fetch
+// that fails puts the list back in curve order and says so until the sort
+// menu is next used; choosing CubeGPT again tries again.
+const gpt = { lib: null, logic: null, model: null, loading: false, failed: false, fit: null, fitKey: null };
+
+async function ensureGpt() {
+  if (gpt.model || gpt.loading) return;
+  gpt.loading = true;
+  try {
+    const [lib, logic, resp] = await Promise.all([
+      import("./rotisserie-tf-bot.js?v=2"),
+      import("./rotisserie-practice-logic.js?v=1"),
+      fetch(TF_BOTS_URL),
+    ]);
+    if (!resp.ok) throw new Error(String(resp.status));
+    const model = lib.parseTfModel(await resp.arrayBuffer());
+    gpt.lib = lib;
+    gpt.logic = logic;
+    gpt.model = model;
+  } catch (err) {
+    console.error(err);
+    gpt.failed = true;
+    if (remainingSort === "gpt") {
+      remainingSort = "curve";
+      els.sort.value = remainingSort;
+    }
+  }
+  gpt.loading = false;
+  renderRemaining();
+}
+
+// name -> value for the seat's pool, for every card of the cube: a card that
+// comes back when a local pick is undone then has its value already.
+function gptFit() {
+  if (!gpt.model) return null;
+  const pool = me ? draft.pools[me] || [] : [];
+  const key = JSON.stringify([me, pool]);
+  if (key !== gpt.fitKey) {
+    const names = [...new Set([...draft.remaining, ...Object.values(draft.pools).flat()])];
+    const values = gpt.logic.cardValues(gpt.lib, gpt.model, names, pool);
+    gpt.fit = new Map(names.map((name, i) => [name, values[i]]));
+    gpt.fitKey = key;
+  }
+  return gpt.fit;
+}
+
+// What the list says under its count: that the fetch failed, or, while the
+// CubeGPT sort is chosen, that the model is on its way or what its order means.
+// The cards still to take that the model has no value for are named, since
+// last place would otherwise read as the model's opinion of them.
+function gptLine() {
+  if (gpt.failed) return `<p class="rot-help">${esc(S.rotisserie_bots_failed)}</p>`;
+  if (remainingSort !== "gpt") return "";
+  if (!gpt.model) return `<p class="rot-help">${esc(S.rotisserie_practice_loading)}</p>`;
+  const left = new Set(draft.remaining);
+  const unknown = gpt.model.unknown.filter((name) => left.has(name));
+  const note = unknown.length > 0 ? ` ${fill(S.rotisserie_gpt_unknown, { list: unknown.join("; ") })}` : "";
+  return `<p class="rot-help">${esc(S.rotisserie_practice_caveat + note)}</p>`;
+}
 
 const SORTS = [
   { key: "curve", label: () => S.rotisserie_order_curve, cmp: byCurve },
@@ -500,6 +568,12 @@ const SORTS = [
     label: () => `${S.rotisserie_sort_bots}: ${bots.seat}`,
     cmp: byValue((n) => bots.fit?.get(n)),
     when: () => bots.on && bots.fit !== null,
+  },
+  {
+    key: "gpt",
+    label: () => (me ? `${S.rotisserie_sort_gpt}: ${me}` : S.rotisserie_sort_gpt),
+    cmp: byValue((n) => gpt.fit?.get(n)),
+    when: () => Boolean(TF_BOTS_URL),
   },
 ];
 let remainingSort = "curve";
@@ -627,6 +701,7 @@ function buildFilterControls() {
 
   els.sort.addEventListener("change", () => {
     remainingSort = els.sort.value;
+    gpt.failed = false; // the failure line has been read; choosing CubeGPT again retries
     renderRemaining(true);
   });
 
@@ -650,12 +725,20 @@ function buildFilterControls() {
 function renderRemaining(forceOpen = false) {
   const entries = draft.remaining.map((name) => ({ name, card: cards[name] }));
   const shown = entries.filter(matchesFilters);
-  shown.sort(SORTS.find((s) => s.key === remainingSort)?.cmp || byCurve);
+  let sort = SORTS.find((s) => s.key === remainingSort);
+  if (remainingSort === "gpt") {
+    if (gptFit() === null) {
+      sort = null; // curve order while the model is on its way
+      ensureGpt();
+    }
+  }
+  shown.sort(sort?.cmp || byCurve);
 
   els.clear.hidden = !filtersActive();
 
   const summary = `${shown.length} / ${entries.length} ${esc(S.rotisserie_cards_count)}`;
   const body =
+    gptLine() +
     roleCountLine() +
     takenLines() +
     (shown.length === 0
@@ -1091,6 +1174,7 @@ function refresh() {
   saveLocal();
   queue = upcoming(draft);
   if (me && !draft.players.includes(me)) me = "";
+  buildSortOptions();
   renderStatus();
   renderMe();
   renderLocal();
