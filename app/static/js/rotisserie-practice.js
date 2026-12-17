@@ -399,8 +399,9 @@ function renderSortSelects() {
     sel.innerHTML = opts.join("");
     sel.value = [...sel.options].some((o) => o.value === cur) ? cur : def;
   };
-  build($("rp-pack-sort"), $("rp-pack-sort").value, "dealt", `<option value="dealt">${esc(S.rotisserie_practice_sort_dealt)}</option>`);
-  build($("rp-roto-sort"), $("rp-roto-sort").value, "name", `<option value="name">${esc(S.rotisserie_sort_name)}</option>`);
+  const defModel = peekBots.includes("blend") ? "bot:blend" : (peekBots[0] ? `bot:${peekBots[0]}` : null);
+  build($("rp-pack-sort"), $("rp-pack-sort").value, defModel || "dealt", `<option value="dealt">${esc(S.rotisserie_practice_sort_dealt)}</option>`);
+  build($("rp-roto-sort"), $("rp-roto-sort").value, defModel || "name", `<option value="name">${esc(S.rotisserie_sort_name)}</option>`);
 }
 
 function peekBotIds() {
