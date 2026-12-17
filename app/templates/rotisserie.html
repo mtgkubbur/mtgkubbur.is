@@ -7,7 +7,7 @@
 {% block content %} {% include "components/page_header.html" %}
 
 <div class="rot-content" data-rot-data="{{ rot.data_url }}" data-rot-ns="{{ rot.ns }}" data-rot-bots="{{ rot.bots_url }}" data-rot-elo="{{ rot.elo_url }}" data-rot-roles="{{ rot.roles_url }}" data-rot-combos="{{ rot.combos_url }}">
-  <p class="rd-link"><a href="{{ rot.deck_url }}">{{ S.rotisserie_deck_link }}</a></p>
+  <p class="rd-link"><a href="{{ rot.deck_url }}">{{ S.rotisserie_deck_link }}</a>{% if rot.practice_url %} · <a href="{{ rot.practice_url }}">{{ S.rotisserie_practice_link }}</a>{% endif %}</p>
   <div class="rot-top">
     <div id="rot-status" class="rot-status"></div>
     <div id="rot-me" class="rot-me"></div>

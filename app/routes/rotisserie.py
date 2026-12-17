@@ -9,7 +9,7 @@ keeps the bare /rotisserie URLs (links to it are out in the wild, and its
 deckbuilder state lives under the un-namespaced localStorage keys).
 """
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from app.config import STATIC_DIR
@@ -29,6 +29,7 @@ DRAFT_PAGES: dict[str, dict[str, str]] = {
         "title": "rotisserie_title",
         "desc": "rotisserie_desc",
         "deck_desc": "rotisserie_deck_desc",
+        "practice_desc": "rotisserie_practice_desc",
     },
     "jol": {
         "base": "/rotisserie/jol",
@@ -37,6 +38,7 @@ DRAFT_PAGES: dict[str, dict[str, str]] = {
         "title": "rotisserie_jol_title",
         "desc": "rotisserie_jol_desc",
         "deck_desc": "rotisserie_jol_deck_desc",
+        "practice_desc": "rotisserie_jol_practice_desc",
     },
 }
 
@@ -55,14 +57,18 @@ def _extra_url(slug: str, suffix: str) -> str:
 
 def _rot(slug: str) -> dict[str, str]:
     cfg = DRAFT_PAGES[slug]
+    bots_url = _extra_url(slug, "_bots.bin")
+    tf_bots_url = _extra_url(slug, "_tf_bots.bin")
     return {
-        "bots_url": _extra_url(slug, "_bots.bin"),
+        "bots_url": bots_url,
+        "tf_bots_url": tf_bots_url,
         "elo_url": _extra_url(slug, "_elo.json"),
         "roles_url": _extra_url(slug, "_roles.json"),
         "combos_url": _extra_url(slug, "_combos.json"),
         "slug": slug,
         "home_url": cfg["base"],
         "deck_url": f"{cfg['base']}/deck",
+        "practice_url": f"{cfg['base']}/practice" if (bots_url or tf_bots_url) else "",
         "data_url": cfg["data_url"],
         "ns": cfg["ns"],
     }
@@ -98,6 +104,27 @@ def _deck_page(slug: str):
     return page
 
 
+def _practice_page(slug: str):
+    cfg = DRAFT_PAGES[slug]
+
+    async def page(request: Request):
+        rot = _rot(slug)
+        if not rot["practice_url"]:
+            raise HTTPException(status_code=404)
+        ctx = {
+            "page": "rotisserie_practice",
+            "header_h1": _S["rotisserie_practice_title"],
+            "header_desc": _S[cfg["practice_desc"]],
+            "rot": rot,
+        }
+        return templates.TemplateResponse(request, "rotisserie_practice.html", ctx)
+
+    return page
+
+
 for _slug, _cfg in DRAFT_PAGES.items():
     router.add_api_route(_cfg["base"], _status_page(_slug), methods=["GET"], response_class=HTMLResponse)
     router.add_api_route(f"{_cfg['base']}/deck", _deck_page(_slug), methods=["GET"], response_class=HTMLResponse)
+    router.add_api_route(
+        f"{_cfg['base']}/practice", _practice_page(_slug), methods=["GET"], response_class=HTMLResponse
+    )
