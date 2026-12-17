@@ -123,15 +123,13 @@ function renderSetup() {
   }
 }
 
+// The one thing a player needs to know about the model: the cards it cannot score.
 function renderModelNote() {
   const m = state.model;
   if (!m) return;
-  const num = (x) => `+${x.toFixed(2).replace(".", ",")}`;
-  const parts = [`Transformer: ${m.version}`];
-  if (m.roto) parts.push(fill(S.rotisserie_practice_layer, { fix: num(m.roto.offsets[1]), other: num(m.roto.offsets[2]) }));
-  let note = fill(S.rotisserie_practice_model_note, { info: `${parts.join(" · ")}.` });
-  if (m.unknown.length) note += ` ${fill(S.rotisserie_practice_unknown, { list: m.unknown.join("; ") })}`;
-  $("rp-model-note").textContent = note;
+  const el = $("rp-model-note");
+  el.hidden = !m.unknown.length;
+  el.textContent = m.unknown.length ? fill(S.rotisserie_practice_unknown, { list: m.unknown.join("; ") }) : "";
 }
 
 function showActive() {

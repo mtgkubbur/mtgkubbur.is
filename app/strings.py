@@ -132,10 +132,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "rotisserie_practice_loading": "Sæki módelið…",
         "rotisserie_practice_peek": "Sýna röðun módelsins",
         "rotisserie_practice_sort_model": "Röðun módelsins",
-        "rotisserie_practice_caveat": (
-            "Röðunin er álit módels sem lærði á booster-drafti; í rotisserie metur það lönd hærra. "
-            "Hún segir hvað fólk myndi taka núna, ekki hvaða spil mega bíða."
-        ),
+        "rotisserie_practice_caveat": "Röðunin segir hvað fólk myndi taka núna, ekki hvaða spil mega bíða.",
         "rotisserie_practice_undo": "Til baka",
         "rotisserie_practice_auto": "Klára sjálfkrafa",
         "rotisserie_practice_stop": "Stöðva",
@@ -159,11 +156,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "rotisserie_practice_log_empty": "Ekkert valið enn.",
         "rotisserie_practice_all_decks": "Öll pool í draftinu",
         "rotisserie_practice_close": "Loka",
-        "rotisserie_practice_model_note": "Módelið keyrir alfarið í þínum vafra. {info}",
-        "rotisserie_practice_layer": "í rotisserie: lönd í tveimur litum eða fleiri {fix}, önnur lönd {other}",
-        "rotisserie_practice_unknown": (
-            "Módelið þekkir ekki þessi spil: {list}. Bottarnir taka þau aldrei og þau fá enga röðun."
-        ),
+        "rotisserie_practice_unknown": "Bottarnir taka aldrei þessi spil og þau fá enga röðun: {list}.",
         "rotisserie_practice_you_took": "Þú tókst {card}",
         "rotisserie_practice_seat_took": "S{seat}: {card}",
         "rotisserie_round": "Umferð",

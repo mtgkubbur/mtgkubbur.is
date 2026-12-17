@@ -59,6 +59,16 @@ def test_practice_page_has_one_setting_and_shows_the_ranking_by_default():
     assert S["rotisserie_practice_caveat"] in html
 
 
+def test_practice_page_tells_players_nothing_of_the_models_insides():
+    # owner, 2026-12-17: players need no land offsets, model version or training history
+    copy = " ".join(v for k, v in S.items() if k.startswith("rotisserie_practice_")).lower()
+    for word in ("transformer", "booster", "lönd", "+"):
+        assert word not in copy, word
+    js = Path(__file__).resolve().parent.parent / "app" / "static" / "js" / "rotisserie-practice.js"
+    src = js.read_text(encoding="utf-8")
+    assert "offsets" not in src and ".version" not in src
+
+
 def test_practice_script_imports_exist_with_their_versions():
     js = Path(__file__).resolve().parent.parent / "app" / "static" / "js"
     src = (js / "rotisserie-practice.js").read_text(encoding="utf-8")
