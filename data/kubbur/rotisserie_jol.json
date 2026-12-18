@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T07:42:47Z",
-  "source_digest": "sha256:ccb893f2a92e528792b443375e5ba3e6c2f912d9873ddcfaf8a1e74f4c0379ba",
+  "generated_at": "2026-12-18T09:57:05Z",
+  "source_digest": "sha256:c2413ab378cd65f35a84e480e37e75c1bef719ea0f456e1c4ad821c4a3e99b3a",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 7,
-  "current_round": 1,
-  "next_player": "Aron Gauti",
+  "picks_made": 9,
+  "current_round": 2,
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1482,7 +1482,10 @@
     "Aron Ívars": [
       "Mox Pearl"
     ],
-    "Aron Gauti": []
+    "Aron Gauti": [
+      "Mox Sapphire",
+      "Mox Jet"
+    ]
   },
   "remaining": [
     "Solitude",
@@ -1613,7 +1616,6 @@
     "Echo of Eons",
     "Time Spiral",
     "Upheaval",
-    "Mox Sapphire",
     "Aether Spellbomb",
     "Sewer-veillance Cam",
     "Cryogen Relic",
@@ -1689,7 +1691,6 @@
     "Yawgmoth's Will",
     "Damnation",
     "Tendrils of Agony",
-    "Mox Jet",
     "Wishclaw Talisman",
     "Bolas's Citadel",
     "Animate Dead",
@@ -2055,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 2,
+      "seq": 9,
+      "player": "Aron Gauti",
+      "card": "Mox Jet",
+      "first_seen": "2026-12-18T09:57:05Z"
+    },
+    {
+      "round": 1,
+      "seq": 8,
+      "player": "Aron Gauti",
+      "card": "Mox Sapphire",
+      "first_seen": "2026-12-18T09:57:05Z"
+    },
     {
       "round": 1,
       "seq": 7,
