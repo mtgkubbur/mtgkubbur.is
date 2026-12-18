@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T23:44:08Z",
-  "source_digest": "sha256:e18dc951ddff8a53c34e639090f8444299fbdee1bf5ce181211c43208a0ee8ce",
+  "generated_at": "2026-12-18T23:55:26Z",
+  "source_digest": "sha256:361fbc6ff30efab243702c815d42e669db35362df992355fdd6a204580acca49",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 51,
+  "picks_made": 52,
   "current_round": 7,
-  "next_player": "Aron Elvar",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1494,7 +1494,8 @@
       "Broadside Bombardiers",
       "Fable of the Mirror-Breaker",
       "Strip Mine",
-      "Malevolent Rumble"
+      "Malevolent Rumble",
+      "Pyrogoyf"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1755,7 +1756,6 @@
     "Laelia, the Blade Reforged",
     "Seasoned Pyromancer",
     "Headliner Scarlett",
-    "Pyrogoyf",
     "Glorybringer",
     "Sabin, Master Monk",
     "Oliphaunt",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 7,
+      "seq": 52,
+      "player": "Aron Elvar",
+      "card": "Pyrogoyf",
+      "first_seen": "2026-12-18T23:55:26Z"
+    },
     {
       "round": 7,
       "seq": 51,
