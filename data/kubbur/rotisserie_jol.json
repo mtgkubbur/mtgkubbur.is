@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T10:19:26Z",
-  "source_digest": "sha256:2c5f8298c1fd39991913fd4ffb243b0870977be83160de6fcdbe4fe5cb5a4c77",
+  "generated_at": "2026-12-18T13:22:05Z",
+  "source_digest": "sha256:de8101cb2e68a8893eb9411f54c5e58383332b1a3b1bd290f30776268fd50e5b",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 11,
+  "picks_made": 12,
   "current_round": 2,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1474,7 +1474,8 @@
       "Sol Ring"
     ],
     "Örvar": [
-      "Tolarian Academy"
+      "Tolarian Academy",
+      "Flash"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1593,7 +1594,6 @@
     "Thought Scour",
     "Brain Freeze",
     "Counterspell",
-    "Flash",
     "Lose Focus",
     "Mana Drain",
     "Mana Leak",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 2,
+      "seq": 12,
+      "player": "Örvar",
+      "card": "Flash",
+      "first_seen": "2026-12-18T13:22:05Z"
+    },
     {
       "round": 2,
       "seq": 11,
