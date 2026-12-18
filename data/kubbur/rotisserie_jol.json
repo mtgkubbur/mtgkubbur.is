@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T13:33:35Z",
-  "source_digest": "sha256:f5e645058e465c4c202ad93b6e51e34a8aa5c00b8333097de1c788c3f9259e0e",
+  "generated_at": "2026-12-18T13:44:47Z",
+  "source_digest": "sha256:0761461503dfb639f44b8a669465c135743560a441da4f76d543432a95f47729",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 13,
+  "picks_made": 15,
   "current_round": 2,
-  "next_player": "Binni",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1465,10 +1465,12 @@
       "Black Lotus"
     ],
     "Aron Freyr": [
-      "Time Walk"
+      "Time Walk",
+      "The One Ring"
     ],
     "Binni": [
-      "Ancestral Recall"
+      "Ancestral Recall",
+      "Force of Will"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1581,7 +1583,6 @@
     "Smirking Spelljacker",
     "Kappa Cannoneer",
     "Daze",
-    "Force of Will",
     "Gush",
     "Brainstorm",
     "Consider",
@@ -2010,7 +2011,6 @@
     "Monument to Endurance",
     "The Fantasticar",
     "Aetherflux Reservoir",
-    "The One Ring",
     "Batterskull",
     "Memory Jar",
     "Paradox Engine",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 2,
+      "seq": 15,
+      "player": "Aron Freyr",
+      "card": "The One Ring",
+      "first_seen": "2026-12-18T13:44:47Z"
+    },
+    {
+      "round": 2,
+      "seq": 14,
+      "player": "Binni",
+      "card": "Force of Will",
+      "first_seen": "2026-12-18T13:44:47Z"
+    },
     {
       "round": 2,
       "seq": 13,
