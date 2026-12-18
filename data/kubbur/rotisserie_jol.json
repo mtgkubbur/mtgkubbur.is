@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T17:21:02Z",
-  "source_digest": "sha256:20fc01d27896259b0178a6881d6a45af16d43d0064f871ac44a5910f3db119ac",
+  "generated_at": "2026-12-18T17:32:23Z",
+  "source_digest": "sha256:8e5d5a5a227bb041cc4f05cb3186c1c6e93961f175fd42e98d071d8d41e953e8",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 22,
-  "current_round": 3,
-  "next_player": "Aron Ívars",
+  "picks_made": 26,
+  "current_round": 4,
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1493,11 +1493,15 @@
     ],
     "Aron Ívars": [
       "Mox Pearl",
-      "Mox Ruby"
+      "Mox Ruby",
+      "Chrome Mox",
+      "Karakas"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
-      "Mox Jet"
+      "Mox Jet",
+      "Psychic Frog",
+      "Quantum Riddler"
     ]
   },
   "remaining": [
@@ -1559,7 +1563,6 @@
     "The Wandering Emperor",
     "Elspeth, Storm Slayer",
     "Abandoned Air Temple",
-    "Karakas",
     "Wonder",
     "Emry, Lurker of the Loch",
     "Bilbo, Thief in the Night",
@@ -1586,7 +1589,6 @@
     "Sphinx of False Conclusions",
     "Subtlety",
     "Urza, Lord High Artificer",
-    "Quantum Riddler",
     "Smirking Spelljacker",
     "Kappa Cannoneer",
     "Daze",
@@ -1883,7 +1885,6 @@
     "Temple Garden",
     "Temple Garden",
     "Baleful Strix",
-    "Psychic Frog",
     "Master of Death",
     "Superior Spider-Man",
     "Fallen Shinobi",
@@ -1979,7 +1980,6 @@
     "Blightsteel Colossus",
     "Emrakul, the Aeons Torn",
     "Excavate",
-    "Chrome Mox",
     "Lion's Eye Diamond",
     "Lotus Petal",
     "Mishra's Bauble",
@@ -2056,6 +2056,34 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 4,
+      "seq": 26,
+      "player": "Aron Ívars",
+      "card": "Karakas",
+      "first_seen": "2026-12-18T17:32:23Z"
+    },
+    {
+      "round": 4,
+      "seq": 25,
+      "player": "Aron Gauti",
+      "card": "Quantum Riddler",
+      "first_seen": "2026-12-18T17:32:23Z"
+    },
+    {
+      "round": 3,
+      "seq": 24,
+      "player": "Aron Gauti",
+      "card": "Psychic Frog",
+      "first_seen": "2026-12-18T17:32:23Z"
+    },
+    {
+      "round": 3,
+      "seq": 23,
+      "player": "Aron Ívars",
+      "card": "Chrome Mox",
+      "first_seen": "2026-12-18T17:32:23Z"
+    },
     {
       "round": 3,
       "seq": 22,
