@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T19:38:38Z",
-  "source_digest": "sha256:9d291d2fc05005638bf47a47a8d1051444dc936ae6632b3f75c2b2d64f021a21",
+  "generated_at": "2026-12-18T21:58:22Z",
+  "source_digest": "sha256:ba4833d62f6ad143b1ff6cbc7b237163b658dddbed21c3566f74488fdb5b3f0d",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 28,
-  "current_round": 4,
-  "next_player": "Aron Elvar",
+  "picks_made": 39,
+  "current_round": 5,
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1464,40 +1464,51 @@
     "Anna": [
       "Black Lotus",
       "Forth Eorlingas!",
-      "Urza's Saga"
+      "Urza's Saga",
+      "Ajani, Nacatl Pariah",
+      "Comet, Stellar Pup"
     ],
     "Aron Freyr": [
       "Time Walk",
       "The One Ring",
-      "Tamiyo, Inquisitive Student"
+      "Tamiyo, Inquisitive Student",
+      "Nadu, Winged Wisdom",
+      "Underworld Breach"
     ],
     "Binni": [
       "Ancestral Recall",
       "Force of Will",
-      "Mana Drain"
+      "Mana Drain",
+      "Hullbreacher",
+      "Swords to Plowshares"
     ],
     "Aron Elvar": [
       "Sol Ring",
       "Minsc & Boo, Timeless Heroes",
-      "Broadside Bombardiers"
+      "Broadside Bombardiers",
+      "Fable of the Mirror-Breaker",
+      "Strip Mine"
     ],
     "Örvar": [
       "Tolarian Academy",
       "Flash",
       "Mana Vault",
-      "Lotus Petal"
+      "Lotus Petal",
+      "Mox Opal"
     ],
     "Atli": [
       "Mana Crypt",
       "Mox Emerald",
       "Mox Diamond",
-      "The Fantasticar"
+      "The Fantasticar",
+      "Ragavan, Nimble Pilferer"
     ],
     "Aron Ívars": [
       "Mox Pearl",
       "Mox Ruby",
       "Chrome Mox",
-      "Karakas"
+      "Karakas",
+      "Orcish Bowmasters"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1545,7 +1556,6 @@
     "Mana Tithe",
     "March of Otherworldly Light",
     "Path to Exile",
-    "Swords to Plowshares",
     "Continue?",
     "Prophesied End",
     "Reprieve",
@@ -1580,7 +1590,6 @@
     "Abhorrent Oculus",
     "Brazen Borrower",
     "Forensic Gadgeteer",
-    "Hullbreacher",
     "Oracle of the Alpha",
     "Thieving Skydiver",
     "Tishana's Tidebinder",
@@ -1651,7 +1660,6 @@
     "Dauthi Voidwalker",
     "Deep-Cavern Bat",
     "Emperor of Bones",
-    "Orcish Bowmasters",
     "Overlord of the Balemurk",
     "Salt Vampire",
     "Super Shredder",
@@ -1724,7 +1732,6 @@
     "Marauding Mako",
     "Monastery Swiftspear",
     "Pompous Battlemage",
-    "Ragavan, Nimble Pilferer",
     "Treasure Whelp",
     "Batroc the Leaper",
     "Cam and Farrik, Havoc Duo",
@@ -1774,8 +1781,6 @@
     "Cool but Rude",
     "Goblin Bombardment",
     "The Naked Time",
-    "Underworld Breach",
-    "Fable of the Mirror-Breaker",
     "Sneak Attack",
     "Chandra, Torch of Defiance",
     "Daretti, Scrap Savant",
@@ -1865,12 +1870,10 @@
     "Shadowy Backstreet",
     "Silent Clearing",
     "Figure of Destiny",
-    "Ajani, Nacatl Pariah",
     "Phlage, Titan of Fire's Fury",
     "Otharri, Suns' Glory",
     "Talisman of Conviction",
     "Warleader's Call",
-    "Comet, Stellar Pup",
     "Elegant Parlor",
     "Plateau",
     "Sacred Foundry",
@@ -1911,7 +1914,6 @@
     "Steam Vents",
     "Thundering Falls",
     "Volcanic Island",
-    "Nadu, Winged Wisdom",
     "Uro, Titan of Nature's Wrath",
     "Talisman of Curiosity",
     "Oko, Thief of Crowns",
@@ -1984,7 +1986,6 @@
     "Excavate",
     "Lion's Eye Diamond",
     "Mishra's Bauble",
-    "Mox Opal",
     "Urza's Bauble",
     "Zuran Orb",
     "Candelabra of Tawnos",
@@ -2046,7 +2047,6 @@
     "Scalding Tarn",
     "Scalding Tarn",
     "Starting Town",
-    "Strip Mine",
     "Verdant Catacombs",
     "Verdant Catacombs",
     "Wasteland",
@@ -2056,6 +2056,83 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 5,
+      "seq": 39,
+      "player": "Aron Ívars",
+      "card": "Orcish Bowmasters",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 5,
+      "seq": 38,
+      "player": "Atli",
+      "card": "Ragavan, Nimble Pilferer",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 5,
+      "seq": 37,
+      "player": "Örvar",
+      "card": "Mox Opal",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 5,
+      "seq": 36,
+      "player": "Aron Elvar",
+      "card": "Strip Mine",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 5,
+      "seq": 35,
+      "player": "Binni",
+      "card": "Swords to Plowshares",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 5,
+      "seq": 34,
+      "player": "Aron Freyr",
+      "card": "Underworld Breach",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 5,
+      "seq": 33,
+      "player": "Anna",
+      "card": "Comet, Stellar Pup",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 4,
+      "seq": 32,
+      "player": "Anna",
+      "card": "Ajani, Nacatl Pariah",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 4,
+      "seq": 31,
+      "player": "Aron Freyr",
+      "card": "Nadu, Winged Wisdom",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 4,
+      "seq": 30,
+      "player": "Binni",
+      "card": "Hullbreacher",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
+    {
+      "round": 4,
+      "seq": 29,
+      "player": "Aron Elvar",
+      "card": "Fable of the Mirror-Breaker",
+      "first_seen": "2026-12-18T21:58:22Z"
+    },
     {
       "round": 4,
       "seq": 28,
