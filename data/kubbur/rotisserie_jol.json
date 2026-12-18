@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T09:57:05Z",
-  "source_digest": "sha256:c2413ab378cd65f35a84e480e37e75c1bef719ea0f456e1c4ad821c4a3e99b3a",
+  "generated_at": "2026-12-18T10:08:17Z",
+  "source_digest": "sha256:e7a79d6f44ec734f80731a9ae6ae7b08871c83d49097118bb12f871070857747",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 9,
+  "picks_made": 10,
   "current_round": 2,
-  "next_player": "Aron Ívars",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1480,7 +1480,8 @@
       "Mana Crypt"
     ],
     "Aron Ívars": [
-      "Mox Pearl"
+      "Mox Pearl",
+      "Mox Ruby"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1756,7 +1757,6 @@
     "Trash for Treasure",
     "Wheel of Fortune",
     "Fiery Confluence",
-    "Mox Ruby",
     "Pyrite Spellbomb",
     "Embercleave",
     "Cool but Rude",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 2,
+      "seq": 10,
+      "player": "Aron Ívars",
+      "card": "Mox Ruby",
+      "first_seen": "2026-12-18T10:08:17Z"
+    },
     {
       "round": 2,
       "seq": 9,
