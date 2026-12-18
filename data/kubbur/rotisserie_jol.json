@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T22:09:25Z",
-  "source_digest": "sha256:6d8b6070d22f5123afad389858e286a9c567fadb24a5c0dfef646129ec8eeda6",
+  "generated_at": "2026-12-18T22:59:33Z",
+  "source_digest": "sha256:a95194ae58e8840b474e5ad8cb1f38d99a554f14069c25d881138407f5896e19",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 41,
+  "picks_made": 42,
   "current_round": 6,
-  "next_player": "Aron Ívars",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1508,7 +1508,8 @@
       "Mox Ruby",
       "Chrome Mox",
       "Karakas",
-      "Orcish Bowmasters"
+      "Orcish Bowmasters",
+      "Parallax Wave"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1572,7 +1573,6 @@
     "Portable Hole",
     "Staff of the Storyteller",
     "Aang's Iceberg",
-    "Parallax Wave",
     "Leyline Binding",
     "The Wandering Emperor",
     "Elspeth, Storm Slayer",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 6,
+      "seq": 42,
+      "player": "Aron Ívars",
+      "card": "Parallax Wave",
+      "first_seen": "2026-12-18T22:59:33Z"
+    },
     {
       "round": 6,
       "seq": 41,
