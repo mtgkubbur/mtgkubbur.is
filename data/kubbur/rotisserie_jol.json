@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T15:54:17Z",
-  "source_digest": "sha256:09e69064ca19e42469aa61368efcea37c1c9a79eba0d7abc5a4425333a02c419",
+  "generated_at": "2026-12-18T17:21:02Z",
+  "source_digest": "sha256:20fc01d27896259b0178a6881d6a45af16d43d0064f871ac44a5910f3db119ac",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 21,
+  "picks_made": 22,
   "current_round": 3,
-  "next_player": "Atli",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1488,7 +1488,8 @@
     ],
     "Atli": [
       "Mana Crypt",
-      "Mox Emerald"
+      "Mox Emerald",
+      "Mox Diamond"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1982,7 +1983,6 @@
     "Lion's Eye Diamond",
     "Lotus Petal",
     "Mishra's Bauble",
-    "Mox Diamond",
     "Mox Opal",
     "Urza's Bauble",
     "Zuran Orb",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 3,
+      "seq": 22,
+      "player": "Atli",
+      "card": "Mox Diamond",
+      "first_seen": "2026-12-18T17:21:02Z"
+    },
     {
       "round": 3,
       "seq": 21,
