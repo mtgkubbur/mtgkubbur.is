@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T22:59:33Z",
-  "source_digest": "sha256:a95194ae58e8840b474e5ad8cb1f38d99a554f14069c25d881138407f5896e19",
+  "generated_at": "2026-12-18T23:10:42Z",
+  "source_digest": "sha256:b61e275044b483342ed3eaa16383a2323105f7598c64a4d0274e0f26756eabe6",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 42,
+  "picks_made": 44,
   "current_round": 6,
-  "next_player": "Atli",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1494,14 +1494,16 @@
       "Flash",
       "Mana Vault",
       "Lotus Petal",
-      "Mox Opal"
+      "Mox Opal",
+      "Lion's Eye Diamond"
     ],
     "Atli": [
       "Mana Crypt",
       "Mox Emerald",
       "Mox Diamond",
       "The Fantasticar",
-      "Ragavan, Nimble Pilferer"
+      "Ragavan, Nimble Pilferer",
+      "Tinker"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1633,7 +1635,6 @@
     "Flow State",
     "Show and Tell",
     "Stock Up",
-    "Tinker",
     "Lórien Revealed",
     "Time Warp",
     "Echo of Eons",
@@ -1984,7 +1985,6 @@
     "Blightsteel Colossus",
     "Emrakul, the Aeons Torn",
     "Excavate",
-    "Lion's Eye Diamond",
     "Mishra's Bauble",
     "Urza's Bauble",
     "Zuran Orb",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 6,
+      "seq": 44,
+      "player": "Örvar",
+      "card": "Lion's Eye Diamond",
+      "first_seen": "2026-12-18T23:10:42Z"
+    },
+    {
+      "round": 6,
+      "seq": 43,
+      "player": "Atli",
+      "card": "Tinker",
+      "first_seen": "2026-12-18T23:10:42Z"
+    },
     {
       "round": 6,
       "seq": 42,
