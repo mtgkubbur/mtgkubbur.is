@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T13:22:05Z",
-  "source_digest": "sha256:de8101cb2e68a8893eb9411f54c5e58383332b1a3b1bd290f30776268fd50e5b",
+  "generated_at": "2026-12-18T13:33:35Z",
+  "source_digest": "sha256:f5e645058e465c4c202ad93b6e51e34a8aa5c00b8333097de1c788c3f9259e0e",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 12,
+  "picks_made": 13,
   "current_round": 2,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1471,7 +1471,8 @@
       "Ancestral Recall"
     ],
     "Aron Elvar": [
-      "Sol Ring"
+      "Sol Ring",
+      "Minsc & Boo, Timeless Heroes"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1942,7 +1943,6 @@
     "Etali, Primal Conqueror",
     "Raph & Mikey, Troublemakers",
     "Wrenn and Six",
-    "Minsc & Boo, Timeless Heroes",
     "Commercial District",
     "Stomping Ground",
     "Stomping Ground",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 2,
+      "seq": 13,
+      "player": "Aron Elvar",
+      "card": "Minsc & Boo, Timeless Heroes",
+      "first_seen": "2026-12-18T13:33:35Z"
+    },
     {
       "round": 2,
       "seq": 12,
