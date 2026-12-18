@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T15:03:48Z",
-  "source_digest": "sha256:69308181e039d8d0794a40be0a28a48f1da94d6759b9f4b79f6e1bb4ba5e9e96",
+  "generated_at": "2026-12-18T15:14:48Z",
+  "source_digest": "sha256:46b55fc6cbc0e15369eac4811bce81a11e60105f5e750778a5d4a1bd7a7690d1",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 19,
+  "picks_made": 20,
   "current_round": 3,
-  "next_player": "Aron Elvar",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1478,7 +1478,8 @@
     ],
     "Aron Elvar": [
       "Sol Ring",
-      "Minsc & Boo, Timeless Heroes"
+      "Minsc & Boo, Timeless Heroes",
+      "Broadside Bombardiers"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1732,7 +1733,6 @@
     "Stingcaster Mage",
     "Anje's Ravager",
     "Bonecrusher Giant",
-    "Broadside Bombardiers",
     "Death-Greeter's Champion",
     "Detective's Phoenix",
     "Gut, True Soul Zealot",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 3,
+      "seq": 20,
+      "player": "Aron Elvar",
+      "card": "Broadside Bombardiers",
+      "first_seen": "2026-12-18T15:14:48Z"
+    },
     {
       "round": 3,
       "seq": 19,
