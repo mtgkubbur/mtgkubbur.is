@@ -36,6 +36,15 @@ def test_push_rebases_onto_concurrent_publishes():
     assert text.index("git pull --rebase") < text.index("git push")
 
 
+def test_push_puts_the_tree_back_before_rebasing():
+    """A tracked file the run modified (uv.lock, rewritten by the job's uv) makes
+    `git pull --rebase` refuse: the first picks of the Christmas draft failed on it."""
+    text = WF.read_text(encoding="utf-8")
+    commit = text.index('git commit -m "data: sync rotisserie draft state"')
+    clean = text.index("git checkout -- .")
+    assert commit < clean < text.index("git pull --rebase")
+
+
 def test_sync_job_is_gated_on_the_check_output():
     text = WF.read_text(encoding="utf-8")
     assert "needs: check" in text

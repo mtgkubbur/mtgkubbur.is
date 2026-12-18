@@ -83,6 +83,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- 'data/kubbur/rotisserie*.json'
           git commit -m "data: sync rotisserie draft state"
+          # Only the draft files are published; anything else this run changed
+          # is put back. uv 0.5 here re-resolves the lock a newer uv wrote and
+          # leaves uv.lock modified, and a modified tracked file makes the
+          # rebase below refuse (the first real picks, 2026-12-18, were lost to
+          # that for two runs). It also has Fly build from the committed lock,
+          # as deploy.yml does.
+          git status --short
+          git checkout -- .
           # The nightly cube_rankings publish pushes to this branch too; with
           # the poll back on, rebase onto it rather than fail non-fast-forward.
           # (Its rsync excludes rotisserie*, so the two never touch the same files.)
