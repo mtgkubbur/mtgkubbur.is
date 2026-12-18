@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T17:52:57Z",
-  "source_digest": "sha256:473fc09103d979b11308f5a9b3cb416dfdb8e680a46c1f0cb71ef4cd3469ea82",
+  "generated_at": "2026-12-18T19:38:38Z",
+  "source_digest": "sha256:9d291d2fc05005638bf47a47a8d1051444dc936ae6632b3f75c2b2d64f021a21",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 27,
+  "picks_made": 28,
   "current_round": 4,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1484,7 +1484,8 @@
     "Örvar": [
       "Tolarian Academy",
       "Flash",
-      "Mana Vault"
+      "Mana Vault",
+      "Lotus Petal"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1982,7 +1983,6 @@
     "Emrakul, the Aeons Torn",
     "Excavate",
     "Lion's Eye Diamond",
-    "Lotus Petal",
     "Mishra's Bauble",
     "Mox Opal",
     "Urza's Bauble",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 4,
+      "seq": 28,
+      "player": "Örvar",
+      "card": "Lotus Petal",
+      "first_seen": "2026-12-18T19:38:38Z"
+    },
     {
       "round": 4,
       "seq": 27,
