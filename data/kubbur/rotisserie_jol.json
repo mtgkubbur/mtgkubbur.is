@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T13:44:47Z",
-  "source_digest": "sha256:0761461503dfb639f44b8a669465c135743560a441da4f76d543432a95f47729",
+  "generated_at": "2026-12-18T14:52:44Z",
+  "source_digest": "sha256:d191e87977fdaaf3e7215f812a35c22d95b3a9dbebc0b490b3ff99a7ba162120",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 15,
-  "current_round": 2,
-  "next_player": "Anna",
+  "picks_made": 18,
+  "current_round": 3,
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1462,11 +1462,14 @@
   ],
   "pools": {
     "Anna": [
-      "Black Lotus"
+      "Black Lotus",
+      "Forth Eorlingas!",
+      "Urza's Saga"
     ],
     "Aron Freyr": [
       "Time Walk",
-      "The One Ring"
+      "The One Ring",
+      "Tamiyo, Inquisitive Student"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1859,7 +1862,6 @@
     "Ajani, Nacatl Pariah",
     "Phlage, Titan of Fire's Fury",
     "Otharri, Suns' Glory",
-    "Forth Eorlingas!",
     "Talisman of Conviction",
     "Warleader's Call",
     "Comet, Stellar Pup",
@@ -1904,7 +1906,6 @@
     "Steam Vents",
     "Thundering Falls",
     "Volcanic Island",
-    "Tamiyo, Inquisitive Student",
     "Nadu, Winged Wisdom",
     "Uro, Titan of Nature's Wrath",
     "Talisman of Curiosity",
@@ -2019,7 +2020,6 @@
     "The Endstone",
     "Deep Space 9",
     "Portal to Phyrexia",
-    "Urza's Saga",
     "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
     "Ugin, Eye of the Storms",
@@ -2056,6 +2056,27 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 3,
+      "seq": 18,
+      "player": "Aron Freyr",
+      "card": "Tamiyo, Inquisitive Student",
+      "first_seen": "2026-12-18T14:52:44Z"
+    },
+    {
+      "round": 3,
+      "seq": 17,
+      "player": "Anna",
+      "card": "Urza's Saga",
+      "first_seen": "2026-12-18T14:52:44Z"
+    },
+    {
+      "round": 2,
+      "seq": 16,
+      "player": "Anna",
+      "card": "Forth Eorlingas!",
+      "first_seen": "2026-12-18T14:52:44Z"
+    },
     {
       "round": 2,
       "seq": 15,
