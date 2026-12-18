@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T23:21:49Z",
-  "source_digest": "sha256:b13b6588876c2276528ea46e8db7ac231ff7c48d459d30a748e92c19d113202e",
+  "generated_at": "2026-12-18T23:33:01Z",
+  "source_digest": "sha256:cbf160da12692af6991827b7b6276b0844f576680cb396811b7fd0784f015180",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 45,
+  "picks_made": 47,
   "current_round": 6,
-  "next_player": "Binni",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1473,14 +1473,16 @@
       "The One Ring",
       "Tamiyo, Inquisitive Student",
       "Nadu, Winged Wisdom",
-      "Underworld Breach"
+      "Underworld Breach",
+      "Mana Leak"
     ],
     "Binni": [
       "Ancestral Recall",
       "Force of Will",
       "Mana Drain",
       "Hullbreacher",
-      "Swords to Plowshares"
+      "Swords to Plowshares",
+      "Snapcaster Mage"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1589,7 +1591,6 @@
     "Malcolm, Alluring Scoundrel",
     "Murktide Regent",
     "Phantasmal Image",
-    "Snapcaster Mage",
     "Thassa's Oracle",
     "Wan Shi Tong, Librarian",
     "Abhorrent Oculus",
@@ -1621,7 +1622,6 @@
     "Brain Freeze",
     "Counterspell",
     "Lose Focus",
-    "Mana Leak",
     "Memory Lapse",
     "Miscalculation",
     "Remand",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 6,
+      "seq": 47,
+      "player": "Aron Freyr",
+      "card": "Mana Leak",
+      "first_seen": "2026-12-18T23:33:01Z"
+    },
+    {
+      "round": 6,
+      "seq": 46,
+      "player": "Binni",
+      "card": "Snapcaster Mage",
+      "first_seen": "2026-12-18T23:33:01Z"
+    },
     {
       "round": 6,
       "seq": 45,
