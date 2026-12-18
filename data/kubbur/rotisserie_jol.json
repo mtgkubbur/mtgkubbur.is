@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T23:33:01Z",
-  "source_digest": "sha256:cbf160da12692af6991827b7b6276b0844f576680cb396811b7fd0784f015180",
+  "generated_at": "2026-12-18T23:44:08Z",
+  "source_digest": "sha256:e18dc951ddff8a53c34e639090f8444299fbdee1bf5ce181211c43208a0ee8ce",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 47,
-  "current_round": 6,
-  "next_player": "Anna",
+  "picks_made": 51,
+  "current_round": 7,
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1466,7 +1466,9 @@
       "Forth Eorlingas!",
       "Urza's Saga",
       "Ajani, Nacatl Pariah",
-      "Comet, Stellar Pup"
+      "Comet, Stellar Pup",
+      "Ocelot Pride",
+      "Guide of Souls"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1474,7 +1476,8 @@
       "Tamiyo, Inquisitive Student",
       "Nadu, Winged Wisdom",
       "Underworld Breach",
-      "Mana Leak"
+      "Mana Leak",
+      "Memory Lapse"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1482,7 +1485,8 @@
       "Mana Drain",
       "Hullbreacher",
       "Swords to Plowshares",
-      "Snapcaster Mage"
+      "Snapcaster Mage",
+      "Counterspell"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1530,9 +1534,7 @@
     "Elite Interceptor",
     "Esper Sentinel",
     "Giver of Runes",
-    "Guide of Souls",
     "Mother of Runes",
-    "Ocelot Pride",
     "Thraben Inspector",
     "Cathar Commando",
     "Containment Priest",
@@ -1620,9 +1622,7 @@
     "Stern Scolding",
     "Thought Scour",
     "Brain Freeze",
-    "Counterspell",
     "Lose Focus",
-    "Memory Lapse",
     "Miscalculation",
     "Remand",
     "Frantic Search",
@@ -2056,6 +2056,34 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 7,
+      "seq": 51,
+      "player": "Binni",
+      "card": "Counterspell",
+      "first_seen": "2026-12-18T23:44:08Z"
+    },
+    {
+      "round": 7,
+      "seq": 50,
+      "player": "Aron Freyr",
+      "card": "Memory Lapse",
+      "first_seen": "2026-12-18T23:44:08Z"
+    },
+    {
+      "round": 7,
+      "seq": 49,
+      "player": "Anna",
+      "card": "Guide of Souls",
+      "first_seen": "2026-12-18T23:44:08Z"
+    },
+    {
+      "round": 6,
+      "seq": 48,
+      "player": "Anna",
+      "card": "Ocelot Pride",
+      "first_seen": "2026-12-18T23:44:08Z"
+    },
     {
       "round": 6,
       "seq": 47,
