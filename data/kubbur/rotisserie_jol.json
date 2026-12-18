@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T17:32:23Z",
-  "source_digest": "sha256:8e5d5a5a227bb041cc4f05cb3186c1c6e93961f175fd42e98d071d8d41e953e8",
+  "generated_at": "2026-12-18T17:52:57Z",
+  "source_digest": "sha256:473fc09103d979b11308f5a9b3cb416dfdb8e680a46c1f0cb71ef4cd3469ea82",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 26,
+  "picks_made": 27,
   "current_round": 4,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1489,7 +1489,8 @@
     "Atli": [
       "Mana Crypt",
       "Mox Emerald",
-      "Mox Diamond"
+      "Mox Diamond",
+      "The Fantasticar"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -2010,7 +2011,6 @@
     "Coalition Relic",
     "Crucible of Worlds",
     "Monument to Endurance",
-    "The Fantasticar",
     "Aetherflux Reservoir",
     "Batterskull",
     "Memory Jar",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 4,
+      "seq": 27,
+      "player": "Atli",
+      "card": "The Fantasticar",
+      "first_seen": "2026-12-18T17:52:57Z"
+    },
     {
       "round": 4,
       "seq": 26,
