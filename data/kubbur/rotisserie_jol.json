@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T10:08:17Z",
-  "source_digest": "sha256:e7a79d6f44ec734f80731a9ae6ae7b08871c83d49097118bb12f871070857747",
+  "generated_at": "2026-12-18T10:19:26Z",
+  "source_digest": "sha256:2c5f8298c1fd39991913fd4ffb243b0870977be83160de6fcdbe4fe5cb5a4c77",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 10,
+  "picks_made": 11,
   "current_round": 2,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1477,7 +1477,8 @@
       "Tolarian Academy"
     ],
     "Atli": [
-      "Mana Crypt"
+      "Mana Crypt",
+      "Mox Emerald"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1823,7 +1824,6 @@
     "Natural Order",
     "Scapeshift",
     "Plow Under",
-    "Mox Emerald",
     "Fastbond",
     "Oath of Druids",
     "Survival of the Fittest",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 2,
+      "seq": 11,
+      "player": "Atli",
+      "card": "Mox Emerald",
+      "first_seen": "2026-12-18T10:19:26Z"
+    },
     {
       "round": 2,
       "seq": 10,
