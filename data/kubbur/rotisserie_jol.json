@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T21:58:22Z",
-  "source_digest": "sha256:ba4833d62f6ad143b1ff6cbc7b237163b658dddbed21c3566f74488fdb5b3f0d",
+  "generated_at": "2026-12-18T22:09:25Z",
+  "source_digest": "sha256:6d8b6070d22f5123afad389858e286a9c567fadb24a5c0dfef646129ec8eeda6",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 39,
-  "current_round": 5,
-  "next_player": "Aron Gauti",
+  "picks_made": 41,
+  "current_round": 6,
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1514,7 +1514,9 @@
       "Mox Sapphire",
       "Mox Jet",
       "Psychic Frog",
-      "Quantum Riddler"
+      "Quantum Riddler",
+      "Oracle of the Alpha",
+      "Timetwister"
     ]
   },
   "remaining": [
@@ -1590,7 +1592,6 @@
     "Abhorrent Oculus",
     "Brazen Borrower",
     "Forensic Gadgeteer",
-    "Oracle of the Alpha",
     "Thieving Skydiver",
     "Tishana's Tidebinder",
     "Vendilion Clique",
@@ -1632,7 +1633,6 @@
     "Flow State",
     "Show and Tell",
     "Stock Up",
-    "Timetwister",
     "Tinker",
     "Lórien Revealed",
     "Time Warp",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 6,
+      "seq": 41,
+      "player": "Aron Gauti",
+      "card": "Timetwister",
+      "first_seen": "2026-12-18T22:09:25Z"
+    },
+    {
+      "round": 5,
+      "seq": 40,
+      "player": "Aron Gauti",
+      "card": "Oracle of the Alpha",
+      "first_seen": "2026-12-18T22:09:25Z"
+    },
     {
       "round": 5,
       "seq": 39,
