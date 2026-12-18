@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T23:10:42Z",
-  "source_digest": "sha256:b61e275044b483342ed3eaa16383a2323105f7598c64a4d0274e0f26756eabe6",
+  "generated_at": "2026-12-18T23:21:49Z",
+  "source_digest": "sha256:b13b6588876c2276528ea46e8db7ac231ff7c48d459d30a748e92c19d113202e",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 44,
+  "picks_made": 45,
   "current_round": 6,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1487,7 +1487,8 @@
       "Minsc & Boo, Timeless Heroes",
       "Broadside Bombardiers",
       "Fable of the Mirror-Breaker",
-      "Strip Mine"
+      "Strip Mine",
+      "Malevolent Rumble"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1836,7 +1837,6 @@
     "Green Sun's Zenith",
     "Pest Infestation",
     "Channel",
-    "Malevolent Rumble",
     "Regrowth",
     "Natural Order",
     "Scapeshift",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 6,
+      "seq": 45,
+      "player": "Aron Elvar",
+      "card": "Malevolent Rumble",
+      "first_seen": "2026-12-18T23:21:49Z"
+    },
     {
       "round": 6,
       "seq": 44,
