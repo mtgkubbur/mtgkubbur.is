@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T14:52:44Z",
-  "source_digest": "sha256:d191e87977fdaaf3e7215f812a35c22d95b3a9dbebc0b490b3ff99a7ba162120",
+  "generated_at": "2026-12-18T15:03:48Z",
+  "source_digest": "sha256:69308181e039d8d0794a40be0a28a48f1da94d6759b9f4b79f6e1bb4ba5e9e96",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 18,
+  "picks_made": 19,
   "current_round": 3,
-  "next_player": "Binni",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1473,7 +1473,8 @@
     ],
     "Binni": [
       "Ancestral Recall",
-      "Force of Will"
+      "Force of Will",
+      "Mana Drain"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1600,7 +1601,6 @@
     "Brain Freeze",
     "Counterspell",
     "Lose Focus",
-    "Mana Drain",
     "Mana Leak",
     "Memory Lapse",
     "Miscalculation",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 3,
+      "seq": 19,
+      "player": "Binni",
+      "card": "Mana Drain",
+      "first_seen": "2026-12-18T15:03:48Z"
+    },
     {
       "round": 3,
       "seq": 18,
