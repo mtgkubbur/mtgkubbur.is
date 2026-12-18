@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T15:14:48Z",
-  "source_digest": "sha256:46b55fc6cbc0e15369eac4811bce81a11e60105f5e750778a5d4a1bd7a7690d1",
+  "generated_at": "2026-12-18T15:54:17Z",
+  "source_digest": "sha256:09e69064ca19e42469aa61368efcea37c1c9a79eba0d7abc5a4425333a02c419",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 20,
+  "picks_made": 21,
   "current_round": 3,
-  "next_player": "Örvar",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1483,7 +1483,8 @@
     ],
     "Örvar": [
       "Tolarian Academy",
-      "Flash"
+      "Flash",
+      "Mana Vault"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1989,7 +1990,6 @@
     "Chromatic Star",
     "Currency Converter",
     "Ghost Vacuum",
-    "Mana Vault",
     "Manifold Key",
     "Retrofitter Foundry",
     "Sensei's Divining Top",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 3,
+      "seq": 21,
+      "player": "Örvar",
+      "card": "Mana Vault",
+      "first_seen": "2026-12-18T15:54:17Z"
+    },
     {
       "round": 3,
       "seq": 20,
