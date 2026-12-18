@@ -6,8 +6,20 @@ on:
   # gate checks every draft in scripts/rotisserie/drafts.py and rebuilds only
   # the ones whose sheet changed. Retire the schedule again once the last
   # active draft is over; dispatch stays for corrected sheet cells.
+  #
+  # GitHub does not keep that schedule: in December 2026 it fired every four to
+  # seven hours. So while a polled draft has picks to come (the gate's `live`),
+  # each run ends by waiting nine minutes and dispatching the next one (the
+  # `again` job), which gives a check about every ten minutes. The schedule
+  # stays as what restarts that chain if a link is lost. The chain ends by
+  # itself when the draft's last pick is published or its `poll` is turned off.
   schedule: [{cron: "17,47 * * * *"}]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: "Set by the workflow itself when it runs again to keep polling"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,12 +35,16 @@ jobs:
       changed: ${{ steps.gate.outputs.changed }}
       drafts: ${{ steps.gate.outputs.drafts }}
       failed: ${{ steps.gate.outputs.failed }}
+      live: ${{ steps.gate.outputs.live }}
     steps:
       - uses: actions/checkout@v5
       # Deliberately no dependency-install step here: scripts/rotisserie/parse.py
       # is stdlib-only, so the runner's preinstalled python3 is enough and this
       # job finishes in seconds. (Do not add uv here — see the workflow test.)
       - id: gate
+        env:
+          # a run the workflow dispatched itself is a poll, not someone asking for every draft
+          ROTISSERIE_CHAIN: ${{ inputs.chain }}
         run: python3 scripts/rotisserie_changed.py
 
   sync:
@@ -119,3 +135,24 @@ jobs:
       - run: |
           echo "::error::sheet unreadable: '${{ needs.check.outputs.failed }}'; build failed: '${{ needs.sync.outputs.build_failed }}'"
           exit 1
+
+  # Keep listening: the next check in about ten minutes, whatever became of
+  # this one's sync, for as long as the gate says a polled draft is live. A
+  # dispatch made with GITHUB_TOKEN does start a run (workflow_dispatch is the
+  # exception to the rule that the token's events start none). The concurrency
+  # group above keeps the chain single: a scheduled run that arrives meanwhile
+  # waits, and is replaced by the next link.
+  again:
+    needs: [check, sync]
+    if: always() && needs.check.outputs.live == 'true' && github.ref_name == 'master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write
+    steps:
+      - run: sleep 540
+      - name: Run this workflow again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run rotisserie.yml --ref "$GITHUB_REF_NAME" -f chain=true

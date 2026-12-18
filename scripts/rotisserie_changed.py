@@ -5,10 +5,12 @@ Runs on the Actions runner's bare python3 — no uv, no dependency install. Keep
 this and scripts/rotisserie/{parse,drafts}.py free of third-party imports.
 
 Checks the drafts with poll=True (every draft on a manual dispatch) and emits
-`changed` (any draft changed), `drafts` (space-separated slugs to rebuild) and
-`failed` (slugs whose sheet could not be read or parsed). One draft's failure
-never stops the others: it is reported, and the workflow's report job turns
-the run red after the healthy drafts have synced.
+`changed` (any draft changed), `drafts` (space-separated slugs to rebuild),
+`failed` (slugs whose sheet could not be read or parsed) and `live` (a polled
+draft still has picks to come, so the workflow should run itself again soon:
+GitHub fires the half-hourly schedule only every few hours). One draft's
+failure never stops the others: it is reported, and the workflow's report job
+turns the run red after the healthy drafts have synced.
 """
 
 from __future__ import annotations
@@ -51,12 +53,20 @@ def current_digest(draft: drafts.Draft) -> str:
     return parse.state_digest(grid, cube)
 
 
-def emit(changed: bool, out_path: str | None, slugs: list[str] | None = None, failed: list[str] | None = None) -> None:
+def emit(
+    changed: bool,
+    out_path: str | None,
+    slugs: list[str] | None = None,
+    failed: list[str] | None = None,
+    live: bool | None = None,
+) -> None:
     lines = [f"changed={'true' if changed else 'false'}"]
     if slugs is not None:
         lines.append(f"drafts={' '.join(slugs)}")
     if failed is not None:
         lines.append(f"failed={' '.join(failed)}")
+    if live is not None:
+        lines.append(f"live={'true' if live else 'false'}")
     for line in lines:
         print(line)
     if out_path:
@@ -64,17 +74,37 @@ def emit(changed: bool, out_path: str | None, slugs: list[str] | None = None, fa
             fh.writelines(f"{line}\n" for line in lines)
 
 
-def drafts_to_check(event: str | None) -> list[drafts.Draft]:
-    """Every draft on a manual dispatch; only polled ones on the schedule."""
+def drafts_to_check(event: str | None, chained: bool = False) -> list[drafts.Draft]:
+    """Every draft on a manual dispatch; only polled ones on the schedule and
+    on a run the workflow dispatched itself (`chained`), which is a poll too."""
     every = list(drafts.DRAFTS.values())
-    return every if event == "workflow_dispatch" else [d for d in every if d.poll]
+    return every if event == "workflow_dispatch" and not chained else [d for d in every if d.poll]
+
+
+def finished(path: Path) -> bool:
+    """The committed state says every pick is made. A missing or unreadable
+    state is not finished: the draft has yet to be published."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+        return False
+    if not isinstance(payload, dict):
+        return False
+    made, total = payload.get("picks_made"), payload.get("picks_total")
+    return isinstance(made, int) and isinstance(total, int) and total > 0 and made >= total
+
+
+def any_live(every: list[drafts.Draft], kubbur: Path = KUBBUR) -> bool:
+    """A polled draft still has picks to come."""
+    return any(d.poll and not finished(kubbur / d.state_file) for d in every)
 
 
 def main(argv: list[str] | None = None) -> int:
     del argv
     changed_slugs: list[str] = []
     failed: list[str] = []
-    for draft in drafts_to_check(os.environ.get("GITHUB_EVENT_NAME")):
+    chained = os.environ.get("ROTISSERIE_CHAIN") == "true"
+    for draft in drafts_to_check(os.environ.get("GITHUB_EVENT_NAME"), chained):
         try:
             current = current_digest(draft)
         except Exception as exc:  # noqa: BLE001 - isolate drafts from each other
@@ -85,7 +115,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{draft.slug}] current={current}\n[{draft.slug}] previous={previous}")
         if decide(current, previous):
             changed_slugs.append(draft.slug)
-    emit(bool(changed_slugs), os.environ.get("GITHUB_OUTPUT"), changed_slugs, failed)
+    live = any_live(list(drafts.DRAFTS.values()))
+    emit(bool(changed_slugs), os.environ.get("GITHUB_OUTPUT"), changed_slugs, failed, live)
     return 0
 
 

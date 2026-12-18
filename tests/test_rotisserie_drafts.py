@@ -247,4 +247,7 @@ def test_gate_isolates_a_broken_sheet(monkeypatch, tmp_path):
     out = tmp_path / "out"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     assert gate.main() == 0
-    assert out.read_text(encoding="utf-8").splitlines() == ["changed=true", "drafts=jol", "failed=meta"]
+    lines = out.read_text(encoding="utf-8").splitlines()
+    assert lines[:3] == ["changed=true", "drafts=jol", "failed=meta"]
+    # the fourth line says whether to keep polling; it follows the committed state, not this test
+    assert lines[3:] in (["live=true"], ["live=false"])

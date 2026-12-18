@@ -82,3 +82,28 @@ def test_one_drafts_failure_does_not_block_the_others():
     assert "always()" in report
     assert "needs.check.outputs.failed" in report and "needs.sync.outputs.build_failed" in report
     assert "exit 1" in report
+
+
+def test_the_workflow_runs_itself_again_while_a_draft_is_live():
+    """GitHub fired the half-hourly schedule every four to seven hours in December
+    2026, so the workflow chains itself. Parsed, not grepped: a comment must not pass."""
+    import yaml
+
+    wf = yaml.safe_load(WF.read_text(encoding="utf-8"))
+    on = wf[True] if True in wf else wf["on"]  # YAML reads a bare `on` as true
+    assert on["workflow_dispatch"]["inputs"]["chain"]["default"] is False
+    jobs = wf["jobs"]
+    assert jobs["check"]["outputs"]["live"] == "${{ steps.gate.outputs.live }}"
+    gate_step = next(s for s in jobs["check"]["steps"] if s.get("id") == "gate")
+    assert gate_step["env"]["ROTISSERIE_CHAIN"] == "${{ inputs.chain }}"
+    again = jobs["again"]
+    assert again["needs"] == ["check", "sync"]
+    cond = again["if"]
+    assert cond.startswith("always()") and "needs.check.outputs.live == 'true'" in cond
+    assert again["permissions"] == {"actions": "write"}
+    runs = [s["run"] for s in again["steps"]]
+    assert runs[0] == "sleep 540" and again["timeout-minutes"] * 60 > 540
+    assert runs[-1] == 'gh workflow run rotisserie.yml --ref "$GITHUB_REF_NAME" -f chain=true'
+    assert again["steps"][-1]["env"]["GH_TOKEN"] == "${{ github.token }}"
+    # one chain at a time
+    assert wf["concurrency"] == {"group": "rotisserie-sync", "cancel-in-progress": False}
