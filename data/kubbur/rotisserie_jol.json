@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T19:59:21Z",
-  "source_digest": "sha256:2493831dd6c7e4e42adcad8f943f1d5f6949ca4c28a50b527338d432af217695",
+  "generated_at": "2026-12-19T20:58:05Z",
+  "source_digest": "sha256:fb5608a383bfa1f12088b410caca3fd1cb6028d0df79204975e5ad0a1620abda",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 77,
+  "picks_made": 79,
   "current_round": 10,
-  "next_player": "Binni",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1481,7 +1481,8 @@
       "Mana Leak",
       "Memory Lapse",
       "Teferi, Time Raveler",
-      "Mystical Tutor"
+      "Mystical Tutor",
+      "Channel"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1492,7 +1493,8 @@
       "Snapcaster Mage",
       "Counterspell",
       "Spell Pierce",
-      "Subtlety"
+      "Subtlety",
+      "Brainstorm"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1634,7 +1636,6 @@
     "Kappa Cannoneer",
     "Daze",
     "Gush",
-    "Brainstorm",
     "Consider",
     "High Tide",
     "Occult Epiphany",
@@ -1844,7 +1845,6 @@
     "Once Upon a Time",
     "Green Sun's Zenith",
     "Pest Infestation",
-    "Channel",
     "Regrowth",
     "Natural Order",
     "Scapeshift",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 10,
+      "seq": 79,
+      "player": "Aron Freyr",
+      "card": "Channel",
+      "first_seen": "2026-12-19T20:58:05Z"
+    },
+    {
+      "round": 10,
+      "seq": 78,
+      "player": "Binni",
+      "card": "Brainstorm",
+      "first_seen": "2026-12-19T20:58:05Z"
+    },
     {
       "round": 10,
       "seq": 77,
