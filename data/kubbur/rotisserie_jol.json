@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T15:51:58Z",
-  "source_digest": "sha256:84365ab3c9b9fde69a93e76e98bb8be19920a89937469ec99c0b20b8d8076971",
+  "generated_at": "2026-12-19T18:34:24Z",
+  "source_digest": "sha256:745d7990cdf14aa02cc2aad2823b9630b9fab415df26308740fdad038046ee3e",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 63,
-  "current_round": 8,
-  "next_player": "Anna",
+  "picks_made": 66,
+  "current_round": 9,
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1468,7 +1468,9 @@
       "Ajani, Nacatl Pariah",
       "Comet, Stellar Pup",
       "Ocelot Pride",
-      "Guide of Souls"
+      "Guide of Souls",
+      "Reprieve",
+      "Phlage, Titan of Fire's Fury"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1478,7 +1480,8 @@
       "Underworld Breach",
       "Mana Leak",
       "Memory Lapse",
-      "Teferi, Time Raveler"
+      "Teferi, Time Raveler",
+      "Mystical Tutor"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1579,7 +1582,6 @@
     "Path to Exile",
     "Continue?",
     "Prophesied End",
-    "Reprieve",
     "Unexpectedly Absent",
     "Oust",
     "Prismatic Ending",
@@ -1625,7 +1627,6 @@
     "Brainstorm",
     "Consider",
     "High Tide",
-    "Mystical Tutor",
     "Occult Epiphany",
     "Opt",
     "Spell Snare",
@@ -1875,7 +1876,6 @@
     "Shadowy Backstreet",
     "Silent Clearing",
     "Figure of Destiny",
-    "Phlage, Titan of Fire's Fury",
     "Otharri, Suns' Glory",
     "Talisman of Conviction",
     "Warleader's Call",
@@ -2056,6 +2056,27 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 9,
+      "seq": 66,
+      "player": "Aron Freyr",
+      "card": "Mystical Tutor",
+      "first_seen": "2026-12-19T18:34:24Z"
+    },
+    {
+      "round": 9,
+      "seq": 65,
+      "player": "Anna",
+      "card": "Phlage, Titan of Fire's Fury",
+      "first_seen": "2026-12-19T18:34:24Z"
+    },
+    {
+      "round": 8,
+      "seq": 64,
+      "player": "Anna",
+      "card": "Reprieve",
+      "first_seen": "2026-12-19T18:34:24Z"
+    },
     {
       "round": 8,
       "seq": 63,
