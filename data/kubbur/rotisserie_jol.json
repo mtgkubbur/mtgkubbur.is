@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T19:25:05Z",
-  "source_digest": "sha256:2ed69ff26fb1fd5f5bb0f7b9d9009a71010ab7cdd996ab1247ec0bbfb8a07b59",
+  "generated_at": "2026-12-19T19:36:16Z",
+  "source_digest": "sha256:be027307f9aba996bd15fb22b486122e43f6864568fabac344a996800f7da173",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 70,
+  "picks_made": 71,
   "current_round": 9,
-  "next_player": "Aron Ívars",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1535,7 +1535,8 @@
       "Orcish Bowmasters",
       "Parallax Wave",
       "Thoughtseize",
-      "Phelia, Exuberant Shepherd"
+      "Phelia, Exuberant Shepherd",
+      "Gut, True Soul Zealot"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1759,7 +1760,6 @@
     "Bonecrusher Giant",
     "Death-Greeter's Champion",
     "Detective's Phoenix",
-    "Gut, True Soul Zealot",
     "Irencrag Pyromancer",
     "Laelia, the Blade Reforged",
     "Seasoned Pyromancer",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 9,
+      "seq": 71,
+      "player": "Aron Ívars",
+      "card": "Gut, True Soul Zealot",
+      "first_seen": "2026-12-19T19:36:16Z"
+    },
     {
       "round": 9,
       "seq": 70,
