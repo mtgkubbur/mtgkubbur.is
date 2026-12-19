@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T21:09:25Z",
-  "source_digest": "sha256:0918adb05c6c2f4157863bc41aebf4a60114cc74a14241341f062d78f7374f5f",
+  "generated_at": "2026-12-19T22:26:46Z",
+  "source_digest": "sha256:a9d701d8f0ddb65d741f3d63c620e3ba20162914c6aa9afca497a5e8b5134a10",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 82,
+  "picks_made": 84,
   "current_round": 11,
-  "next_player": "Binni",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1497,7 +1497,8 @@
       "Counterspell",
       "Spell Pierce",
       "Subtlety",
-      "Brainstorm"
+      "Brainstorm",
+      "Solitude"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1509,7 +1510,8 @@
       "Pyrogoyf",
       "Sneak Attack",
       "Fury",
-      "Atraxa, Grand Unifier"
+      "Atraxa, Grand Unifier",
+      "Pest Infestation"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1561,7 +1563,6 @@
     ]
   },
   "remaining": [
-    "Solitude",
     "Elite Interceptor",
     "Esper Sentinel",
     "Giver of Runes",
@@ -1845,7 +1846,6 @@
     "Worldly Tutor",
     "Once Upon a Time",
     "Green Sun's Zenith",
-    "Pest Infestation",
     "Regrowth",
     "Natural Order",
     "Scapeshift",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 11,
+      "seq": 84,
+      "player": "Aron Elvar",
+      "card": "Pest Infestation",
+      "first_seen": "2026-12-19T22:26:46Z"
+    },
+    {
+      "round": 11,
+      "seq": 83,
+      "player": "Binni",
+      "card": "Solitude",
+      "first_seen": "2026-12-19T22:26:46Z"
+    },
     {
       "round": 11,
       "seq": 82,
