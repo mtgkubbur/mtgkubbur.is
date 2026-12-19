@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T23:55:26Z",
-  "source_digest": "sha256:361fbc6ff30efab243702c815d42e669db35362df992355fdd6a204580acca49",
+  "generated_at": "2026-12-19T01:03:34Z",
+  "source_digest": "sha256:cf003e68635c597f448a757b4c30f9a92687e67c00fe6fa31c8e913de9df94f7",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 52,
+  "picks_made": 53,
   "current_round": 7,
-  "next_player": "Örvar",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1503,7 +1503,8 @@
       "Mana Vault",
       "Lotus Petal",
       "Mox Opal",
-      "Lion's Eye Diamond"
+      "Lion's Eye Diamond",
+      "Skullclamp"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1997,7 +1998,6 @@
     "Sensei's Divining Top",
     "Shadowspear",
     "Skateboard",
-    "Skullclamp",
     "Soul-Guide Lantern",
     "Springleaf Drum",
     "Agatha's Soul Cauldron",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 7,
+      "seq": 53,
+      "player": "Örvar",
+      "card": "Skullclamp",
+      "first_seen": "2026-12-19T01:03:34Z"
+    },
     {
       "round": 7,
       "seq": 52,
