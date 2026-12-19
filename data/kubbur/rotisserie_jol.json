@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T10:56:07Z",
-  "source_digest": "sha256:8e5b4dabe9d2393bded16b1f09e8e0db1b592748e2466420ce4c1d38d6047297",
+  "generated_at": "2026-12-19T11:07:29Z",
+  "source_digest": "sha256:6d0a57041691dc58c5db49b95f866bf4e022482deda4806423c89c974da2bad9",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 55,
-  "current_round": 7,
-  "next_player": "Aron Gauti",
+  "picks_made": 57,
+  "current_round": 8,
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1530,7 +1530,9 @@
       "Psychic Frog",
       "Quantum Riddler",
       "Oracle of the Alpha",
-      "Timetwister"
+      "Timetwister",
+      "Barrowgoyf",
+      "Ancient Tomb"
     ]
   },
   "remaining": [
@@ -1669,7 +1671,6 @@
     "Overlord of the Balemurk",
     "Salt Vampire",
     "Super Shredder",
-    "Barrowgoyf",
     "Sedgemoor Witch",
     "Sephiroth, Fabled SOLDIER",
     "Twilight Diviner",
@@ -2024,7 +2025,6 @@
     "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
     "Ugin, Eye of the Storms",
-    "Ancient Tomb",
     "Arid Mesa",
     "Arid Mesa",
     "Bazaar of Baghdad",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 8,
+      "seq": 57,
+      "player": "Aron Gauti",
+      "card": "Ancient Tomb",
+      "first_seen": "2026-12-19T11:07:29Z"
+    },
+    {
+      "round": 7,
+      "seq": 56,
+      "player": "Aron Gauti",
+      "card": "Barrowgoyf",
+      "first_seen": "2026-12-19T11:07:29Z"
+    },
     {
       "round": 7,
       "seq": 55,
