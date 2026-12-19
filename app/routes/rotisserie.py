@@ -62,6 +62,7 @@ def _rot(slug: str) -> dict[str, str]:
     return {
         "bots_url": bots_url,
         "tf_bots_url": tf_bots_url,
+        "cubegpt_url": _extra_url(slug, "_cubegpt.bin") or tf_bots_url,
         "elo_url": _extra_url(slug, "_elo.json"),
         "roles_url": _extra_url(slug, "_roles.json"),
         "combos_url": _extra_url(slug, "_combos.json"),

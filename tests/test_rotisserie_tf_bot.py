@@ -36,9 +36,13 @@ def _read_header(path: Path) -> tuple[dict, int]:
     return header, len(raw) - (4 + hdr_len)
 
 
-def test_tf_bot_binary_matches_jol_cube_and_layout():
-    assert BIN_FILE.is_file(), f"missing {BIN_FILE}"
-    header, body_bytes = _read_header(BIN_FILE)
+CUBEGPT = BIN_FILE.with_name("rotisserie_jol_cubegpt.bin")
+
+
+@pytest.mark.parametrize("binary", [BIN_FILE, CUBEGPT])
+def test_tf_bot_binary_matches_jol_cube_and_layout(binary):
+    assert binary.is_file(), f"missing {binary}"
+    header, body_bytes = _read_header(binary)
     assert header["format"] == 2
     assert header["dtype"] in ("f4", "f2")
     assert header["d"] % header["heads"] == 0
@@ -60,14 +64,14 @@ def test_tf_bot_binary_matches_jol_cube_and_layout():
     assert body_bytes == expected_elems * elem_size
 
 
-def _run_node(tmp_path: Path, body: str) -> dict:
+def _run_node(tmp_path: Path, body: str, binary: Path = BIN_FILE) -> dict:
     (tmp_path / "package.json").write_text('{"type":"module"}', encoding="utf-8")
     mod = tmp_path / "rotisserie-tf-bot.mjs"
     shutil.copy(JS_FILE, mod)
     script = (
         f'import * as T from "{mod.as_uri()}";\n'
         'import {readFileSync} from "node:fs";\n'
-        f"const buf = readFileSync({json.dumps(str(BIN_FILE))});\n"
+        f"const buf = readFileSync({json.dumps(str(binary))});\n"
         "const model = T.parseTfModel(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));\n"
         + body
     )
@@ -148,3 +152,19 @@ def test_js_roto_values_are_the_layer_on_the_scores(tmp_path: Path):
     )
     assert res["worst"] == 0 and res["kept"] is True and res["refused"] is True
     assert res["n"] == res["names"] and res["tau"] > 0
+
+
+@needs_node
+def test_cubegpt_static_list_scores_match_draft_lab(tmp_path):
+    header, _ = _read_header(CUBEGPT)
+    assert header["version"] == "tf-list-direct-nerva50-s0-ema"
+    assert "roto" not in header
+    scores = _run_node(
+        tmp_path,
+        """
+        const s = T.scores(model, []);
+        console.log(JSON.stringify(["Black Lotus", "Time Walk"].map(n => s[model.index.get(n)])));
+        """,
+        CUBEGPT,
+    )
+    assert scores == pytest.approx([7.60188, 7.06282], abs=0.00002)

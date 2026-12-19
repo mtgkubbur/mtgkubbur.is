@@ -83,7 +83,7 @@ STATUS_JS = Path(__file__).resolve().parent.parent / "app" / "static" / "js" / "
 
 def test_status_page_offers_the_cubegpt_sort_only_where_the_model_is():
     # the server's half: the model's address is on the page only where the file is
-    assert 'data-rot-tf-bots="/static/data/rotisserie_jol_tf_bots.bin?v=' in client.get("/rotisserie/jol").text
+    assert 'data-rot-tf-bots="/static/data/rotisserie_jol_cubegpt.bin?v=' in client.get("/rotisserie/jol").text
     assert 'data-rot-tf-bots=""' in client.get("/rotisserie").text
     assert S["rotisserie_sort_gpt"] == "CubeGPT"
     # the script's half: it reads that address and the sort is on the menu only with one
@@ -96,7 +96,7 @@ def test_status_page_offers_the_cubegpt_sort_only_where_the_model_is():
 
 
 def test_status_script_loads_the_model_with_the_practice_pages_modules():
-    # one copy of each module in a browser's cache, and one reading of the model on both pages
+    # one copy of each module in a browser's cache, with separate model files
     js = STATUS_JS.parent
     src = STATUS_JS.read_text(encoding="utf-8")
     quoted = r'"\./(rotisserie-(?:practice-logic|tf-bot)\.js\?v=\d+)"'

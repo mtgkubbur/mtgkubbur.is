@@ -11,6 +11,10 @@ Only standalone, order-invariant IIA checkpoints are supported (``use_base=False
 ``when_taken=False``, ``pack_attn=False``), so the same exported file serves
 both 555-card rotisserie drafts and 15-card booster practice drafts.
 
+For the CubeGPT sort, use --cubegpt --draft jol --beta 0.88 with
+../draft_models/runs/tf-list-direct-nerva50-s0/weights.pt. Static list attention
+is folded into the tokens once for the full cube. Rebuild if the cube changes.
+
 Custom cards reuse ``CUSTOM_TWIN`` from ``build_bot_model.py``. Cards present in
 Scryfall / ``indexToOracleMap.json`` with ``row_of_card == 0`` (below the
 checkpoint's ``min_offers`` threshold) are still scored from their Scryfall
@@ -145,6 +149,24 @@ def pack_transformer(
         if row == 0:
             untrained.append(name)
 
+    if cfg.get("list_block", "off") != "off":
+        import torch
+        from draftmodels.transformer import Config, DraftTransformer
+
+        # Held and offered tokens both attend to the same fixed, distinct list.
+        # Keep the browser independent of list attention and of training code.
+        model = DraftTransformer(Config(**cfg), feat, row_of_card)
+        model.load_state_dict(sd)
+        model.eval()
+        known = [i for i, ci in enumerate(card_indices) if ci is not None and 0 <= ci < len(row_of_card)]
+        ids, inverse = np.unique([card_indices[i] for i in known], return_inverse=True)
+        listed = torch.tensor(ids[None], dtype=torch.long)
+        real = torch.ones_like(listed, dtype=torch.bool)
+        with torch.no_grad():
+            x = model.embed(listed)
+            x = x + model.list_block(x, listed, listed, real, model.embed, real)
+            x_cube[known] = _as_np(x[0])[inverse]
+
     tensors: list[tuple[str, np.ndarray]] = [
         ("x_cube", x_cube),
         ("intercept", intercept),
@@ -234,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--weights", type=Path, required=True, help="path to DraftTransformer weights.pt")
+    ap.add_argument("--cubegpt", action="store_true", help="write the status page sort model separately")
     ap.add_argument("--draft", choices=sorted(drafts.DRAFTS), required=True)
     ap.add_argument("--beta", type=float, default=1.0, help="calibrated inverse-temperature multiplier")
     ap.add_argument("--layer", type=Path, help="the run's rotisserie layer (draft_models' layer.json)")
@@ -304,7 +327,8 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / draft.state_file.replace(".json", "_tf_bots.bin")
+    suffix = "_cubegpt.bin" if args.cubegpt else "_tf_bots.bin"
+    out = OUT_DIR / draft.state_file.replace(".json", suffix)
     out.write_bytes(blob)
 
     (hdr_len,) = struct.unpack("<I", blob[:4])

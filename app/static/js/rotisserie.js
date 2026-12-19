@@ -494,7 +494,7 @@ const filters = { text: "", colours: new Set(), cmc: new Set(), type: "", role: 
 // card under Elo, a card the model has no row for under CubeGPT) sorts last.
 const byValue = (value) => (a, b) => (value(b.name) ?? -Infinity) - (value(a.name) ?? -Infinity) || byName(a, b);
 
-// CubeGPT: the site's own pick model, the one the practice page drafts with.
+// CubeGPT: the status page's pick model, scored with the practice engine.
 // Its value of a card depends on the cards held, so the sort is for the
 // remembered seat's pool, or for an empty pool when no seat is chosen. The
 // model is fetched the first time the sort is chosen; until it is there the
