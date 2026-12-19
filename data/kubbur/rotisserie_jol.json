@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T20:58:05Z",
-  "source_digest": "sha256:fb5608a383bfa1f12088b410caca3fd1cb6028d0df79204975e5ad0a1620abda",
+  "generated_at": "2026-12-19T21:09:25Z",
+  "source_digest": "sha256:0918adb05c6c2f4157863bc41aebf4a60114cc74a14241341f062d78f7374f5f",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 79,
-  "current_round": 10,
-  "next_player": "Anna",
+  "picks_made": 82,
+  "current_round": 11,
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1470,7 +1470,9 @@
       "Ocelot Pride",
       "Guide of Souls",
       "Reprieve",
-      "Phlage, Titan of Fire's Fury"
+      "Phlage, Titan of Fire's Fury",
+      "Mother of Runes",
+      "Voice of Victory"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1482,7 +1484,8 @@
       "Memory Lapse",
       "Teferi, Time Raveler",
       "Mystical Tutor",
-      "Channel"
+      "Channel",
+      "Emrakul, the Aeons Torn"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1562,7 +1565,6 @@
     "Elite Interceptor",
     "Esper Sentinel",
     "Giver of Runes",
-    "Mother of Runes",
     "Thraben Inspector",
     "Cathar Commando",
     "Containment Priest",
@@ -1573,7 +1575,6 @@
     "Selfless Spirit",
     "Stoneforge Mystic",
     "Thalia, Guardian of Thraben",
-    "Voice of Victory",
     "Adeline, Resplendent Cathar",
     "Clarion Conqueror",
     "Elite Spellbinder",
@@ -1988,7 +1989,6 @@
     "Myr Battlesphere",
     "Memnarch, the Warden",
     "Blightsteel Colossus",
-    "Emrakul, the Aeons Torn",
     "Excavate",
     "Zuran Orb",
     "Candelabra of Tawnos",
@@ -2056,6 +2056,27 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 11,
+      "seq": 82,
+      "player": "Aron Freyr",
+      "card": "Emrakul, the Aeons Torn",
+      "first_seen": "2026-12-19T21:09:25Z"
+    },
+    {
+      "round": 11,
+      "seq": 81,
+      "player": "Anna",
+      "card": "Voice of Victory",
+      "first_seen": "2026-12-19T21:09:25Z"
+    },
+    {
+      "round": 10,
+      "seq": 80,
+      "player": "Anna",
+      "card": "Mother of Runes",
+      "first_seen": "2026-12-19T21:09:25Z"
+    },
     {
       "round": 10,
       "seq": 79,
