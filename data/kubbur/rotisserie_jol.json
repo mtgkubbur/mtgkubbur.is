@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T12:55:35Z",
-  "source_digest": "sha256:a0ad3104a932297ebf633f6182d7279a627dde9ead5a9b73752c1a7761986f5a",
+  "generated_at": "2026-12-19T14:41:51Z",
+  "source_digest": "sha256:e5a9aa42dc9396fcfcc41e8fea073ad1db8e2f8ffa85f28680550537bac82f8b",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 59,
+  "picks_made": 60,
   "current_round": 8,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1504,7 +1504,8 @@
       "Lotus Petal",
       "Mox Opal",
       "Lion's Eye Diamond",
-      "Skullclamp"
+      "Skullclamp",
+      "Urza's Bauble"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1988,7 +1989,6 @@
     "Blightsteel Colossus",
     "Emrakul, the Aeons Torn",
     "Excavate",
-    "Urza's Bauble",
     "Zuran Orb",
     "Candelabra of Tawnos",
     "Chromatic Star",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 8,
+      "seq": 60,
+      "player": "Örvar",
+      "card": "Urza's Bauble",
+      "first_seen": "2026-12-19T14:41:51Z"
+    },
     {
       "round": 8,
       "seq": 59,
