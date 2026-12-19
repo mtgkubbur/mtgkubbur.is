@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T19:47:35Z",
-  "source_digest": "sha256:309cc142f35cf317aeb74d332351b7af7287670768423e1a20af58c95635684d",
+  "generated_at": "2026-12-19T19:59:21Z",
+  "source_digest": "sha256:2493831dd6c7e4e42adcad8f943f1d5f6949ca4c28a50b527338d432af217695",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 76,
+  "picks_made": 77,
   "current_round": 10,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1503,7 +1503,8 @@
       "Malevolent Rumble",
       "Pyrogoyf",
       "Sneak Attack",
-      "Fury"
+      "Fury",
+      "Atraxa, Grand Unifier"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1982,7 +1983,6 @@
     "Ignoble Hierarch",
     "Korvold, Fae-Cursed King",
     "Ziatora's Proving Ground",
-    "Atraxa, Grand Unifier",
     "Walking Ballista",
     "Metalworker",
     "Myr Battlesphere",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 10,
+      "seq": 77,
+      "player": "Aron Elvar",
+      "card": "Atraxa, Grand Unifier",
+      "first_seen": "2026-12-19T19:59:21Z"
+    },
     {
       "round": 10,
       "seq": 76,
