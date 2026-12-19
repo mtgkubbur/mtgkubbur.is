@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T18:34:24Z",
-  "source_digest": "sha256:745d7990cdf14aa02cc2aad2823b9630b9fab415df26308740fdad038046ee3e",
+  "generated_at": "2026-12-19T18:45:40Z",
+  "source_digest": "sha256:3e8fb233d2cb998b22619d00cf6b6b537fd2008356e4504fb2cfd67027884b53",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 66,
+  "picks_made": 67,
   "current_round": 9,
-  "next_player": "Binni",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1491,7 +1491,8 @@
       "Swords to Plowshares",
       "Snapcaster Mage",
       "Counterspell",
-      "Spell Pierce"
+      "Spell Pierce",
+      "Subtlety"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1618,7 +1619,6 @@
     "Enduring Curiosity",
     "Phyrexian Metamorph",
     "Sphinx of False Conclusions",
-    "Subtlety",
     "Urza, Lord High Artificer",
     "Smirking Spelljacker",
     "Kappa Cannoneer",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 9,
+      "seq": 67,
+      "player": "Binni",
+      "card": "Subtlety",
+      "first_seen": "2026-12-19T18:45:40Z"
+    },
     {
       "round": 9,
       "seq": 66,
