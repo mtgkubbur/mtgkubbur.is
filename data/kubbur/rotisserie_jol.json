@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T18:45:40Z",
-  "source_digest": "sha256:3e8fb233d2cb998b22619d00cf6b6b537fd2008356e4504fb2cfd67027884b53",
+  "generated_at": "2026-12-19T19:25:05Z",
+  "source_digest": "sha256:2ed69ff26fb1fd5f5bb0f7b9d9009a71010ab7cdd996ab1247ec0bbfb8a07b59",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 67,
+  "picks_made": 70,
   "current_round": 9,
-  "next_player": "Aron Elvar",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1502,7 +1502,8 @@
       "Strip Mine",
       "Malevolent Rumble",
       "Pyrogoyf",
-      "Sneak Attack"
+      "Sneak Attack",
+      "Fury"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1512,7 +1513,8 @@
       "Mox Opal",
       "Lion's Eye Diamond",
       "Skullclamp",
-      "Urza's Bauble"
+      "Urza's Bauble",
+      "Grim Monolith"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1522,7 +1524,8 @@
       "Ragavan, Nimble Pilferer",
       "Tinker",
       "Mishra's Bauble",
-      "Stock Up"
+      "Stock Up",
+      "Dismember"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1694,7 +1697,6 @@
     "Piercing Glare",
     "Cut Down",
     "Dark Ritual",
-    "Dismember",
     "Entomb",
     "Demonic Revelation",
     "Fatal Push",
@@ -1732,7 +1734,6 @@
     "Liliana of the Veil",
     "Phyrexian Tower",
     "Anger",
-    "Fury",
     "Squee, Goblin Nabob",
     "Blazing Rootwalla",
     "Dragon's Rage Channeler",
@@ -2002,7 +2003,6 @@
     "Soul-Guide Lantern",
     "Springleaf Drum",
     "Agatha's Soul Cauldron",
-    "Grim Monolith",
     "Lightning Greaves",
     "Pentad Prism",
     "Shrine of Burning Rage",
@@ -2056,6 +2056,27 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 9,
+      "seq": 70,
+      "player": "Atli",
+      "card": "Dismember",
+      "first_seen": "2026-12-19T19:25:05Z"
+    },
+    {
+      "round": 9,
+      "seq": 69,
+      "player": "Örvar",
+      "card": "Grim Monolith",
+      "first_seen": "2026-12-19T19:25:05Z"
+    },
+    {
+      "round": 9,
+      "seq": 68,
+      "player": "Aron Elvar",
+      "card": "Fury",
+      "first_seen": "2026-12-19T19:25:05Z"
+    },
     {
       "round": 9,
       "seq": 67,
