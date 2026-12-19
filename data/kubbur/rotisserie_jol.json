@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T01:03:34Z",
-  "source_digest": "sha256:cf003e68635c597f448a757b4c30f9a92687e67c00fe6fa31c8e913de9df94f7",
+  "generated_at": "2026-12-19T09:37:32Z",
+  "source_digest": "sha256:4ccbef6c960ece925cb549974899b18f7eba5082ea7dd48691f13d17c826079a",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 53,
+  "picks_made": 54,
   "current_round": 7,
-  "next_player": "Atli",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1512,7 +1512,8 @@
       "Mox Diamond",
       "The Fantasticar",
       "Ragavan, Nimble Pilferer",
-      "Tinker"
+      "Tinker",
+      "Mishra's Bauble"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1986,7 +1987,6 @@
     "Blightsteel Colossus",
     "Emrakul, the Aeons Torn",
     "Excavate",
-    "Mishra's Bauble",
     "Urza's Bauble",
     "Zuran Orb",
     "Candelabra of Tawnos",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 7,
+      "seq": 54,
+      "player": "Atli",
+      "card": "Mishra's Bauble",
+      "first_seen": "2026-12-19T09:37:32Z"
+    },
     {
       "round": 7,
       "seq": 53,
