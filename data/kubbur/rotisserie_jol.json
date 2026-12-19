@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T11:28:27Z",
-  "source_digest": "sha256:f3f33f2443aeb8e0687d889ba6d3f6396de8951966a1a6f6123af33a0a95b8bf",
+  "generated_at": "2026-12-19T12:55:35Z",
+  "source_digest": "sha256:a0ad3104a932297ebf633f6182d7279a627dde9ead5a9b73752c1a7761986f5a",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 58,
+  "picks_made": 59,
   "current_round": 8,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1513,7 +1513,8 @@
       "The Fantasticar",
       "Ragavan, Nimble Pilferer",
       "Tinker",
-      "Mishra's Bauble"
+      "Mishra's Bauble",
+      "Stock Up"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1641,7 +1642,6 @@
     "Treasure Cruise",
     "Flow State",
     "Show and Tell",
-    "Stock Up",
     "Lórien Revealed",
     "Time Warp",
     "Echo of Eons",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 8,
+      "seq": 59,
+      "player": "Atli",
+      "card": "Stock Up",
+      "first_seen": "2026-12-19T12:55:35Z"
+    },
     {
       "round": 8,
       "seq": 58,
