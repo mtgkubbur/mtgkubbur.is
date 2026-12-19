@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T19:36:16Z",
-  "source_digest": "sha256:be027307f9aba996bd15fb22b486122e43f6864568fabac344a996800f7da173",
+  "generated_at": "2026-12-19T19:47:35Z",
+  "source_digest": "sha256:309cc142f35cf317aeb74d332351b7af7287670768423e1a20af58c95635684d",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 71,
-  "current_round": 9,
-  "next_player": "Aron Gauti",
+  "picks_made": 76,
+  "current_round": 10,
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1514,7 +1514,8 @@
       "Lion's Eye Diamond",
       "Skullclamp",
       "Urza's Bauble",
-      "Grim Monolith"
+      "Grim Monolith",
+      "Worldspine Wurm"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1525,7 +1526,8 @@
       "Tinker",
       "Mishra's Bauble",
       "Stock Up",
-      "Dismember"
+      "Dismember",
+      "Remand"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1536,7 +1538,8 @@
       "Parallax Wave",
       "Thoughtseize",
       "Phelia, Exuberant Shepherd",
-      "Gut, True Soul Zealot"
+      "Gut, True Soul Zealot",
+      "Cori-Steel Cutter"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1546,7 +1549,9 @@
       "Oracle of the Alpha",
       "Timetwister",
       "Barrowgoyf",
-      "Ancient Tomb"
+      "Ancient Tomb",
+      "Sheoldred, the Apocalypse",
+      "Reanimate"
     ]
   },
   "remaining": [
@@ -1639,7 +1644,6 @@
     "Brain Freeze",
     "Lose Focus",
     "Miscalculation",
-    "Remand",
     "Frantic Search",
     "Cryptic Command",
     "Paradoxical Outcome",
@@ -1683,7 +1687,6 @@
     "Sephiroth, Fabled SOLDIER",
     "Twilight Diviner",
     "Warren Soultrader",
-    "Sheoldred, the Apocalypse",
     "Voq, Torchbearer",
     "Yawgmoth, Thran Physician",
     "Harvester of Misery",
@@ -1713,7 +1716,6 @@
     "Imperial Seal",
     "Inquisition of Kozilek",
     "Mind Twist",
-    "Reanimate",
     "Unearth",
     "Chain of Smog",
     "Collective Brutality",
@@ -1747,7 +1749,6 @@
     "Treasure Whelp",
     "Batroc the Leaper",
     "Cam and Farrik, Havoc Duo",
-    "Cori-Steel Cutter",
     "Fear of Missing Out",
     "Generous Plunderer",
     "Inti, Seneschal of the Sun",
@@ -1834,7 +1835,6 @@
     "Vaultborn Tyrant",
     "Craterhoof Behemoth",
     "Woodfall Primus",
-    "Worldspine Wurm",
     "Mutagenic Growth",
     "Berserk",
     "Crop Rotation",
@@ -2056,6 +2056,41 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 10,
+      "seq": 76,
+      "player": "Örvar",
+      "card": "Worldspine Wurm",
+      "first_seen": "2026-12-19T19:47:35Z"
+    },
+    {
+      "round": 10,
+      "seq": 75,
+      "player": "Atli",
+      "card": "Remand",
+      "first_seen": "2026-12-19T19:47:35Z"
+    },
+    {
+      "round": 10,
+      "seq": 74,
+      "player": "Aron Ívars",
+      "card": "Cori-Steel Cutter",
+      "first_seen": "2026-12-19T19:47:35Z"
+    },
+    {
+      "round": 10,
+      "seq": 73,
+      "player": "Aron Gauti",
+      "card": "Reanimate",
+      "first_seen": "2026-12-19T19:47:35Z"
+    },
+    {
+      "round": 9,
+      "seq": 72,
+      "player": "Aron Gauti",
+      "card": "Sheoldred, the Apocalypse",
+      "first_seen": "2026-12-19T19:47:35Z"
+    },
     {
       "round": 9,
       "seq": 71,
