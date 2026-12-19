@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T09:37:32Z",
-  "source_digest": "sha256:4ccbef6c960ece925cb549974899b18f7eba5082ea7dd48691f13d17c826079a",
+  "generated_at": "2026-12-19T10:56:07Z",
+  "source_digest": "sha256:8e5b4dabe9d2393bded16b1f09e8e0db1b592748e2466420ce4c1d38d6047297",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 54,
+  "picks_made": 55,
   "current_round": 7,
-  "next_player": "Aron Ívars",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1521,7 +1521,8 @@
       "Chrome Mox",
       "Karakas",
       "Orcish Bowmasters",
-      "Parallax Wave"
+      "Parallax Wave",
+      "Thoughtseize"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1705,7 +1706,6 @@
     "Inquisition of Kozilek",
     "Mind Twist",
     "Reanimate",
-    "Thoughtseize",
     "Unearth",
     "Chain of Smog",
     "Collective Brutality",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 7,
+      "seq": 55,
+      "player": "Aron Ívars",
+      "card": "Thoughtseize",
+      "first_seen": "2026-12-19T10:56:07Z"
+    },
     {
       "round": 7,
       "seq": 54,
