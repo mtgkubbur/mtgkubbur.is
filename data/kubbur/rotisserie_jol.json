@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T11:07:29Z",
-  "source_digest": "sha256:6d0a57041691dc58c5db49b95f866bf4e022482deda4806423c89c974da2bad9",
+  "generated_at": "2026-12-19T11:28:27Z",
+  "source_digest": "sha256:f3f33f2443aeb8e0687d889ba6d3f6396de8951966a1a6f6123af33a0a95b8bf",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 57,
+  "picks_made": 58,
   "current_round": 8,
-  "next_player": "Aron Ívars",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1522,7 +1522,8 @@
       "Karakas",
       "Orcish Bowmasters",
       "Parallax Wave",
-      "Thoughtseize"
+      "Thoughtseize",
+      "Phelia, Exuberant Shepherd"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1548,7 +1549,6 @@
     "Jacked Rabbit",
     "Lion Sash",
     "Luminarch Aspirant",
-    "Phelia, Exuberant Shepherd",
     "Selfless Spirit",
     "Stoneforge Mystic",
     "Thalia, Guardian of Thraben",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 8,
+      "seq": 58,
+      "player": "Aron Ívars",
+      "card": "Phelia, Exuberant Shepherd",
+      "first_seen": "2026-12-19T11:28:27Z"
+    },
     {
       "round": 8,
       "seq": 57,
