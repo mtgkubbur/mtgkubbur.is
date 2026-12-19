@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T14:41:51Z",
-  "source_digest": "sha256:e5a9aa42dc9396fcfcc41e8fea073ad1db8e2f8ffa85f28680550537bac82f8b",
+  "generated_at": "2026-12-19T15:40:31Z",
+  "source_digest": "sha256:20cefdb77eba8bada3b37895ed528ff7db532c68e72feeaf8bc5372112d6a03d",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 60,
+  "picks_made": 61,
   "current_round": 8,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1495,7 +1495,8 @@
       "Fable of the Mirror-Breaker",
       "Strip Mine",
       "Malevolent Rumble",
-      "Pyrogoyf"
+      "Pyrogoyf",
+      "Sneak Attack"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1787,7 +1788,6 @@
     "Cool but Rude",
     "Goblin Bombardment",
     "The Naked Time",
-    "Sneak Attack",
     "Chandra, Torch of Defiance",
     "Daretti, Scrap Savant",
     "Ajani Unrelenting",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 8,
+      "seq": 61,
+      "player": "Aron Elvar",
+      "card": "Sneak Attack",
+      "first_seen": "2026-12-19T15:40:31Z"
+    },
     {
       "round": 8,
       "seq": 60,
