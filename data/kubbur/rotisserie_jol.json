@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T15:40:31Z",
-  "source_digest": "sha256:20cefdb77eba8bada3b37895ed528ff7db532c68e72feeaf8bc5372112d6a03d",
+  "generated_at": "2026-12-19T15:51:58Z",
+  "source_digest": "sha256:84365ab3c9b9fde69a93e76e98bb8be19920a89937469ec99c0b20b8d8076971",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 61,
+  "picks_made": 63,
   "current_round": 8,
-  "next_player": "Binni",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1477,7 +1477,8 @@
       "Nadu, Winged Wisdom",
       "Underworld Breach",
       "Mana Leak",
-      "Memory Lapse"
+      "Memory Lapse",
+      "Teferi, Time Raveler"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1486,7 +1487,8 @@
       "Hullbreacher",
       "Swords to Plowshares",
       "Snapcaster Mage",
-      "Counterspell"
+      "Counterspell",
+      "Spell Pierce"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1626,7 +1628,6 @@
     "Mystical Tutor",
     "Occult Epiphany",
     "Opt",
-    "Spell Pierce",
     "Spell Snare",
     "Stern Scolding",
     "Thought Scour",
@@ -1858,7 +1859,6 @@
     "Supreme Verdict",
     "Fractured Identity",
     "Talisman of Progress",
-    "Teferi, Time Raveler",
     "Teferi, Hero of Dominaria",
     "Celestial Colonnade",
     "Hallowed Fountain",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 8,
+      "seq": 63,
+      "player": "Aron Freyr",
+      "card": "Teferi, Time Raveler",
+      "first_seen": "2026-12-19T15:51:58Z"
+    },
+    {
+      "round": 8,
+      "seq": 62,
+      "player": "Binni",
+      "card": "Spell Pierce",
+      "first_seen": "2026-12-19T15:51:58Z"
+    },
     {
       "round": 8,
       "seq": 61,
