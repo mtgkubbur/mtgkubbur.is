@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T14:05:29Z",
-  "source_digest": "sha256:dd5fc664784c7785a4e0afd573f49fe5e3bfe1977b9766e756941547418a8347",
+  "generated_at": "2026-12-20T14:16:33Z",
+  "source_digest": "sha256:0e69a0794ebf9a6710648754c9654dbc0fe6e4514e573091dd43965a4aa7eef9",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 91,
+  "picks_made": 92,
   "current_round": 12,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1524,7 +1524,8 @@
       "Urza's Bauble",
       "Grim Monolith",
       "Worldspine Wurm",
-      "Library of Alexandria"
+      "Library of Alexandria",
+      "Torsten, Founder of Benalia"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1893,7 +1894,6 @@
     "Voice of Resurgence",
     "Knight of Autumn",
     "Okoye, Mighty and Adored",
-    "Torsten, Founder of Benalia",
     "Lush Portico",
     "Savannah",
     "Temple Garden",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 12,
+      "seq": 92,
+      "player": "Örvar",
+      "card": "Torsten, Founder of Benalia",
+      "first_seen": "2026-12-20T14:16:33Z"
+    },
     {
       "round": 12,
       "seq": 91,
