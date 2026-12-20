@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T22:26:46Z",
-  "source_digest": "sha256:a9d701d8f0ddb65d741f3d63c620e3ba20162914c6aa9afca497a5e8b5134a10",
+  "generated_at": "2026-12-20T10:09:41Z",
+  "source_digest": "sha256:83520c3b0b9b055bb8818895314ab11349758516a9beaba494cff6e99c08161e",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 84,
+  "picks_made": 85,
   "current_round": 11,
-  "next_player": "Örvar",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1523,7 +1523,8 @@
       "Skullclamp",
       "Urza's Bauble",
       "Grim Monolith",
-      "Worldspine Wurm"
+      "Worldspine Wurm",
+      "Library of Alexandria"
     ],
     "Atli": [
       "Mana Crypt",
@@ -2034,7 +2035,6 @@
     "Fabled Passage",
     "Flooded Strand",
     "Flooded Strand",
-    "Library of Alexandria",
     "Marsh Flats",
     "Marsh Flats",
     "Mishra's Workshop",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 11,
+      "seq": 85,
+      "player": "Örvar",
+      "card": "Library of Alexandria",
+      "first_seen": "2026-12-20T10:09:41Z"
+    },
     {
       "round": 11,
       "seq": 84,
