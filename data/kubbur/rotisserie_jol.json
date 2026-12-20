@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T10:09:41Z",
-  "source_digest": "sha256:83520c3b0b9b055bb8818895314ab11349758516a9beaba494cff6e99c08161e",
+  "generated_at": "2026-12-20T11:46:14Z",
+  "source_digest": "sha256:33323d2ef634314b8648b95060b8b5772afaec13497dde4b199f41a07e232170",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 85,
+  "picks_made": 87,
   "current_round": 11,
-  "next_player": "Atli",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1536,7 +1536,8 @@
       "Mishra's Bauble",
       "Stock Up",
       "Dismember",
-      "Remand"
+      "Remand",
+      "Lightning Bolt"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1548,7 +1549,8 @@
       "Thoughtseize",
       "Phelia, Exuberant Shepherd",
       "Gut, True Soul Zealot",
-      "Cori-Steel Cutter"
+      "Cori-Steel Cutter",
+      "Demonic Tutor"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1724,7 +1726,6 @@
     "Unearth",
     "Chain of Smog",
     "Collective Brutality",
-    "Demonic Tutor",
     "Hymn to Tourach",
     "Night's Whisper",
     "Merchant's Plunder",
@@ -1781,7 +1782,6 @@
     "Galvanic Blast",
     "Galvanic Discharge",
     "Lava Dart",
-    "Lightning Bolt",
     "Unholy Heat",
     "Abrade",
     "Sear",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 11,
+      "seq": 87,
+      "player": "Aron Ívars",
+      "card": "Demonic Tutor",
+      "first_seen": "2026-12-20T11:46:14Z"
+    },
+    {
+      "round": 11,
+      "seq": 86,
+      "player": "Atli",
+      "card": "Lightning Bolt",
+      "first_seen": "2026-12-20T11:46:14Z"
+    },
     {
       "round": 11,
       "seq": 85,
