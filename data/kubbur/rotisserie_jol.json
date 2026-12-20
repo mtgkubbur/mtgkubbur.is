@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T14:50:32Z",
-  "source_digest": "sha256:13136d02a22791408cbb28fb8e1305b203ed26b7f35a9bb25b870b664d487483",
+  "generated_at": "2026-12-20T15:01:42Z",
+  "source_digest": "sha256:d49919b2bbb0c7d061d77f5cf4f984145f331148114e23734ca58b83cc3416fb",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 101,
+  "picks_made": 102,
   "current_round": 13,
-  "next_player": "Atli",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1548,7 +1548,8 @@
       "Dismember",
       "Remand",
       "Lightning Bolt",
-      "Ponder"
+      "Ponder",
+      "Flashback"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1785,7 +1786,6 @@
     "Mine Collapse",
     "Pyrokinesis",
     "Burst Lightning",
-    "Flashback",
     "Galvanic Blast",
     "Galvanic Discharge",
     "Lava Dart",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 13,
+      "seq": 102,
+      "player": "Atli",
+      "card": "Flashback",
+      "first_seen": "2026-12-20T15:01:42Z"
+    },
     {
       "round": 13,
       "seq": 101,
