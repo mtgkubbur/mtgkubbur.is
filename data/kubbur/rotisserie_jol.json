@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T13:07:08Z",
-  "source_digest": "sha256:f54ecf07437253c357fa12724b38b9a7bbf44f4e3abcc2e2f79c28e63abc2906",
+  "generated_at": "2026-12-20T14:05:29Z",
+  "source_digest": "sha256:dd5fc664784c7785a4e0afd573f49fe5e3bfe1977b9766e756941547418a8347",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 90,
+  "picks_made": 91,
   "current_round": 12,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1537,7 +1537,8 @@
       "Stock Up",
       "Dismember",
       "Remand",
-      "Lightning Bolt"
+      "Lightning Bolt",
+      "Ponder"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1657,7 +1658,6 @@
     "Paradoxical Outcome",
     "Mystic Confluence",
     "Gitaxian Probe",
-    "Ponder",
     "Preordain",
     "Treasure Cruise",
     "Flow State",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 12,
+      "seq": 91,
+      "player": "Atli",
+      "card": "Ponder",
+      "first_seen": "2026-12-20T14:05:29Z"
+    },
     {
       "round": 12,
       "seq": 90,
