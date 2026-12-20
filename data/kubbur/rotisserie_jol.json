@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T19:46:08Z",
-  "source_digest": "sha256:583d01944ed7d65a60d4c4435c749db1be81f60de3f81a659c4fef29d5be6e99",
+  "generated_at": "2026-12-20T19:57:35Z",
+  "source_digest": "sha256:011ad06cb04fc2a348c71a110176a4944c17be4042c033a40009d9c8ffa5c706",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 116,
+  "picks_made": 119,
   "current_round": 15,
-  "next_player": "Örvar",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1543,7 +1543,8 @@
       "Library of Alexandria",
       "Torsten, Founder of Benalia",
       "Ugin, Eye of the Storms",
-      "Oko, Thief of Crowns"
+      "Oko, Thief of Crowns",
+      "Scalding Tarn"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1559,7 +1560,8 @@
       "Lightning Bolt",
       "Ponder",
       "Flashback",
-      "Gitaxian Probe"
+      "Gitaxian Probe",
+      "Volcanic Island"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1575,7 +1577,8 @@
       "Demonic Tutor",
       "Palace Jailer",
       "Emperor of Bones",
-      "Containment Priest"
+      "Containment Priest",
+      "Grief"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1695,7 +1698,6 @@
     "The Theorist, Jace Beleren",
     "Otawara, Soaring City",
     "Shelldock Isle",
-    "Grief",
     "Dark Matter Manipulator",
     "Gravecrawler",
     "Moonshadow",
@@ -1928,7 +1930,6 @@
     "Steam Vents",
     "Steam Vents",
     "Thundering Falls",
-    "Volcanic Island",
     "Uro, Titan of Nature's Wrath",
     "Talisman of Curiosity",
     "Tamiyo, Collector of Tales",
@@ -2045,7 +2046,6 @@
     "Polluted Delta",
     "Prismatic Vista",
     "Scalding Tarn",
-    "Scalding Tarn",
     "Starting Town",
     "Verdant Catacombs",
     "Verdant Catacombs",
@@ -2056,6 +2056,27 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 15,
+      "seq": 119,
+      "player": "Aron Ívars",
+      "card": "Grief",
+      "first_seen": "2026-12-20T19:57:35Z"
+    },
+    {
+      "round": 15,
+      "seq": 118,
+      "player": "Atli",
+      "card": "Volcanic Island",
+      "first_seen": "2026-12-20T19:57:35Z"
+    },
+    {
+      "round": 15,
+      "seq": 117,
+      "player": "Örvar",
+      "card": "Scalding Tarn",
+      "first_seen": "2026-12-20T19:57:35Z"
+    },
     {
       "round": 15,
       "seq": 116,
