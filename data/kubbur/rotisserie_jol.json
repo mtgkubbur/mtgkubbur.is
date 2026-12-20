@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T19:57:35Z",
-  "source_digest": "sha256:011ad06cb04fc2a348c71a110176a4944c17be4042c033a40009d9c8ffa5c706",
+  "generated_at": "2026-12-20T20:08:47Z",
+  "source_digest": "sha256:d7fb0d14c8f2e1479d1be13f5947f16f067410c028e5e2e4ead68eb2e94ca9b6",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 119,
-  "current_round": 15,
-  "next_player": "Aron Gauti",
+  "picks_made": 123,
+  "current_round": 16,
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1561,7 +1561,8 @@
       "Ponder",
       "Flashback",
       "Gitaxian Probe",
-      "Volcanic Island"
+      "Volcanic Island",
+      "Steam Vents"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1578,7 +1579,8 @@
       "Palace Jailer",
       "Emperor of Bones",
       "Containment Priest",
-      "Grief"
+      "Grief",
+      "Arid Mesa"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1594,7 +1596,9 @@
       "Lose Focus",
       "Duress",
       "Wan Shi Tong, Librarian",
-      "Bilbo, Thief in the Night"
+      "Bilbo, Thief in the Night",
+      "Underground Sea",
+      "Polluted Delta"
     ]
   },
   "remaining": [
@@ -1914,7 +1918,6 @@
     "Talisman of Dominance",
     "Kaito, Bane of Nightmares",
     "Undercity Sewers",
-    "Underground Sea",
     "Watery Grave",
     "Watery Grave",
     "Third Path Iconoclast",
@@ -1927,7 +1930,6 @@
     "Expressive Iteration",
     "Talisman of Creativity",
     "Dack Fayden",
-    "Steam Vents",
     "Steam Vents",
     "Thundering Falls",
     "Uro, Titan of Nature's Wrath",
@@ -2028,7 +2030,6 @@
     "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
     "Arid Mesa",
-    "Arid Mesa",
     "Bazaar of Baghdad",
     "Bloodstained Mire",
     "Bloodstained Mire",
@@ -2043,7 +2044,6 @@
     "Misty Rainforest",
     "Multiversal Passage",
     "Polluted Delta",
-    "Polluted Delta",
     "Prismatic Vista",
     "Scalding Tarn",
     "Starting Town",
@@ -2056,6 +2056,34 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 16,
+      "seq": 123,
+      "player": "Atli",
+      "card": "Steam Vents",
+      "first_seen": "2026-12-20T20:08:47Z"
+    },
+    {
+      "round": 16,
+      "seq": 122,
+      "player": "Aron Ívars",
+      "card": "Arid Mesa",
+      "first_seen": "2026-12-20T20:08:47Z"
+    },
+    {
+      "round": 16,
+      "seq": 121,
+      "player": "Aron Gauti",
+      "card": "Polluted Delta",
+      "first_seen": "2026-12-20T20:08:47Z"
+    },
+    {
+      "round": 15,
+      "seq": 120,
+      "player": "Aron Gauti",
+      "card": "Underground Sea",
+      "first_seen": "2026-12-20T20:08:47Z"
+    },
     {
       "round": 15,
       "seq": 119,
