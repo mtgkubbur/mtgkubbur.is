@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T22:09:36Z",
-  "source_digest": "sha256:1f0f4593b64553646239068bfb3cd32412150f5ccb086b6dbb91d1e893d0c226",
+  "generated_at": "2026-12-20T22:29:59Z",
+  "source_digest": "sha256:38d419e3d41f30b209cbbfa2681623cb68f1d99bb7f8df7fe48227336791c652",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 134,
-  "current_round": 17,
-  "next_player": "Aron Ívars",
+  "picks_made": 139,
+  "current_round": 18,
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1573,7 +1573,8 @@
       "Gitaxian Probe",
       "Volcanic Island",
       "Steam Vents",
-      "Polluted Delta"
+      "Polluted Delta",
+      "Bloodstained Mire"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1591,7 +1592,9 @@
       "Emperor of Bones",
       "Containment Priest",
       "Grief",
-      "Arid Mesa"
+      "Arid Mesa",
+      "Bloodstained Mire",
+      "Sacred Foundry"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1609,7 +1612,9 @@
       "Wan Shi Tong, Librarian",
       "Bilbo, Thief in the Night",
       "Underground Sea",
-      "Polluted Delta"
+      "Polluted Delta",
+      "Watery Grave",
+      "Troll of Khazad-dûm"
     ]
   },
   "remaining": [
@@ -1732,7 +1737,6 @@
     "Yawgmoth, Thran Physician",
     "Harvester of Misery",
     "Metamorphosis Fanatic",
-    "Troll of Khazad-dûm",
     "Archon of Cruelty",
     "Griselbrand",
     "Slaughter Pact",
@@ -1910,7 +1914,6 @@
     "Talisman of Conviction",
     "Warleader's Call",
     "Elegant Parlor",
-    "Sacred Foundry",
     "Sunbaked Canyon",
     "Avacyn's Pilgrim",
     "Figure of Fable",
@@ -1929,7 +1932,6 @@
     "Talisman of Dominance",
     "Kaito, Bane of Nightmares",
     "Undercity Sewers",
-    "Watery Grave",
     "Watery Grave",
     "Third Path Iconoclast",
     "Lutri, the Spellchaser",
@@ -2039,8 +2041,6 @@
     "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
     "Bazaar of Baghdad",
-    "Bloodstained Mire",
-    "Bloodstained Mire",
     "City of Traitors",
     "Fabled Passage",
     "Marsh Flats",
@@ -2056,6 +2056,41 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 18,
+      "seq": 139,
+      "player": "Atli",
+      "card": "Bloodstained Mire",
+      "first_seen": "2026-12-20T22:29:59Z"
+    },
+    {
+      "round": 18,
+      "seq": 138,
+      "player": "Aron Ívars",
+      "card": "Sacred Foundry",
+      "first_seen": "2026-12-20T22:29:59Z"
+    },
+    {
+      "round": 18,
+      "seq": 137,
+      "player": "Aron Gauti",
+      "card": "Troll of Khazad-dûm",
+      "first_seen": "2026-12-20T22:29:59Z"
+    },
+    {
+      "round": 17,
+      "seq": 136,
+      "player": "Aron Gauti",
+      "card": "Watery Grave",
+      "first_seen": "2026-12-20T22:29:59Z"
+    },
+    {
+      "round": 17,
+      "seq": 135,
+      "player": "Aron Ívars",
+      "card": "Bloodstained Mire",
+      "first_seen": "2026-12-20T22:29:59Z"
+    },
     {
       "round": 17,
       "seq": 134,
