@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T22:29:59Z",
-  "source_digest": "sha256:38d419e3d41f30b209cbbfa2681623cb68f1d99bb7f8df7fe48227336791c652",
+  "generated_at": "2026-12-20T22:50:49Z",
+  "source_digest": "sha256:fd3a557a4ead495192595ed23c0e44798928dd5e0255e0fce9176c8aefbe8905",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 139,
+  "picks_made": 141,
   "current_round": 18,
-  "next_player": "Örvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1535,7 +1535,8 @@
       "Ignoble Hierarch",
       "Taiga",
       "Wooded Foothills",
-      "Wooded Foothills"
+      "Wooded Foothills",
+      "Sylvan Safekeeper"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1554,7 +1555,8 @@
       "Oko, Thief of Crowns",
       "Scalding Tarn",
       "Breeding Pool",
-      "Steam Vents"
+      "Steam Vents",
+      "Breeding Pool"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1841,7 +1843,6 @@
     "Haywire Mite",
     "Hexdrinker",
     "Llanowar Elves",
-    "Sylvan Safekeeper",
     "Badgermole Cub",
     "Bristly Bill, Spine Sower",
     "Carnivorous Cultivator",
@@ -1947,7 +1948,6 @@
     "Uro, Titan of Nature's Wrath",
     "Talisman of Curiosity",
     "Tamiyo, Collector of Tales",
-    "Breeding Pool",
     "Hedge Maze",
     "Bloodtithe Harvester",
     "Carnage Interpreter",
@@ -2056,6 +2056,20 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 18,
+      "seq": 141,
+      "player": "Aron Elvar",
+      "card": "Sylvan Safekeeper",
+      "first_seen": "2026-12-20T22:50:49Z"
+    },
+    {
+      "round": 18,
+      "seq": 140,
+      "player": "Örvar",
+      "card": "Breeding Pool",
+      "first_seen": "2026-12-20T22:50:49Z"
+    },
     {
       "round": 18,
       "seq": 139,
