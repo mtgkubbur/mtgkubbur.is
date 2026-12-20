@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T19:12:25Z",
-  "source_digest": "sha256:1fbf6bcebded5ab90c4f9ff96842a006e488d4d398827ba91a39f2150a95d1ba",
+  "generated_at": "2026-12-20T19:23:38Z",
+  "source_digest": "sha256:653824153ca686c3ef540fc2ca9c5160dfc34dd80f2e77e42743bfc2dda125c4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 108,
+  "picks_made": 109,
   "current_round": 14,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1519,7 +1519,8 @@
       "Atraxa, Grand Unifier",
       "Pest Infestation",
       "Birds of Paradise",
-      "Icetill Explorer"
+      "Icetill Explorer",
+      "Ignoble Hierarch"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1984,7 +1985,6 @@
     "Loot, the Pathfinder",
     "Song of Creation",
     "Ketria Triome",
-    "Ignoble Hierarch",
     "Korvold, Fae-Cursed King",
     "Ziatora's Proving Ground",
     "Walking Ballista",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 14,
+      "seq": 109,
+      "player": "Aron Elvar",
+      "card": "Ignoble Hierarch",
+      "first_seen": "2026-12-20T19:23:38Z"
+    },
     {
       "round": 14,
       "seq": 108,
