@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T15:41:37Z",
-  "source_digest": "sha256:017c66bbd323a922e3f6814a726d02776a3b10f3f7c84a8231b19612b338284b",
+  "generated_at": "2026-12-20T17:55:35Z",
+  "source_digest": "sha256:81ffcda8fd56ab0580de98f7a1ef78881215bc4632b47013fc92ba0742e29bd7",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 103,
-  "current_round": 13,
-  "next_player": "Aron Gauti",
+  "picks_made": 107,
+  "current_round": 14,
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1549,7 +1549,8 @@
       "Remand",
       "Lightning Bolt",
       "Ponder",
-      "Flashback"
+      "Flashback",
+      "Gitaxian Probe"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1564,7 +1565,8 @@
       "Cori-Steel Cutter",
       "Demonic Tutor",
       "Palace Jailer",
-      "Emperor of Bones"
+      "Emperor of Bones",
+      "Containment Priest"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1578,7 +1580,9 @@
       "Sheoldred, the Apocalypse",
       "Reanimate",
       "Lose Focus",
-      "Duress"
+      "Duress",
+      "Wan Shi Tong, Librarian",
+      "Bilbo, Thief in the Night"
     ]
   },
   "remaining": [
@@ -1587,7 +1591,6 @@
     "Giver of Runes",
     "Thraben Inspector",
     "Cathar Commando",
-    "Containment Priest",
     "Glimmer Lens",
     "Jacked Rabbit",
     "Lion Sash",
@@ -1630,7 +1633,6 @@
     "Abandoned Air Temple",
     "Wonder",
     "Emry, Lurker of the Loch",
-    "Bilbo, Thief in the Night",
     "Faerie Mastermind",
     "Geist of Saint Thalia",
     "Jace, Vryn's Prodigy",
@@ -1638,7 +1640,6 @@
     "Murktide Regent",
     "Phantasmal Image",
     "Thassa's Oracle",
-    "Wan Shi Tong, Librarian",
     "Abhorrent Oculus",
     "Brazen Borrower",
     "Forensic Gadgeteer",
@@ -1667,7 +1668,6 @@
     "Cryptic Command",
     "Paradoxical Outcome",
     "Mystic Confluence",
-    "Gitaxian Probe",
     "Treasure Cruise",
     "Flow State",
     "Show and Tell",
@@ -2056,6 +2056,34 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 14,
+      "seq": 107,
+      "player": "Atli",
+      "card": "Gitaxian Probe",
+      "first_seen": "2026-12-20T17:55:35Z"
+    },
+    {
+      "round": 14,
+      "seq": 106,
+      "player": "Aron Ívars",
+      "card": "Containment Priest",
+      "first_seen": "2026-12-20T17:55:35Z"
+    },
+    {
+      "round": 14,
+      "seq": 105,
+      "player": "Aron Gauti",
+      "card": "Bilbo, Thief in the Night",
+      "first_seen": "2026-12-20T17:55:35Z"
+    },
+    {
+      "round": 13,
+      "seq": 104,
+      "player": "Aron Gauti",
+      "card": "Wan Shi Tong, Librarian",
+      "first_seen": "2026-12-20T17:55:35Z"
+    },
     {
       "round": 13,
       "seq": 103,
