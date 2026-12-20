@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T19:23:38Z",
-  "source_digest": "sha256:653824153ca686c3ef540fc2ca9c5160dfc34dd80f2e77e42743bfc2dda125c4",
+  "generated_at": "2026-12-20T19:34:48Z",
+  "source_digest": "sha256:dbd948ef1dfc312f0a09b1acc8684794e86d14c60d9f99e3c10ecb25f70d1200",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 109,
+  "picks_made": 111,
   "current_round": 14,
-  "next_player": "Binni",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1489,7 +1489,8 @@
       "Channel",
       "Emrakul, the Aeons Torn",
       "Stoneforge Mystic",
-      "Deep Space 9"
+      "Deep Space 9",
+      "Tundra"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1504,7 +1505,8 @@
       "Brainstorm",
       "Solitude",
       "Preordain",
-      "Fractured Identity"
+      "Fractured Identity",
+      "Spell Snare"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1661,7 +1663,6 @@
     "High Tide",
     "Occult Epiphany",
     "Opt",
-    "Spell Snare",
     "Stern Scolding",
     "Thought Scour",
     "Brain Freeze",
@@ -1874,7 +1875,6 @@
     "Hallowed Fountain",
     "Hallowed Fountain",
     "Meticulous Archive",
-    "Tundra",
     "Tidehollow Sculler",
     "Lurrus of the Dream-Den",
     "Lingering Souls",
@@ -2056,6 +2056,20 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 14,
+      "seq": 111,
+      "player": "Aron Freyr",
+      "card": "Tundra",
+      "first_seen": "2026-12-20T19:34:48Z"
+    },
+    {
+      "round": 14,
+      "seq": 110,
+      "player": "Binni",
+      "card": "Spell Snare",
+      "first_seen": "2026-12-20T19:34:48Z"
+    },
     {
       "round": 14,
       "seq": 109,
