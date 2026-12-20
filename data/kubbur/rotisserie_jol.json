@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T15:01:42Z",
-  "source_digest": "sha256:d49919b2bbb0c7d061d77f5cf4f984145f331148114e23734ca58b83cc3416fb",
+  "generated_at": "2026-12-20T15:41:37Z",
+  "source_digest": "sha256:017c66bbd323a922e3f6814a726d02776a3b10f3f7c84a8231b19612b338284b",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 102,
+  "picks_made": 103,
   "current_round": 13,
-  "next_player": "Aron Ívars",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1563,7 +1563,8 @@
       "Gut, True Soul Zealot",
       "Cori-Steel Cutter",
       "Demonic Tutor",
-      "Palace Jailer"
+      "Palace Jailer",
+      "Emperor of Bones"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1695,7 +1696,6 @@
     "Dark Confidant",
     "Dauthi Voidwalker",
     "Deep-Cavern Bat",
-    "Emperor of Bones",
     "Overlord of the Balemurk",
     "Salt Vampire",
     "Super Shredder",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 13,
+      "seq": 103,
+      "player": "Aron Ívars",
+      "card": "Emperor of Bones",
+      "first_seen": "2026-12-20T15:41:37Z"
+    },
     {
       "round": 13,
       "seq": 102,
