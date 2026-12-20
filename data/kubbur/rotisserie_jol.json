@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T12:18:09Z",
-  "source_digest": "sha256:1a9b9befe263b1530e7eab082681d9adbcdf996e129719cbf4d62946ce5961eb",
+  "generated_at": "2026-12-20T13:07:08Z",
+  "source_digest": "sha256:f54ecf07437253c357fa12724b38b9a7bbf44f4e3abcc2e2f79c28e63abc2906",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 89,
+  "picks_made": 90,
   "current_round": 12,
-  "next_player": "Aron Ívars",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1550,7 +1550,8 @@
       "Phelia, Exuberant Shepherd",
       "Gut, True Soul Zealot",
       "Cori-Steel Cutter",
-      "Demonic Tutor"
+      "Demonic Tutor",
+      "Palace Jailer"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1591,7 +1592,6 @@
     "Sage of the Skies",
     "Skyclave Apparition",
     "Combat Calligrapher",
-    "Palace Jailer",
     "Serra Paragon",
     "Enlightened Tutor",
     "Ephemerate",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 12,
+      "seq": 90,
+      "player": "Aron Ívars",
+      "card": "Palace Jailer",
+      "first_seen": "2026-12-20T13:07:08Z"
+    },
     {
       "round": 12,
       "seq": 89,
