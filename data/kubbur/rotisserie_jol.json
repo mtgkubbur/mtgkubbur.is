@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T12:07:00Z",
-  "source_digest": "sha256:c601badcaa67dfa23be71b9a5fdaa27e97f3e47682a76a1ab1c27b771d64dcc4",
+  "generated_at": "2026-12-20T12:18:09Z",
+  "source_digest": "sha256:1a9b9befe263b1530e7eab082681d9adbcdf996e129719cbf4d62946ce5961eb",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 88,
+  "picks_made": 89,
   "current_round": 12,
-  "next_player": "Aron Gauti",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1563,7 +1563,8 @@
       "Ancient Tomb",
       "Sheoldred, the Apocalypse",
       "Reanimate",
-      "Lose Focus"
+      "Lose Focus",
+      "Duress"
     ]
   },
   "remaining": [
@@ -1719,7 +1720,6 @@
     "Breath of Belzenlok",
     "Bloodchief's Thirst",
     "Bone Shards",
-    "Duress",
     "Imperial Seal",
     "Inquisition of Kozilek",
     "Mind Twist",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 12,
+      "seq": 89,
+      "player": "Aron Gauti",
+      "card": "Duress",
+      "first_seen": "2026-12-20T12:18:09Z"
+    },
     {
       "round": 11,
       "seq": 88,
