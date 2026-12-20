@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T14:16:33Z",
-  "source_digest": "sha256:0e69a0794ebf9a6710648754c9654dbc0fe6e4514e573091dd43965a4aa7eef9",
+  "generated_at": "2026-12-20T14:27:40Z",
+  "source_digest": "sha256:13ee0109dec68668305399617e8477de9c0b3a0ead69eb64078e0e5010e85cd8",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 92,
+  "picks_made": 93,
   "current_round": 12,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1511,7 +1511,8 @@
       "Sneak Attack",
       "Fury",
       "Atraxa, Grand Unifier",
-      "Pest Infestation"
+      "Pest Infestation",
+      "Birds of Paradise"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1803,7 +1804,6 @@
     "Ajani Unrelenting",
     "Arena of Glory",
     "Basking Rootwalla",
-    "Birds of Paradise",
     "Delighted Halfling",
     "Haywire Mite",
     "Hexdrinker",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 12,
+      "seq": 93,
+      "player": "Aron Elvar",
+      "card": "Birds of Paradise",
+      "first_seen": "2026-12-20T14:27:40Z"
+    },
     {
       "round": 12,
       "seq": 92,
