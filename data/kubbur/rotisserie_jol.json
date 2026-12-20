@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T14:27:40Z",
-  "source_digest": "sha256:13ee0109dec68668305399617e8477de9c0b3a0ead69eb64078e0e5010e85cd8",
+  "generated_at": "2026-12-20T14:39:10Z",
+  "source_digest": "sha256:b64296bc640f585d8fbc7955ccd0c2552ac795b0afee5c72c7c03b7b5e0cf00f",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 93,
-  "current_round": 12,
+  "picks_made": 98,
+  "current_round": 13,
   "next_player": "Binni",
   "players": [
     "Anna",
@@ -1472,7 +1472,9 @@
       "Reprieve",
       "Phlage, Titan of Fire's Fury",
       "Mother of Runes",
-      "Voice of Victory"
+      "Voice of Victory",
+      "Adeline, Resplendent Cathar",
+      "Goblin Bombardment"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1485,7 +1487,9 @@
       "Teferi, Time Raveler",
       "Mystical Tutor",
       "Channel",
-      "Emrakul, the Aeons Torn"
+      "Emrakul, the Aeons Torn",
+      "Stoneforge Mystic",
+      "Deep Space 9"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1498,7 +1502,8 @@
       "Spell Pierce",
       "Subtlety",
       "Brainstorm",
-      "Solitude"
+      "Solitude",
+      "Preordain"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1583,9 +1588,7 @@
     "Lion Sash",
     "Luminarch Aspirant",
     "Selfless Spirit",
-    "Stoneforge Mystic",
     "Thalia, Guardian of Thraben",
-    "Adeline, Resplendent Cathar",
     "Clarion Conqueror",
     "Elite Spellbinder",
     "Enduring Innocence",
@@ -1660,7 +1663,6 @@
     "Paradoxical Outcome",
     "Mystic Confluence",
     "Gitaxian Probe",
-    "Preordain",
     "Treasure Cruise",
     "Flow State",
     "Show and Tell",
@@ -1797,7 +1799,6 @@
     "Pyrite Spellbomb",
     "Embercleave",
     "Cool but Rude",
-    "Goblin Bombardment",
     "The Naked Time",
     "Chandra, Torch of Defiance",
     "Daretti, Scrap Savant",
@@ -2021,7 +2022,6 @@
     "Coveted Jewel",
     "Kaldra Compleat",
     "The Endstone",
-    "Deep Space 9",
     "Portal to Phyrexia",
     "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
@@ -2056,6 +2056,41 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 13,
+      "seq": 98,
+      "player": "Aron Freyr",
+      "card": "Deep Space 9",
+      "first_seen": "2026-12-20T14:39:10Z"
+    },
+    {
+      "round": 13,
+      "seq": 97,
+      "player": "Anna",
+      "card": "Goblin Bombardment",
+      "first_seen": "2026-12-20T14:39:10Z"
+    },
+    {
+      "round": 12,
+      "seq": 96,
+      "player": "Anna",
+      "card": "Adeline, Resplendent Cathar",
+      "first_seen": "2026-12-20T14:39:10Z"
+    },
+    {
+      "round": 12,
+      "seq": 95,
+      "player": "Aron Freyr",
+      "card": "Stoneforge Mystic",
+      "first_seen": "2026-12-20T14:39:10Z"
+    },
+    {
+      "round": 12,
+      "seq": 94,
+      "player": "Binni",
+      "card": "Preordain",
+      "first_seen": "2026-12-20T14:39:10Z"
+    },
     {
       "round": 12,
       "seq": 93,
