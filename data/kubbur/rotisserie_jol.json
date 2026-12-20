@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T20:19:59Z",
-  "source_digest": "sha256:4dc644e464da44e70e307d0e45e75945e49cd87319ee136dafc87145493e60a4",
+  "generated_at": "2026-12-20T20:30:48Z",
+  "source_digest": "sha256:6c7b94996a3a2a3b1c82f38572c2f59af37618d51afeafe04206cb087c285f91",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 126,
+  "picks_made": 127,
   "current_round": 16,
-  "next_player": "Aron Freyr",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1493,7 +1493,8 @@
       "Stoneforge Mystic",
       "Deep Space 9",
       "Tundra",
-      "Tropical Island"
+      "Tropical Island",
+      "Misty Rainforest"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -2042,7 +2043,6 @@
     "Marsh Flats",
     "Mishra's Workshop",
     "Misty Rainforest",
-    "Misty Rainforest",
     "Multiversal Passage",
     "Polluted Delta",
     "Prismatic Vista",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 16,
+      "seq": 127,
+      "player": "Aron Freyr",
+      "card": "Misty Rainforest",
+      "first_seen": "2026-12-20T20:30:48Z"
+    },
     {
       "round": 16,
       "seq": 126,
