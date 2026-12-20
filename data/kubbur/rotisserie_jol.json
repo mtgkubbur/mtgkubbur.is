@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T17:55:35Z",
-  "source_digest": "sha256:81ffcda8fd56ab0580de98f7a1ef78881215bc4632b47013fc92ba0742e29bd7",
+  "generated_at": "2026-12-20T19:12:25Z",
+  "source_digest": "sha256:1fbf6bcebded5ab90c4f9ff96842a006e488d4d398827ba91a39f2150a95d1ba",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 107,
+  "picks_made": 108,
   "current_round": 14,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1534,7 +1534,8 @@
       "Worldspine Wurm",
       "Library of Alexandria",
       "Torsten, Founder of Benalia",
-      "Ugin, Eye of the Storms"
+      "Ugin, Eye of the Storms",
+      "Oko, Thief of Crowns"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1927,7 +1928,6 @@
     "Volcanic Island",
     "Uro, Titan of Nature's Wrath",
     "Talisman of Curiosity",
-    "Oko, Thief of Crowns",
     "Tamiyo, Collector of Tales",
     "Breeding Pool",
     "Breeding Pool",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 14,
+      "seq": 108,
+      "player": "Örvar",
+      "card": "Oko, Thief of Crowns",
+      "first_seen": "2026-12-20T19:12:25Z"
+    },
     {
       "round": 14,
       "seq": 107,
