@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T11:46:14Z",
-  "source_digest": "sha256:33323d2ef634314b8648b95060b8b5772afaec13497dde4b199f41a07e232170",
+  "generated_at": "2026-12-20T12:07:00Z",
+  "source_digest": "sha256:c601badcaa67dfa23be71b9a5fdaa27e97f3e47682a76a1ab1c27b771d64dcc4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 87,
-  "current_round": 11,
+  "picks_made": 88,
+  "current_round": 12,
   "next_player": "Aron Gauti",
   "players": [
     "Anna",
@@ -1562,7 +1562,8 @@
       "Barrowgoyf",
       "Ancient Tomb",
       "Sheoldred, the Apocalypse",
-      "Reanimate"
+      "Reanimate",
+      "Lose Focus"
     ]
   },
   "remaining": [
@@ -1649,7 +1650,6 @@
     "Stern Scolding",
     "Thought Scour",
     "Brain Freeze",
-    "Lose Focus",
     "Miscalculation",
     "Frantic Search",
     "Cryptic Command",
@@ -2056,6 +2056,13 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 11,
+      "seq": 88,
+      "player": "Aron Gauti",
+      "card": "Lose Focus",
+      "first_seen": "2026-12-20T12:07:00Z"
+    },
     {
       "round": 11,
       "seq": 87,
