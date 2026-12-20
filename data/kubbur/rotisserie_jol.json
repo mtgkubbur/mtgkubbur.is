@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T20:30:48Z",
-  "source_digest": "sha256:6c7b94996a3a2a3b1c82f38572c2f59af37618d51afeafe04206cb087c285f91",
+  "generated_at": "2026-12-20T20:51:37Z",
+  "source_digest": "sha256:95fee378592293d1ee692fcf7b98ba6c8874e0e0c57f74159af055d77983ff2b",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 127,
-  "current_round": 16,
-  "next_player": "Anna",
+  "picks_made": 132,
+  "current_round": 17,
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1476,7 +1476,9 @@
       "Adeline, Resplendent Cathar",
       "Goblin Bombardment",
       "Plateau",
-      "Sacred Foundry"
+      "Sacred Foundry",
+      "Arid Mesa",
+      "Flooded Strand"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1494,6 +1496,7 @@
       "Deep Space 9",
       "Tundra",
       "Tropical Island",
+      "Misty Rainforest",
       "Misty Rainforest"
     ],
     "Binni": [
@@ -1512,7 +1515,8 @@
       "Fractured Identity",
       "Spell Snare",
       "Hallowed Fountain",
-      "Flooded Strand"
+      "Flooded Strand",
+      "Scalding Tarn"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1530,6 +1534,7 @@
       "Icetill Explorer",
       "Ignoble Hierarch",
       "Taiga",
+      "Wooded Foothills",
       "Wooded Foothills"
     ],
     "Örvar": [
@@ -2032,30 +2037,60 @@
     "Portal to Phyrexia",
     "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
-    "Arid Mesa",
     "Bazaar of Baghdad",
     "Bloodstained Mire",
     "Bloodstained Mire",
     "City of Traitors",
     "Fabled Passage",
-    "Flooded Strand",
     "Marsh Flats",
     "Marsh Flats",
     "Mishra's Workshop",
-    "Misty Rainforest",
     "Multiversal Passage",
     "Polluted Delta",
     "Prismatic Vista",
-    "Scalding Tarn",
     "Starting Town",
     "Verdant Catacombs",
     "Verdant Catacombs",
     "Wasteland",
     "Windswept Heath",
-    "Windswept Heath",
-    "Wooded Foothills"
+    "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 17,
+      "seq": 132,
+      "player": "Aron Elvar",
+      "card": "Wooded Foothills",
+      "first_seen": "2026-12-20T20:51:37Z"
+    },
+    {
+      "round": 17,
+      "seq": 131,
+      "player": "Binni",
+      "card": "Scalding Tarn",
+      "first_seen": "2026-12-20T20:51:37Z"
+    },
+    {
+      "round": 17,
+      "seq": 130,
+      "player": "Aron Freyr",
+      "card": "Misty Rainforest",
+      "first_seen": "2026-12-20T20:51:37Z"
+    },
+    {
+      "round": 17,
+      "seq": 129,
+      "player": "Anna",
+      "card": "Flooded Strand",
+      "first_seen": "2026-12-20T20:51:37Z"
+    },
+    {
+      "round": 16,
+      "seq": 128,
+      "player": "Anna",
+      "card": "Arid Mesa",
+      "first_seen": "2026-12-20T20:51:37Z"
+    },
     {
       "round": 16,
       "seq": 127,
