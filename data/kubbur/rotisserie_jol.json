@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T20:51:37Z",
-  "source_digest": "sha256:95fee378592293d1ee692fcf7b98ba6c8874e0e0c57f74159af055d77983ff2b",
+  "generated_at": "2026-12-20T22:09:36Z",
+  "source_digest": "sha256:1f0f4593b64553646239068bfb3cd32412150f5ccb086b6dbb91d1e893d0c226",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 132,
+  "picks_made": 134,
   "current_round": 17,
-  "next_player": "Örvar",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1553,7 +1553,8 @@
       "Ugin, Eye of the Storms",
       "Oko, Thief of Crowns",
       "Scalding Tarn",
-      "Breeding Pool"
+      "Breeding Pool",
+      "Steam Vents"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1571,7 +1572,8 @@
       "Flashback",
       "Gitaxian Probe",
       "Volcanic Island",
-      "Steam Vents"
+      "Steam Vents",
+      "Polluted Delta"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1939,7 +1941,6 @@
     "Expressive Iteration",
     "Talisman of Creativity",
     "Dack Fayden",
-    "Steam Vents",
     "Thundering Falls",
     "Uro, Titan of Nature's Wrath",
     "Talisman of Curiosity",
@@ -2046,7 +2047,6 @@
     "Marsh Flats",
     "Mishra's Workshop",
     "Multiversal Passage",
-    "Polluted Delta",
     "Prismatic Vista",
     "Starting Town",
     "Verdant Catacombs",
@@ -2056,6 +2056,20 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 17,
+      "seq": 134,
+      "player": "Atli",
+      "card": "Polluted Delta",
+      "first_seen": "2026-12-20T22:09:36Z"
+    },
+    {
+      "round": 17,
+      "seq": 133,
+      "player": "Örvar",
+      "card": "Steam Vents",
+      "first_seen": "2026-12-20T22:09:36Z"
+    },
     {
       "round": 17,
       "seq": 132,
