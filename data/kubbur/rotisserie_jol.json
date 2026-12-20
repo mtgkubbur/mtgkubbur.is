@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T14:39:10Z",
-  "source_digest": "sha256:b64296bc640f585d8fbc7955ccd0c2552ac795b0afee5c72c7c03b7b5e0cf00f",
+  "generated_at": "2026-12-20T14:50:32Z",
+  "source_digest": "sha256:13136d02a22791408cbb28fb8e1305b203ed26b7f35a9bb25b870b664d487483",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 98,
+  "picks_made": 101,
   "current_round": 13,
-  "next_player": "Binni",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1503,7 +1503,8 @@
       "Subtlety",
       "Brainstorm",
       "Solitude",
-      "Preordain"
+      "Preordain",
+      "Fractured Identity"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1517,7 +1518,8 @@
       "Fury",
       "Atraxa, Grand Unifier",
       "Pest Infestation",
-      "Birds of Paradise"
+      "Birds of Paradise",
+      "Icetill Explorer"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1531,7 +1533,8 @@
       "Grim Monolith",
       "Worldspine Wurm",
       "Library of Alexandria",
-      "Torsten, Founder of Benalia"
+      "Torsten, Founder of Benalia",
+      "Ugin, Eye of the Storms"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1833,7 +1836,6 @@
     "Brightcap Badger",
     "Caldaia Guardian",
     "Esika's Chariot",
-    "Icetill Explorer",
     "Mightform Harmonizer",
     "Ouroboroid",
     "Railway Brawler",
@@ -1864,7 +1866,6 @@
     "Makdee and Itla, Skysnarers",
     "No More Lies",
     "Supreme Verdict",
-    "Fractured Identity",
     "Talisman of Progress",
     "Teferi, Hero of Dominaria",
     "Celestial Colonnade",
@@ -2025,7 +2026,6 @@
     "Portal to Phyrexia",
     "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
-    "Ugin, Eye of the Storms",
     "Arid Mesa",
     "Arid Mesa",
     "Bazaar of Baghdad",
@@ -2056,6 +2056,27 @@
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 13,
+      "seq": 101,
+      "player": "Örvar",
+      "card": "Ugin, Eye of the Storms",
+      "first_seen": "2026-12-20T14:50:32Z"
+    },
+    {
+      "round": 13,
+      "seq": 100,
+      "player": "Aron Elvar",
+      "card": "Icetill Explorer",
+      "first_seen": "2026-12-20T14:50:32Z"
+    },
+    {
+      "round": 13,
+      "seq": 99,
+      "player": "Binni",
+      "card": "Fractured Identity",
+      "first_seen": "2026-12-20T14:50:32Z"
+    },
     {
       "round": 13,
       "seq": 98,
