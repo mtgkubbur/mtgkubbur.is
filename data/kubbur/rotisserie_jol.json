@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T20:08:47Z",
-  "source_digest": "sha256:d7fb0d14c8f2e1479d1be13f5947f16f067410c028e5e2e4ead68eb2e94ca9b6",
+  "generated_at": "2026-12-20T20:19:59Z",
+  "source_digest": "sha256:4dc644e464da44e70e307d0e45e75945e49cd87319ee136dafc87145493e60a4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 123,
+  "picks_made": 126,
   "current_round": 16,
-  "next_player": "Örvar",
+  "next_player": "Aron Freyr",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1510,7 +1510,8 @@
       "Preordain",
       "Fractured Identity",
       "Spell Snare",
-      "Hallowed Fountain"
+      "Hallowed Fountain",
+      "Flooded Strand"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1527,7 +1528,8 @@
       "Birds of Paradise",
       "Icetill Explorer",
       "Ignoble Hierarch",
-      "Taiga"
+      "Taiga",
+      "Wooded Foothills"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1544,7 +1546,8 @@
       "Torsten, Founder of Benalia",
       "Ugin, Eye of the Storms",
       "Oko, Thief of Crowns",
-      "Scalding Tarn"
+      "Scalding Tarn",
+      "Breeding Pool"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1936,7 +1939,6 @@
     "Talisman of Curiosity",
     "Tamiyo, Collector of Tales",
     "Breeding Pool",
-    "Breeding Pool",
     "Hedge Maze",
     "Bloodtithe Harvester",
     "Carnage Interpreter",
@@ -2036,7 +2038,6 @@
     "City of Traitors",
     "Fabled Passage",
     "Flooded Strand",
-    "Flooded Strand",
     "Marsh Flats",
     "Marsh Flats",
     "Mishra's Workshop",
@@ -2052,10 +2053,30 @@
     "Wasteland",
     "Windswept Heath",
     "Windswept Heath",
-    "Wooded Foothills",
     "Wooded Foothills"
   ],
   "log": [
+    {
+      "round": 16,
+      "seq": 126,
+      "player": "Binni",
+      "card": "Flooded Strand",
+      "first_seen": "2026-12-20T20:19:59Z"
+    },
+    {
+      "round": 16,
+      "seq": 125,
+      "player": "Aron Elvar",
+      "card": "Wooded Foothills",
+      "first_seen": "2026-12-20T20:19:59Z"
+    },
+    {
+      "round": 16,
+      "seq": 124,
+      "player": "Örvar",
+      "card": "Breeding Pool",
+      "first_seen": "2026-12-20T20:19:59Z"
+    },
     {
       "round": 16,
       "seq": 123,
