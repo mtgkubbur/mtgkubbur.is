@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T16:54:25Z",
-  "source_digest": "sha256:bd5a0648163ec566a23e0db4efa53509983ffcfccf61b1cd20b7a4bc04ca5936",
+  "generated_at": "2026-12-21T17:05:32Z",
+  "source_digest": "sha256:ab2fd4c0bb7276d1642ecd471bc40f26e00e40ed6006b47393b2d78bccca56f8",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 163,
+  "picks_made": 164,
   "current_round": 21,
-  "next_player": "Aron Elvar",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1550,7 +1550,8 @@
       "Wooded Foothills",
       "Sylvan Safekeeper",
       "Titania, Protector of Argoth",
-      "Wasteland"
+      "Wasteland",
+      "Windswept Heath"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -2052,10 +2053,16 @@
     "Starting Town",
     "Verdant Catacombs",
     "Verdant Catacombs",
-    "Windswept Heath",
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 21,
+      "seq": 164,
+      "player": "Aron Elvar",
+      "card": "Windswept Heath",
+      "first_seen": "2026-12-21T17:05:32Z"
+    },
     {
       "round": 21,
       "seq": 163,
