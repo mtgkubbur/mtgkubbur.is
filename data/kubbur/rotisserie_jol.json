@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T13:48:45Z",
-  "source_digest": "sha256:ca525bec4ea193c56222209e23a23fa7db69d8ef1551002a013e11820c4f0463",
+  "generated_at": "2026-12-21T14:37:46Z",
+  "source_digest": "sha256:07cf5066b15840438d3354a6a9943bd0f46f75d506b015c0002ce5a0676f1bf4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 146,
+  "picks_made": 148,
   "current_round": 19,
-  "next_player": "Binni",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1521,7 +1521,8 @@
       "Hallowed Fountain",
       "Flooded Strand",
       "Scalding Tarn",
-      "Lórien Revealed"
+      "Lórien Revealed",
+      "Lutri, the Spellchaser"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1541,7 +1542,8 @@
       "Taiga",
       "Wooded Foothills",
       "Wooded Foothills",
-      "Sylvan Safekeeper"
+      "Sylvan Safekeeper",
+      "Titania, Protector of Argoth"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1871,7 +1873,6 @@
     "Mightform Harmonizer",
     "Ouroboroid",
     "Railway Brawler",
-    "Titania, Protector of Argoth",
     "Old One Eye",
     "Vaultborn Tyrant",
     "Craterhoof Behemoth",
@@ -1937,7 +1938,6 @@
     "Undercity Sewers",
     "Watery Grave",
     "Third Path Iconoclast",
-    "Lutri, the Spellchaser",
     "Pinnacle Emissary",
     "Vivi Ornitier",
     "Fire // Ice",
@@ -2056,6 +2056,20 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 19,
+      "seq": 148,
+      "player": "Aron Elvar",
+      "card": "Titania, Protector of Argoth",
+      "first_seen": "2026-12-21T14:37:46Z"
+    },
+    {
+      "round": 19,
+      "seq": 147,
+      "player": "Binni",
+      "card": "Lutri, the Spellchaser",
+      "first_seen": "2026-12-21T14:37:46Z"
+    },
     {
       "round": 19,
       "seq": 146,
