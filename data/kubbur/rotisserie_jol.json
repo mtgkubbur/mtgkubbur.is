@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T17:05:32Z",
-  "source_digest": "sha256:ab2fd4c0bb7276d1642ecd471bc40f26e00e40ed6006b47393b2d78bccca56f8",
+  "generated_at": "2026-12-21T17:36:44Z",
+  "source_digest": "sha256:260b68a4ae84ff341506bf06a0f819367c69f409e8cee152c667a11ea3bdeca4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 164,
+  "picks_made": 165,
   "current_round": 21,
-  "next_player": "Örvar",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1573,7 +1573,8 @@
       "Steam Vents",
       "Breeding Pool",
       "Prismatic Vista",
-      "Retrofitter Foundry"
+      "Retrofitter Foundry",
+      "Urza, Lord High Artificer"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1705,7 +1706,6 @@
     "Enduring Curiosity",
     "Phyrexian Metamorph",
     "Sphinx of False Conclusions",
-    "Urza, Lord High Artificer",
     "Smirking Spelljacker",
     "Kappa Cannoneer",
     "Daze",
@@ -2056,6 +2056,13 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 21,
+      "seq": 165,
+      "player": "Örvar",
+      "card": "Urza, Lord High Artificer",
+      "first_seen": "2026-12-21T17:36:44Z"
+    },
     {
       "round": 21,
       "seq": 164,
