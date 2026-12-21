@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T17:36:44Z",
-  "source_digest": "sha256:260b68a4ae84ff341506bf06a0f819367c69f409e8cee152c667a11ea3bdeca4",
+  "generated_at": "2026-12-21T18:07:19Z",
+  "source_digest": "sha256:6604c2991db9b96bd4f0939ce5e729322b3985927a1ebfb498c22821f725f659",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 165,
+  "picks_made": 166,
   "current_round": 21,
-  "next_player": "Atli",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1596,7 +1596,8 @@
       "Polluted Delta",
       "Bloodstained Mire",
       "Sensei's Divining Top",
-      "Bolas's Citadel"
+      "Bolas's Citadel",
+      "Entomb"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1764,7 +1765,6 @@
     "Piercing Glare",
     "Cut Down",
     "Dark Ritual",
-    "Entomb",
     "Demonic Revelation",
     "Fatal Push",
     "Vampiric Tutor",
@@ -2056,6 +2056,13 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 21,
+      "seq": 166,
+      "player": "Atli",
+      "card": "Entomb",
+      "first_seen": "2026-12-21T18:07:19Z"
+    },
     {
       "round": 21,
       "seq": 165,
