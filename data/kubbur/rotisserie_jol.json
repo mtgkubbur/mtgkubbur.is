@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T18:07:19Z",
-  "source_digest": "sha256:6604c2991db9b96bd4f0939ce5e729322b3985927a1ebfb498c22821f725f659",
+  "generated_at": "2026-12-21T18:27:48Z",
+  "source_digest": "sha256:fbfcff9f6c1067cfbe8cc4d7b063bdf7f3d3635fac8ec951076fd46a557e6208",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 166,
+  "picks_made": 167,
   "current_round": 21,
-  "next_player": "Aron Ívars",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1619,7 +1619,8 @@
       "Bloodstained Mire",
       "Sacred Foundry",
       "Inquisition of Kozilek",
-      "Marsh Flats"
+      "Marsh Flats",
+      "Snuff Out"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1759,7 +1760,6 @@
     "Archon of Cruelty",
     "Griselbrand",
     "Slaughter Pact",
-    "Snuff Out",
     "Booster Tutor",
     "Cling to Dust",
     "Piercing Glare",
@@ -2056,6 +2056,13 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 21,
+      "seq": 167,
+      "player": "Aron Ívars",
+      "card": "Snuff Out",
+      "first_seen": "2026-12-21T18:27:48Z"
+    },
     {
       "round": 21,
       "seq": 166,
