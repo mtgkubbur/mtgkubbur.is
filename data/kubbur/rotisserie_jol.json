@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T15:49:37Z",
-  "source_digest": "sha256:3b7978a689804105014cfc88da31961695bd3e496425cf26a8f4237bb15765af",
+  "generated_at": "2026-12-21T16:20:07Z",
+  "source_digest": "sha256:2380506798890299e7b2787cb65d29fdf87743ab967998a2e833ef4b51e11181",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 155,
+  "picks_made": 156,
   "current_round": 20,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1564,7 +1564,8 @@
       "Breeding Pool",
       "Steam Vents",
       "Breeding Pool",
-      "Prismatic Vista"
+      "Prismatic Vista",
+      "Retrofitter Foundry"
     ],
     "Atli": [
       "Mana Crypt",
@@ -2017,7 +2018,6 @@
     "Currency Converter",
     "Ghost Vacuum",
     "Manifold Key",
-    "Retrofitter Foundry",
     "Shadowspear",
     "Skateboard",
     "Soul-Guide Lantern",
@@ -2056,6 +2056,13 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 20,
+      "seq": 156,
+      "player": "Örvar",
+      "card": "Retrofitter Foundry",
+      "first_seen": "2026-12-21T16:20:07Z"
+    },
     {
       "round": 20,
       "seq": 155,
