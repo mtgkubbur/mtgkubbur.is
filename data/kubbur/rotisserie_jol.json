@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T06:47:23Z",
-  "source_digest": "sha256:890a825d0d601bea2d3ba72e58b8e72e6b7e0962b1bb56a79277f5f532f1511d",
+  "generated_at": "2026-12-21T13:37:41Z",
+  "source_digest": "sha256:eef625d196e7b2981437a42d76268bfb54ccaf01ec81d3ebf51bf40b596a65d1",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 143,
-  "current_round": 18,
-  "next_player": "Anna",
+  "picks_made": 145,
+  "current_round": 19,
+  "next_player": "Aron Freyr",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1478,7 +1478,9 @@
       "Plateau",
       "Sacred Foundry",
       "Arid Mesa",
-      "Flooded Strand"
+      "Flooded Strand",
+      "Thalia, Guardian of Thraben",
+      "Laelia, the Blade Reforged"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1632,7 +1634,6 @@
     "Lion Sash",
     "Luminarch Aspirant",
     "Selfless Spirit",
-    "Thalia, Guardian of Thraben",
     "Clarion Conqueror",
     "Elite Spellbinder",
     "Enduring Innocence",
@@ -1808,7 +1809,6 @@
     "Death-Greeter's Champion",
     "Detective's Phoenix",
     "Irencrag Pyromancer",
-    "Laelia, the Blade Reforged",
     "Seasoned Pyromancer",
     "Headliner Scarlett",
     "Glorybringer",
@@ -2056,6 +2056,20 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 19,
+      "seq": 145,
+      "player": "Anna",
+      "card": "Laelia, the Blade Reforged",
+      "first_seen": "2026-12-21T13:37:41Z"
+    },
+    {
+      "round": 18,
+      "seq": 144,
+      "player": "Anna",
+      "card": "Thalia, Guardian of Thraben",
+      "first_seen": "2026-12-21T13:37:41Z"
+    },
     {
       "round": 18,
       "seq": 143,
