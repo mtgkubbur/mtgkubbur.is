@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T15:38:12Z",
-  "source_digest": "sha256:cf6b8729aca20e858581f313e79dd92ee8c97df33e78d0e3ff8155008ef304a1",
+  "generated_at": "2026-12-21T15:49:37Z",
+  "source_digest": "sha256:3b7978a689804105014cfc88da31961695bd3e496425cf26a8f4237bb15765af",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 154,
+  "picks_made": 155,
   "current_round": 20,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1585,7 +1585,8 @@
       "Steam Vents",
       "Polluted Delta",
       "Bloodstained Mire",
-      "Sensei's Divining Top"
+      "Sensei's Divining Top",
+      "Bolas's Citadel"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1782,7 +1783,6 @@
     "Damnation",
     "Tendrils of Agony",
     "Wishclaw Talisman",
-    "Bolas's Citadel",
     "Animate Dead",
     "Obsessive Pursuit",
     "Necromancy",
@@ -2056,6 +2056,13 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 20,
+      "seq": 155,
+      "player": "Atli",
+      "card": "Bolas's Citadel",
+      "first_seen": "2026-12-21T15:49:37Z"
+    },
     {
       "round": 20,
       "seq": 154,
