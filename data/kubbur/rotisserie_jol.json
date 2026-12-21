@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T14:37:46Z",
-  "source_digest": "sha256:07cf5066b15840438d3354a6a9943bd0f46f75d506b015c0002ce5a0676f1bf4",
+  "generated_at": "2026-12-21T15:27:04Z",
+  "source_digest": "sha256:4cc19b3bdccbd32a022351f48d2b30e2dd24cb74a83b9de0d5288ad1dd69902e",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 148,
+  "picks_made": 151,
   "current_round": 19,
-  "next_player": "Örvar",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1563,7 +1563,8 @@
       "Scalding Tarn",
       "Breeding Pool",
       "Steam Vents",
-      "Breeding Pool"
+      "Breeding Pool",
+      "Prismatic Vista"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1583,7 +1584,8 @@
       "Volcanic Island",
       "Steam Vents",
       "Polluted Delta",
-      "Bloodstained Mire"
+      "Bloodstained Mire",
+      "Sensei's Divining Top"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1603,7 +1605,8 @@
       "Grief",
       "Arid Mesa",
       "Bloodstained Mire",
-      "Sacred Foundry"
+      "Sacred Foundry",
+      "Inquisition of Kozilek"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1765,7 +1768,6 @@
     "Bloodchief's Thirst",
     "Bone Shards",
     "Imperial Seal",
-    "Inquisition of Kozilek",
     "Mind Twist",
     "Unearth",
     "Chain of Smog",
@@ -2015,7 +2017,6 @@
     "Ghost Vacuum",
     "Manifold Key",
     "Retrofitter Foundry",
-    "Sensei's Divining Top",
     "Shadowspear",
     "Skateboard",
     "Soul-Guide Lantern",
@@ -2047,7 +2048,6 @@
     "Marsh Flats",
     "Mishra's Workshop",
     "Multiversal Passage",
-    "Prismatic Vista",
     "Starting Town",
     "Verdant Catacombs",
     "Verdant Catacombs",
@@ -2056,6 +2056,27 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 19,
+      "seq": 151,
+      "player": "Aron Ívars",
+      "card": "Inquisition of Kozilek",
+      "first_seen": "2026-12-21T15:27:04Z"
+    },
+    {
+      "round": 19,
+      "seq": 150,
+      "player": "Atli",
+      "card": "Sensei's Divining Top",
+      "first_seen": "2026-12-21T15:27:04Z"
+    },
+    {
+      "round": 19,
+      "seq": 149,
+      "player": "Örvar",
+      "card": "Prismatic Vista",
+      "first_seen": "2026-12-21T15:27:04Z"
+    },
     {
       "round": 19,
       "seq": 148,
