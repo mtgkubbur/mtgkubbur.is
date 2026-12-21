@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T19:11:18Z",
-  "source_digest": "sha256:873a1ca997d6ea58b04eaa91f6763410a448dc2a1e0e5f8a6dcd0b4c81d52f7c",
+  "generated_at": "2026-12-21T19:22:26Z",
+  "source_digest": "sha256:d04d1f67fe23e1265a043eddcfb09c1643f9b1a5bd16dba9e9e1f99ba008727b",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 172,
+  "picks_made": 175,
   "current_round": 22,
-  "next_player": "Aron Elvar",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1505,7 +1505,8 @@
       "Lightning Greaves",
       "Noble Hierarch",
       "Miscalculation",
-      "Candelabra of Tawnos"
+      "Candelabra of Tawnos",
+      "Erode"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1528,7 +1529,8 @@
       "Lórien Revealed",
       "Lutri, the Spellchaser",
       "Mystic Confluence",
-      "Path to Exile"
+      "Path to Exile",
+      "Teferi, Hero of Dominaria"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1551,7 +1553,8 @@
       "Sylvan Safekeeper",
       "Titania, Protector of Argoth",
       "Wasteland",
-      "Windswept Heath"
+      "Windswept Heath",
+      "Boseiju, Who Endures"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1673,7 +1676,6 @@
     "Serra Paragon",
     "Enlightened Tutor",
     "Ephemerate",
-    "Erode",
     "Loyal Tutor",
     "Mana Tithe",
     "March of Otherworldly Light",
@@ -1901,14 +1903,12 @@
     "Survival of the Fittest",
     "Garruk, Curse Breaker",
     "Nissa, Who Shakes the World",
-    "Boseiju, Who Endures",
     "Gaea's Cradle",
     "Shifting Woodland",
     "Makdee and Itla, Skysnarers",
     "No More Lies",
     "Supreme Verdict",
     "Talisman of Progress",
-    "Teferi, Hero of Dominaria",
     "Celestial Colonnade",
     "Hallowed Fountain",
     "Meticulous Archive",
@@ -2056,6 +2056,27 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 22,
+      "seq": 175,
+      "player": "Aron Freyr",
+      "card": "Erode",
+      "first_seen": "2026-12-21T19:22:26Z"
+    },
+    {
+      "round": 22,
+      "seq": 174,
+      "player": "Binni",
+      "card": "Teferi, Hero of Dominaria",
+      "first_seen": "2026-12-21T19:22:26Z"
+    },
+    {
+      "round": 22,
+      "seq": 173,
+      "player": "Aron Elvar",
+      "card": "Boseiju, Who Endures",
+      "first_seen": "2026-12-21T19:22:26Z"
+    },
     {
       "round": 22,
       "seq": 172,
