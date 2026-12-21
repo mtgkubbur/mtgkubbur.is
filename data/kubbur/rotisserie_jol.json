@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T18:27:48Z",
-  "source_digest": "sha256:fbfcff9f6c1067cfbe8cc4d7b063bdf7f3d3635fac8ec951076fd46a557e6208",
+  "generated_at": "2026-12-21T18:39:25Z",
+  "source_digest": "sha256:b8e68d20ed161a5ecca99a6bf1a90849daa01744424fb285dfeed77d51fae2d2",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 167,
-  "current_round": 21,
-  "next_player": "Aron Gauti",
+  "picks_made": 169,
+  "current_round": 22,
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1642,7 +1642,9 @@
       "Watery Grave",
       "Troll of Khazad-dûm",
       "Dark Matter Manipulator",
-      "Deep-Cavern Bat"
+      "Deep-Cavern Bat",
+      "Fatal Push",
+      "Anthropological Mission"
     ]
   },
   "remaining": [
@@ -1733,7 +1735,6 @@
     "Sewer-veillance Cam",
     "Cryogen Relic",
     "Proft's Eidetic Memory",
-    "Anthropological Mission",
     "Dream Halls",
     "Narset, Parter of Veils",
     "Jace, the Mind Sculptor",
@@ -1766,7 +1767,6 @@
     "Cut Down",
     "Dark Ritual",
     "Demonic Revelation",
-    "Fatal Push",
     "Vampiric Tutor",
     "Bitter Triumph",
     "Infernal Grasp",
@@ -2056,6 +2056,20 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 22,
+      "seq": 169,
+      "player": "Aron Gauti",
+      "card": "Anthropological Mission",
+      "first_seen": "2026-12-21T18:39:25Z"
+    },
+    {
+      "round": 21,
+      "seq": 168,
+      "player": "Aron Gauti",
+      "card": "Fatal Push",
+      "first_seen": "2026-12-21T18:39:25Z"
+    },
     {
       "round": 21,
       "seq": 167,
