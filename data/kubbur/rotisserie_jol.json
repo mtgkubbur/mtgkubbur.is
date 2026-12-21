@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T21:31:42Z",
-  "source_digest": "sha256:13603315ade4d37a3083674caf9d2389c28d4ede1f6a39a585a7e695af187cee",
+  "generated_at": "2026-12-21T22:29:55Z",
+  "source_digest": "sha256:1f21935226a9879dedeaa388acc55dca1e98cf89236aed665a32cd7f00a7427f",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 180,
-  "current_round": 23,
-  "next_player": "Örvar",
+  "picks_made": 186,
+  "current_round": 24,
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1583,7 +1583,8 @@
       "Prismatic Vista",
       "Retrofitter Foundry",
       "Urza, Lord High Artificer",
-      "Woodfall Primus"
+      "Woodfall Primus",
+      "Tezzeret, Cruel Captain"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1607,7 +1608,8 @@
       "Sensei's Divining Top",
       "Bolas's Citadel",
       "Entomb",
-      "Excavate"
+      "Excavate",
+      "Badlands"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1631,7 +1633,9 @@
       "Inquisition of Kozilek",
       "Marsh Flats",
       "Snuff Out",
-      "The Naked Time"
+      "The Naked Time",
+      "Verdant Catacombs",
+      "Blood Crypt"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1655,7 +1659,9 @@
       "Dark Matter Manipulator",
       "Deep-Cavern Bat",
       "Fatal Push",
-      "Anthropological Mission"
+      "Anthropological Mission",
+      "Consider",
+      "Bitter Triumph"
     ]
   },
   "remaining": [
@@ -1723,7 +1729,6 @@
     "Kappa Cannoneer",
     "Daze",
     "Gush",
-    "Consider",
     "High Tide",
     "Occult Epiphany",
     "Opt",
@@ -1777,7 +1782,6 @@
     "Dark Ritual",
     "Demonic Revelation",
     "Vampiric Tutor",
-    "Bitter Triumph",
     "Infernal Grasp",
     "Shallow Grave",
     "Sheoldred's Edict",
@@ -1969,8 +1973,6 @@
     "Kolaghan's Command",
     "Talisman of Indulgence",
     "Daretti, Ingenious Iconoclast",
-    "Badlands",
-    "Blood Crypt",
     "Blood Crypt",
     "Raucous Theater",
     "Deathrite Shaman",
@@ -2045,17 +2047,57 @@
     "Kaldra Compleat",
     "The Endstone",
     "Portal to Phyrexia",
-    "Tezzeret, Cruel Captain",
     "Karn, Scion of Urza",
     "Bazaar of Baghdad",
     "City of Traitors",
     "Fabled Passage",
     "Mishra's Workshop",
     "Multiversal Passage",
-    "Starting Town",
-    "Verdant Catacombs"
+    "Starting Town"
   ],
   "log": [
+    {
+      "round": 24,
+      "seq": 186,
+      "player": "Aron Ívars",
+      "card": "Blood Crypt",
+      "first_seen": "2026-12-21T22:29:55Z"
+    },
+    {
+      "round": 24,
+      "seq": 185,
+      "player": "Aron Gauti",
+      "card": "Bitter Triumph",
+      "first_seen": "2026-12-21T22:29:55Z"
+    },
+    {
+      "round": 23,
+      "seq": 184,
+      "player": "Aron Gauti",
+      "card": "Consider",
+      "first_seen": "2026-12-21T22:29:55Z"
+    },
+    {
+      "round": 23,
+      "seq": 183,
+      "player": "Aron Ívars",
+      "card": "Verdant Catacombs",
+      "first_seen": "2026-12-21T22:29:55Z"
+    },
+    {
+      "round": 23,
+      "seq": 182,
+      "player": "Atli",
+      "card": "Badlands",
+      "first_seen": "2026-12-21T22:29:55Z"
+    },
+    {
+      "round": 23,
+      "seq": 181,
+      "player": "Örvar",
+      "card": "Tezzeret, Cruel Captain",
+      "first_seen": "2026-12-21T22:29:55Z"
+    },
     {
       "round": 23,
       "seq": 180,
