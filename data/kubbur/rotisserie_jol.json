@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T13:37:41Z",
-  "source_digest": "sha256:eef625d196e7b2981437a42d76268bfb54ccaf01ec81d3ebf51bf40b596a65d1",
+  "generated_at": "2026-12-21T13:48:45Z",
+  "source_digest": "sha256:ca525bec4ea193c56222209e23a23fa7db69d8ef1551002a013e11820c4f0463",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 145,
+  "picks_made": 146,
   "current_round": 19,
-  "next_player": "Aron Freyr",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1500,7 +1500,8 @@
       "Tropical Island",
       "Misty Rainforest",
       "Misty Rainforest",
-      "Lightning Greaves"
+      "Lightning Greaves",
+      "Noble Hierarch"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1986,7 +1987,6 @@
     "Raffine's Tower",
     "Jeskai Revelation",
     "Raugrin Triome",
-    "Noble Hierarch",
     "Spara's Headquarters",
     "Savai Triome",
     "Indatha Triome",
@@ -2056,6 +2056,13 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 19,
+      "seq": 146,
+      "player": "Aron Freyr",
+      "card": "Noble Hierarch",
+      "first_seen": "2026-12-21T13:48:45Z"
+    },
     {
       "round": 19,
       "seq": 145,
