@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T18:50:35Z",
-  "source_digest": "sha256:7f6b3e20bc72e847946220e3b0d8bd6fd45141eae1390e79bf0c7ee76b5c8ef0",
+  "generated_at": "2026-12-21T19:11:18Z",
+  "source_digest": "sha256:873a1ca997d6ea58b04eaa91f6763410a448dc2a1e0e5f8a6dcd0b4c81d52f7c",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 171,
+  "picks_made": 172,
   "current_round": 22,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1574,7 +1574,8 @@
       "Breeding Pool",
       "Prismatic Vista",
       "Retrofitter Foundry",
-      "Urza, Lord High Artificer"
+      "Urza, Lord High Artificer",
+      "Woodfall Primus"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1884,7 +1885,6 @@
     "Old One Eye",
     "Vaultborn Tyrant",
     "Craterhoof Behemoth",
-    "Woodfall Primus",
     "Mutagenic Growth",
     "Berserk",
     "Crop Rotation",
@@ -2056,6 +2056,13 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 22,
+      "seq": 172,
+      "player": "Örvar",
+      "card": "Woodfall Primus",
+      "first_seen": "2026-12-21T19:11:18Z"
+    },
     {
       "round": 22,
       "seq": 171,
