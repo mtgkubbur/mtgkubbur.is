@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T22:29:55Z",
-  "source_digest": "sha256:1f21935226a9879dedeaa388acc55dca1e98cf89236aed665a32cd7f00a7427f",
+  "generated_at": "2026-12-21T23:28:28Z",
+  "source_digest": "sha256:67904ef194821aa877c35d3cdfa681a210354f81f9a03a6ca16e078a61c3aa26",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 186,
+  "picks_made": 187,
   "current_round": 24,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1609,7 +1609,8 @@
       "Bolas's Citadel",
       "Entomb",
       "Excavate",
-      "Badlands"
+      "Badlands",
+      "City of Traitors"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -2049,13 +2050,19 @@
     "Portal to Phyrexia",
     "Karn, Scion of Urza",
     "Bazaar of Baghdad",
-    "City of Traitors",
     "Fabled Passage",
     "Mishra's Workshop",
     "Multiversal Passage",
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 24,
+      "seq": 187,
+      "player": "Atli",
+      "card": "City of Traitors",
+      "first_seen": "2026-12-21T23:28:28Z"
+    },
     {
       "round": 24,
       "seq": 186,
