@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T16:20:07Z",
-  "source_digest": "sha256:2380506798890299e7b2787cb65d29fdf87743ab967998a2e833ef4b51e11181",
+  "generated_at": "2026-12-21T16:41:10Z",
+  "source_digest": "sha256:440cb520dca28fe22b9d28c8352983de6a1df05f627f3f8a54f143af969978d0",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 156,
+  "picks_made": 159,
   "current_round": 20,
-  "next_player": "Aron Elvar",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1501,7 +1501,8 @@
       "Misty Rainforest",
       "Misty Rainforest",
       "Lightning Greaves",
-      "Noble Hierarch"
+      "Noble Hierarch",
+      "Miscalculation"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1522,7 +1523,8 @@
       "Flooded Strand",
       "Scalding Tarn",
       "Lórien Revealed",
-      "Lutri, the Spellchaser"
+      "Lutri, the Spellchaser",
+      "Mystic Confluence"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1543,7 +1545,8 @@
       "Wooded Foothills",
       "Wooded Foothills",
       "Sylvan Safekeeper",
-      "Titania, Protector of Argoth"
+      "Titania, Protector of Argoth",
+      "Wasteland"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1710,11 +1713,9 @@
     "Stern Scolding",
     "Thought Scour",
     "Brain Freeze",
-    "Miscalculation",
     "Frantic Search",
     "Cryptic Command",
     "Paradoxical Outcome",
-    "Mystic Confluence",
     "Treasure Cruise",
     "Flow State",
     "Show and Tell",
@@ -2051,11 +2052,31 @@
     "Starting Town",
     "Verdant Catacombs",
     "Verdant Catacombs",
-    "Wasteland",
     "Windswept Heath",
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 20,
+      "seq": 159,
+      "player": "Aron Freyr",
+      "card": "Miscalculation",
+      "first_seen": "2026-12-21T16:41:10Z"
+    },
+    {
+      "round": 20,
+      "seq": 158,
+      "player": "Binni",
+      "card": "Mystic Confluence",
+      "first_seen": "2026-12-21T16:41:10Z"
+    },
+    {
+      "round": 20,
+      "seq": 157,
+      "player": "Aron Elvar",
+      "card": "Wasteland",
+      "first_seen": "2026-12-21T16:41:10Z"
+    },
     {
       "round": 20,
       "seq": 156,
