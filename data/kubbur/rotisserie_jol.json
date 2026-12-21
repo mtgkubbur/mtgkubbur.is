@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T16:41:10Z",
-  "source_digest": "sha256:440cb520dca28fe22b9d28c8352983de6a1df05f627f3f8a54f143af969978d0",
+  "generated_at": "2026-12-21T16:54:25Z",
+  "source_digest": "sha256:bd5a0648163ec566a23e0db4efa53509983ffcfccf61b1cd20b7a4bc04ca5936",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 159,
-  "current_round": 20,
-  "next_player": "Anna",
+  "picks_made": 163,
+  "current_round": 21,
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1480,7 +1480,9 @@
       "Arid Mesa",
       "Flooded Strand",
       "Thalia, Guardian of Thraben",
-      "Laelia, the Blade Reforged"
+      "Laelia, the Blade Reforged",
+      "Chain Lightning",
+      "Burst Lightning"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1502,7 +1504,8 @@
       "Misty Rainforest",
       "Lightning Greaves",
       "Noble Hierarch",
-      "Miscalculation"
+      "Miscalculation",
+      "Candelabra of Tawnos"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1524,7 +1527,8 @@
       "Scalding Tarn",
       "Lórien Revealed",
       "Lutri, the Spellchaser",
-      "Mystic Confluence"
+      "Mystic Confluence",
+      "Path to Exile"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1664,7 +1668,6 @@
     "Loyal Tutor",
     "Mana Tithe",
     "March of Otherworldly Light",
-    "Path to Exile",
     "Continue?",
     "Prophesied End",
     "Unexpectedly Absent",
@@ -1825,7 +1828,6 @@
     "Fireblast",
     "Mine Collapse",
     "Pyrokinesis",
-    "Burst Lightning",
     "Galvanic Blast",
     "Galvanic Discharge",
     "Lava Dart",
@@ -1833,7 +1835,6 @@
     "Abrade",
     "Sear",
     "Through the Breach",
-    "Chain Lightning",
     "Faithless Looting",
     "Flame Slash",
     "Trash for Treasure",
@@ -2014,7 +2015,6 @@
     "Blightsteel Colossus",
     "Excavate",
     "Zuran Orb",
-    "Candelabra of Tawnos",
     "Chromatic Star",
     "Currency Converter",
     "Ghost Vacuum",
@@ -2056,6 +2056,34 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 21,
+      "seq": 163,
+      "player": "Binni",
+      "card": "Path to Exile",
+      "first_seen": "2026-12-21T16:54:25Z"
+    },
+    {
+      "round": 21,
+      "seq": 162,
+      "player": "Aron Freyr",
+      "card": "Candelabra of Tawnos",
+      "first_seen": "2026-12-21T16:54:25Z"
+    },
+    {
+      "round": 21,
+      "seq": 161,
+      "player": "Anna",
+      "card": "Burst Lightning",
+      "first_seen": "2026-12-21T16:54:25Z"
+    },
+    {
+      "round": 20,
+      "seq": 160,
+      "player": "Anna",
+      "card": "Chain Lightning",
+      "first_seen": "2026-12-21T16:54:25Z"
+    },
     {
       "round": 20,
       "seq": 159,
