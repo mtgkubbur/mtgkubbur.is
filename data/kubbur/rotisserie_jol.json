@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T21:09:26Z",
-  "source_digest": "sha256:3239b21d528c3f913f10f7640c4eef79d73cfbf37b872d05c0e6dadceb3e40d5",
+  "generated_at": "2026-12-21T21:20:45Z",
+  "source_digest": "sha256:d1eee88299418eb713435aad4510b65bbf51df44bad5778ed1073141547c4e26",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 178,
+  "picks_made": 179,
   "current_round": 23,
-  "next_player": "Binni",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1533,7 +1533,8 @@
       "Lutri, the Spellchaser",
       "Mystic Confluence",
       "Path to Exile",
-      "Teferi, Hero of Dominaria"
+      "Teferi, Hero of Dominaria",
+      "Marsh Flats"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -2048,7 +2049,6 @@
     "Bazaar of Baghdad",
     "City of Traitors",
     "Fabled Passage",
-    "Marsh Flats",
     "Mishra's Workshop",
     "Multiversal Passage",
     "Starting Town",
@@ -2056,6 +2056,13 @@
     "Verdant Catacombs"
   ],
   "log": [
+    {
+      "round": 23,
+      "seq": 179,
+      "player": "Binni",
+      "card": "Marsh Flats",
+      "first_seen": "2026-12-21T21:20:45Z"
+    },
     {
       "round": 23,
       "seq": 178,
