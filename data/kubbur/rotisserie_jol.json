@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T21:20:45Z",
-  "source_digest": "sha256:d1eee88299418eb713435aad4510b65bbf51df44bad5778ed1073141547c4e26",
+  "generated_at": "2026-12-21T21:31:42Z",
+  "source_digest": "sha256:13603315ade4d37a3083674caf9d2389c28d4ede1f6a39a585a7e695af187cee",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 179,
+  "picks_made": 180,
   "current_round": 23,
-  "next_player": "Aron Elvar",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1558,7 +1558,8 @@
       "Titania, Protector of Argoth",
       "Wasteland",
       "Windswept Heath",
-      "Boseiju, Who Endures"
+      "Boseiju, Who Endures",
+      "Verdant Catacombs"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -2052,10 +2053,16 @@
     "Mishra's Workshop",
     "Multiversal Passage",
     "Starting Town",
-    "Verdant Catacombs",
     "Verdant Catacombs"
   ],
   "log": [
+    {
+      "round": 23,
+      "seq": 180,
+      "player": "Aron Elvar",
+      "card": "Verdant Catacombs",
+      "first_seen": "2026-12-21T21:31:42Z"
+    },
     {
       "round": 23,
       "seq": 179,
