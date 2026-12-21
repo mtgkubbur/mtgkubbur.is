@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T19:22:26Z",
-  "source_digest": "sha256:d04d1f67fe23e1265a043eddcfb09c1643f9b1a5bd16dba9e9e1f99ba008727b",
+  "generated_at": "2026-12-21T21:09:26Z",
+  "source_digest": "sha256:3239b21d528c3f913f10f7640c4eef79d73cfbf37b872d05c0e6dadceb3e40d5",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 175,
-  "current_round": 22,
-  "next_player": "Anna",
+  "picks_made": 178,
+  "current_round": 23,
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1482,7 +1482,9 @@
       "Thalia, Guardian of Thraben",
       "Laelia, the Blade Reforged",
       "Chain Lightning",
-      "Burst Lightning"
+      "Burst Lightning",
+      "Luminarch Aspirant",
+      "Treasure Whelp"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1506,7 +1508,8 @@
       "Noble Hierarch",
       "Miscalculation",
       "Candelabra of Tawnos",
-      "Erode"
+      "Erode",
+      "Windswept Heath"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1662,7 +1665,6 @@
     "Glimmer Lens",
     "Jacked Rabbit",
     "Lion Sash",
-    "Luminarch Aspirant",
     "Selfless Spirit",
     "Clarion Conqueror",
     "Elite Spellbinder",
@@ -1810,7 +1812,6 @@
     "Marauding Mako",
     "Monastery Swiftspear",
     "Pompous Battlemage",
-    "Treasure Whelp",
     "Batroc the Leaper",
     "Cam and Farrik, Havoc Duo",
     "Fear of Missing Out",
@@ -2052,10 +2053,30 @@
     "Multiversal Passage",
     "Starting Town",
     "Verdant Catacombs",
-    "Verdant Catacombs",
-    "Windswept Heath"
+    "Verdant Catacombs"
   ],
   "log": [
+    {
+      "round": 23,
+      "seq": 178,
+      "player": "Aron Freyr",
+      "card": "Windswept Heath",
+      "first_seen": "2026-12-21T21:09:26Z"
+    },
+    {
+      "round": 23,
+      "seq": 177,
+      "player": "Anna",
+      "card": "Treasure Whelp",
+      "first_seen": "2026-12-21T21:09:26Z"
+    },
+    {
+      "round": 22,
+      "seq": 176,
+      "player": "Anna",
+      "card": "Luminarch Aspirant",
+      "first_seen": "2026-12-21T21:09:26Z"
+    },
     {
       "round": 22,
       "seq": 175,
