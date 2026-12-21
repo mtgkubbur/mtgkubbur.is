@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T15:27:04Z",
-  "source_digest": "sha256:4cc19b3bdccbd32a022351f48d2b30e2dd24cb74a83b9de0d5288ad1dd69902e",
+  "generated_at": "2026-12-21T15:38:12Z",
+  "source_digest": "sha256:cf6b8729aca20e858581f313e79dd92ee8c97df33e78d0e3ff8155008ef304a1",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 151,
-  "current_round": 19,
-  "next_player": "Aron Gauti",
+  "picks_made": 154,
+  "current_round": 20,
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1606,7 +1606,8 @@
       "Arid Mesa",
       "Bloodstained Mire",
       "Sacred Foundry",
-      "Inquisition of Kozilek"
+      "Inquisition of Kozilek",
+      "Marsh Flats"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1626,7 +1627,9 @@
       "Underground Sea",
       "Polluted Delta",
       "Watery Grave",
-      "Troll of Khazad-dûm"
+      "Troll of Khazad-dûm",
+      "Dark Matter Manipulator",
+      "Deep-Cavern Bat"
     ]
   },
   "remaining": [
@@ -1728,14 +1731,12 @@
     "The Theorist, Jace Beleren",
     "Otawara, Soaring City",
     "Shelldock Isle",
-    "Dark Matter Manipulator",
     "Gravecrawler",
     "Moonshadow",
     "Nethergoyf",
     "Caustic Bronco",
     "Dark Confidant",
     "Dauthi Voidwalker",
-    "Deep-Cavern Bat",
     "Overlord of the Balemurk",
     "Salt Vampire",
     "Super Shredder",
@@ -2045,7 +2046,6 @@
     "City of Traitors",
     "Fabled Passage",
     "Marsh Flats",
-    "Marsh Flats",
     "Mishra's Workshop",
     "Multiversal Passage",
     "Starting Town",
@@ -2056,6 +2056,27 @@
     "Windswept Heath"
   ],
   "log": [
+    {
+      "round": 20,
+      "seq": 154,
+      "player": "Aron Ívars",
+      "card": "Marsh Flats",
+      "first_seen": "2026-12-21T15:38:12Z"
+    },
+    {
+      "round": 20,
+      "seq": 153,
+      "player": "Aron Gauti",
+      "card": "Deep-Cavern Bat",
+      "first_seen": "2026-12-21T15:38:12Z"
+    },
+    {
+      "round": 19,
+      "seq": 152,
+      "player": "Aron Gauti",
+      "card": "Dark Matter Manipulator",
+      "first_seen": "2026-12-21T15:38:12Z"
+    },
     {
       "round": 19,
       "seq": 151,
