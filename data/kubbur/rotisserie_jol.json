@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T14:38:45Z",
-  "source_digest": "sha256:c97264d0af1ac06476f0c64af39070edd41a7fc3380396d773e1826e0445c33a",
+  "generated_at": "2026-12-22T17:01:10Z",
+  "source_digest": "sha256:b0fceaabb4b3280f11d738404a713cdac9941772805090bd3c16b25857ab4c14",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 204,
+  "picks_made": 208,
   "current_round": 26,
-  "next_player": "Atli",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1594,7 +1594,9 @@
       "Woodfall Primus",
       "Tezzeret, Cruel Captain",
       "Currency Converter",
-      "Aether Spellbomb"
+      "Aether Spellbomb",
+      "Pinnacle Emissary",
+      "Abhorrent Oculus"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1621,7 +1623,9 @@
       "Excavate",
       "Badlands",
       "City of Traitors",
-      "Vampiric Tutor"
+      "Vampiric Tutor",
+      "Portal to Phyrexia",
+      "Goblin Welder"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1729,7 +1733,6 @@
     "Murktide Regent",
     "Phantasmal Image",
     "Thassa's Oracle",
-    "Abhorrent Oculus",
     "Brazen Borrower",
     "Forensic Gadgeteer",
     "Thieving Skydiver",
@@ -1819,7 +1822,6 @@
     "Squee, Goblin Nabob",
     "Blazing Rootwalla",
     "Dragon's Rage Channeler",
-    "Goblin Welder",
     "Greater Gargadon",
     "Grim Lavamancer",
     "Marauding Mako",
@@ -1955,7 +1957,6 @@
     "Undercity Sewers",
     "Watery Grave",
     "Third Path Iconoclast",
-    "Pinnacle Emissary",
     "Vivi Ornitier",
     "Fire // Ice",
     "Traumatic Critique",
@@ -2047,7 +2048,6 @@
     "Coveted Jewel",
     "Kaldra Compleat",
     "The Endstone",
-    "Portal to Phyrexia",
     "Karn, Scion of Urza",
     "Bazaar of Baghdad",
     "Fabled Passage",
@@ -2056,6 +2056,34 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 27,
+      "seq": 208,
+      "player": "Örvar",
+      "card": "Abhorrent Oculus",
+      "first_seen": "2026-12-22T17:01:10Z"
+    },
+    {
+      "round": 26,
+      "seq": 207,
+      "player": "Örvar",
+      "card": "Pinnacle Emissary",
+      "first_seen": "2026-12-22T17:01:10Z"
+    },
+    {
+      "round": 27,
+      "seq": 206,
+      "player": "Atli",
+      "card": "Goblin Welder",
+      "first_seen": "2026-12-22T17:01:10Z"
+    },
+    {
+      "round": 26,
+      "seq": 205,
+      "player": "Atli",
+      "card": "Portal to Phyrexia",
+      "first_seen": "2026-12-22T17:01:10Z"
+    },
     {
       "round": 27,
       "seq": 204,
