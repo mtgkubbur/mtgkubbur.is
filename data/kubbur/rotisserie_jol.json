@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T18:15:07Z",
-  "source_digest": "sha256:4de29538af9b47d5f824ced36b414efd708a0261320efb2b6a132ff604022905",
+  "generated_at": "2026-12-22T18:27:35Z",
+  "source_digest": "sha256:1cc786e8561152b45ed874f16a06f1f3fcc8a33ba51aa80b8c3db059fe89fbd8",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 220,
+  "picks_made": 222,
   "current_round": 28,
-  "next_player": "Binni",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1550,7 +1550,9 @@
       "Narset, Parter of Veils",
       "Ephemerate",
       "Clarion Conqueror",
-      "No More Lies"
+      "No More Lies",
+      "Brazen Borrower",
+      "Smirking Spelljacker"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1742,7 +1744,6 @@
     "Murktide Regent",
     "Phantasmal Image",
     "Thassa's Oracle",
-    "Brazen Borrower",
     "Forensic Gadgeteer",
     "Thieving Skydiver",
     "Tishana's Tidebinder",
@@ -1751,7 +1752,6 @@
     "Enduring Curiosity",
     "Phyrexian Metamorph",
     "Sphinx of False Conclusions",
-    "Smirking Spelljacker",
     "Kappa Cannoneer",
     "Daze",
     "Gush",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 29,
+      "seq": 222,
+      "player": "Binni",
+      "card": "Smirking Spelljacker",
+      "first_seen": "2026-12-22T18:27:35Z"
+    },
+    {
+      "round": 28,
+      "seq": 221,
+      "player": "Binni",
+      "card": "Brazen Borrower",
+      "first_seen": "2026-12-22T18:27:35Z"
+    },
     {
       "round": 29,
       "seq": 220,
