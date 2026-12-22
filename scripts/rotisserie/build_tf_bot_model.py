@@ -12,7 +12,8 @@ Only standalone, order-invariant IIA checkpoints are supported (``use_base=False
 both 555-card rotisserie drafts and 15-card booster practice drafts.
 
 The status page's CubeGPT sort has a file of its own (``--cubegpt``). It is
-CubeGPT 2, read through its rotisserie layer; rebuild it if the cube changes:
+CubeGPT 2, read through its rotisserie layer, as the practice page's file is;
+rebuild both if the cube changes:
 
     ../draft_models/.venv/bin/python scripts/rotisserie/build_tf_bot_model.py \\
         --cubegpt --draft jol --beta 0.88 \\
@@ -45,9 +46,9 @@ Re-export after a better model finishes training (run with ``draft_models`` venv
 so ``torch``, ``numpy`` and ``draftmodels`` are available):
 
     ../draft_models/.venv/bin/python scripts/rotisserie/build_tf_bot_model.py \\
-        --weights ../draft_models/runs/tf-bp2-iia-nerva50-h10-min200/weights.pt \\
-        --layer ../draft_models/results/roto-layer-nerva50-h10/layer.json \\
-        --draft jol --beta 0.926
+        --weights ../draft_models/runs/tf-cubegpt2-cc/weights.pt \\
+        --layer ../draft_models/results/roto-layer-cubegpt2-cc/layer.json \\
+        --draft jol --beta 0.88
 """
 
 from __future__ import annotations

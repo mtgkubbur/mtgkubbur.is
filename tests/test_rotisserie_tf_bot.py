@@ -155,8 +155,9 @@ def test_js_roto_values_are_the_layer_on_the_scores(tmp_path: Path):
 
 
 @needs_node
-def test_cubegpt_is_cubegpt_2_and_scores_as_in_draft_models(tmp_path):
-    header, _ = _read_header(CUBEGPT)
+@pytest.mark.parametrize("binary", [BIN_FILE, CUBEGPT])
+def test_both_pages_run_cubegpt_2_and_score_as_in_draft_models(tmp_path, binary):
+    header, _ = _read_header(binary)
     assert header["version"] == "tf-cubegpt2-cc-ema"
     assert header["roto"]["source"] == "roto-layer-cubegpt2-cc/layer.json"
     # Marvel's cards are printed under other names on Arena; the model still knows them
@@ -167,6 +168,6 @@ def test_cubegpt_is_cubegpt_2_and_scores_as_in_draft_models(tmp_path):
         const s = T.scores(model, []);
         console.log(JSON.stringify(["Black Lotus", "Time Walk"].map(n => s[model.index.get(n)])));
         """,
-        CUBEGPT,
+        binary,
     )
     assert scores == pytest.approx([7.40544, 6.47789], abs=0.00002)

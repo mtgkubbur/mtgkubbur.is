@@ -89,6 +89,8 @@ def test_values_go_through_the_rotisserie_layer(tmp_path: Path):
     res = run_node(
         tmp_path,
         """
+        // the model knows the whole cube, so one card is made unknown here
+        model.known[model.index.get("Flame Slash")] = 0;
         const names = model.names;
         const pool = ["Ancestral Recall", "Force of Will"];
         const raw = T.scores(model, pool.map((n) => model.index.get(n)));
@@ -100,7 +102,7 @@ def test_values_go_through_the_rotisserie_layer(tmp_path: Path):
           worst = Math.max(worst, Math.abs(value[i] - (r.tau * raw[i] + r.offsets[r.landClass[i]])));
         }
         // a subset of the candidates, in another order, gets the same values
-        const some = ["Tundra", "Black Lotus", "Strip Mine", model.unknown[0], "Lightning Bolt"];
+        const some = ["Tundra", "Black Lotus", "Strip Mine", "Flame Slash", "Lightning Bolt"];
         const sub = L.cardValues(T, model, some, pool);
         const subSame = some.every((n, k) => Object.is(sub[k], value[model.index.get(n)]));
         const bare = { ...model, roto: null };
@@ -110,8 +112,9 @@ def test_values_go_through_the_rotisserie_layer(tmp_path: Path):
         const lands = (list) => list.filter((n) => r.landClass[model.index.get(n)] > 0).length;
         console.log(JSON.stringify({
           worst, subSame, noLayer,
-          unknown: model.unknown.map((n) => value[model.index.get(n)] === -Infinity),
-          landsValue: lands(top(value)), landsRaw: lands(top(raw)), top5: top(value).slice(0, 5),
+          unknown: value[model.index.get("Flame Slash")] === -Infinity,
+          landsValue: lands(top(value)), landsRaw: lands(top(raw)),
+          top5: top(value).filter((n) => !pool.includes(n)).slice(0, 5),
           tundra: value[model.index.get("Tundra")] - r.tau * raw[model.index.get("Tundra")],
           strip: value[model.index.get("Strip Mine")] - r.tau * raw[model.index.get("Strip Mine")],
         }));
@@ -119,8 +122,8 @@ def test_values_go_through_the_rotisserie_layer(tmp_path: Path):
     )
     assert res["worst"] < 1e-9
     assert res["subSame"] is True and res["noLayer"] is True
-    assert res["unknown"] and all(res["unknown"])
-    assert res["tundra"] == pytest.approx(0.6044605731978598) and res["strip"] == pytest.approx(0.47025755960083043)
+    assert res["unknown"] is True
+    assert res["tundra"] == pytest.approx(0.5519617114324892) and res["strip"] == pytest.approx(0.6840990182680017)
     assert res["landsValue"] > res["landsRaw"], "the layer moves lands up the order"
     assert res["top5"][:2] == ["Black Lotus", "Time Walk"]
 
