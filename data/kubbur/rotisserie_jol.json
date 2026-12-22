@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T00:17:35Z",
-  "source_digest": "sha256:79be3f618da96c1957bd9d964e7d9a2955c5337862c6e980965b776bbaf04a17",
+  "generated_at": "2026-12-22T07:15:53Z",
+  "source_digest": "sha256:a8d7e01cd7cc3f5a299bea767dd4ec87a11e8658f6de1743edc493137cf36465",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 188,
+  "picks_made": 189,
   "current_round": 24,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1559,7 +1559,8 @@
       "Wasteland",
       "Windswept Heath",
       "Boseiju, Who Endures",
-      "Verdant Catacombs"
+      "Verdant Catacombs",
+      "Badgermole Cub"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1867,7 +1868,6 @@
     "Haywire Mite",
     "Hexdrinker",
     "Llanowar Elves",
-    "Badgermole Cub",
     "Bristly Bill, Spine Sower",
     "Carnivorous Cultivator",
     "Fanatic of Rhonas",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 24,
+      "seq": 189,
+      "player": "Aron Elvar",
+      "card": "Badgermole Cub",
+      "first_seen": "2026-12-22T07:15:53Z"
+    },
     {
       "round": 24,
       "seq": 188,
