@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T19:56:11Z",
-  "source_digest": "sha256:bba3d16729f25b1f905bfe3c40b792c3219922e0a17dc5da2eb9e85208edcd3c",
+  "generated_at": "2026-12-22T20:18:23Z",
+  "source_digest": "sha256:a15c7480375a22edad5ed2e05621e9009b25c5e9bc029aaaaca1e730895859f1",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 238,
+  "picks_made": 240,
   "current_round": 30,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1614,7 +1614,9 @@
       "Pinnacle Emissary",
       "Abhorrent Oculus",
       "Upheaval",
-      "Time Spiral"
+      "Time Spiral",
+      "Ghost Vacuum",
+      "Echo of Eons"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1783,7 +1785,6 @@
     "Flow State",
     "Show and Tell",
     "Time Warp",
-    "Echo of Eons",
     "Cryogen Relic",
     "Proft's Eidetic Memory",
     "Dream Halls",
@@ -2027,7 +2028,6 @@
     "Memnarch, the Warden",
     "Blightsteel Colossus",
     "Zuran Orb",
-    "Ghost Vacuum",
     "Manifold Key",
     "Shadowspear",
     "Skateboard",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 31,
+      "seq": 240,
+      "player": "Örvar",
+      "card": "Echo of Eons",
+      "first_seen": "2026-12-22T20:18:23Z"
+    },
+    {
+      "round": 30,
+      "seq": 239,
+      "player": "Örvar",
+      "card": "Ghost Vacuum",
+      "first_seen": "2026-12-22T20:18:23Z"
+    },
     {
       "round": 31,
       "seq": 238,
