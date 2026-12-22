@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T12:24:22Z",
-  "source_digest": "sha256:fc1fe47bee629504e876f1f62c33280a3da09665813bab0a6f3fe2a3a95afa73",
+  "generated_at": "2026-12-22T13:04:06Z",
+  "source_digest": "sha256:55cdd4b4bd21db4ccaa98be377138d3dc6dc055db85865c0523555ecd77170fa",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 193,
+  "picks_made": 194,
   "current_round": 25,
-  "next_player": "Aron Freyr",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1512,7 +1512,8 @@
       "Candelabra of Tawnos",
       "Erode",
       "Windswept Heath",
-      "Oust"
+      "Oust",
+      "Delighted Halfling"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1864,7 +1865,6 @@
     "Ajani Unrelenting",
     "Arena of Glory",
     "Basking Rootwalla",
-    "Delighted Halfling",
     "Haywire Mite",
     "Hexdrinker",
     "Llanowar Elves",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 25,
+      "seq": 194,
+      "player": "Aron Freyr",
+      "card": "Delighted Halfling",
+      "first_seen": "2026-12-22T13:04:06Z"
+    },
     {
       "round": 25,
       "seq": 193,
