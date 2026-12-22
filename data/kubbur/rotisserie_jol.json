@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T20:18:23Z",
-  "source_digest": "sha256:a15c7480375a22edad5ed2e05621e9009b25c5e9bc029aaaaca1e730895859f1",
+  "generated_at": "2026-12-22T20:30:49Z",
+  "source_digest": "sha256:82452d6ccc811ac168c37b6c57bd1a004c13b831341baab7806f908a26acc0b2",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 240,
+  "picks_made": 242,
   "current_round": 30,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1583,7 +1583,9 @@
       "Wrenn and Six",
       "Scythecat Cub",
       "Green Sun's Zenith",
-      "Stomping Ground"
+      "Stomping Ground",
+      "Pyrokinesis",
+      "Formidable Speaker"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1861,7 +1863,6 @@
     "Oliphaunt",
     "Fireblast",
     "Mine Collapse",
-    "Pyrokinesis",
     "Galvanic Blast",
     "Galvanic Discharge",
     "Lava Dart",
@@ -1893,7 +1894,6 @@
     "Springheart Nantuko",
     "Tarmogoyf",
     "Eternal Witness",
-    "Formidable Speaker",
     "Pia, Aether Ascetic",
     "Sentinel of the Nameless City",
     "Simulacrum Shaper",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 31,
+      "seq": 242,
+      "player": "Aron Elvar",
+      "card": "Formidable Speaker",
+      "first_seen": "2026-12-22T20:30:49Z"
+    },
+    {
+      "round": 30,
+      "seq": 241,
+      "player": "Aron Elvar",
+      "card": "Pyrokinesis",
+      "first_seen": "2026-12-22T20:30:49Z"
+    },
     {
       "round": 31,
       "seq": 240,
