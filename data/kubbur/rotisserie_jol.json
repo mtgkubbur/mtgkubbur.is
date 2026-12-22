@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T18:27:35Z",
-  "source_digest": "sha256:1cc786e8561152b45ed874f16a06f1f3fcc8a33ba51aa80b8c3db059fe89fbd8",
+  "generated_at": "2026-12-22T18:49:05Z",
+  "source_digest": "sha256:4c02c916231c9e74d5a321fcfe16ceab333a0d0376f9b4450d845aa07c7968f7",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 222,
+  "picks_made": 224,
   "current_round": 28,
-  "next_player": "Aron Elvar",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1581,7 +1581,9 @@
       "Badgermole Cub",
       "Once Upon a Time",
       "Wrenn and Six",
-      "Scythecat Cub"
+      "Scythecat Cub",
+      "Green Sun's Zenith",
+      "Stomping Ground"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1908,7 +1910,6 @@
     "Crop Rotation",
     "Smuggler's Surprise",
     "Worldly Tutor",
-    "Green Sun's Zenith",
     "Regrowth",
     "Natural Order",
     "Scapeshift",
@@ -2000,7 +2001,6 @@
     "Raph & Mikey, Troublemakers",
     "Commercial District",
     "Stomping Ground",
-    "Stomping Ground",
     "Raffine's Tower",
     "Jeskai Revelation",
     "Raugrin Triome",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 29,
+      "seq": 224,
+      "player": "Aron Elvar",
+      "card": "Stomping Ground",
+      "first_seen": "2026-12-22T18:49:05Z"
+    },
+    {
+      "round": 28,
+      "seq": 223,
+      "player": "Aron Elvar",
+      "card": "Green Sun's Zenith",
+      "first_seen": "2026-12-22T18:49:05Z"
+    },
     {
       "round": 29,
       "seq": 222,
