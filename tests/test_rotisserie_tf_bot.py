@@ -155,10 +155,12 @@ def test_js_roto_values_are_the_layer_on_the_scores(tmp_path: Path):
 
 
 @needs_node
-def test_cubegpt_static_list_scores_match_draft_lab(tmp_path):
+def test_cubegpt_is_cubegpt_2_and_scores_as_in_draft_models(tmp_path):
     header, _ = _read_header(CUBEGPT)
-    assert header["version"] == "tf-list-direct-nerva50-s0-ema"
-    assert "roto" not in header
+    assert header["version"] == "tf-cubegpt2-cc-ema"
+    assert header["roto"]["source"] == "roto-layer-cubegpt2-cc/layer.json"
+    # Marvel's cards are printed under other names on Arena; the model still knows them
+    assert header["unknown"] == []
     scores = _run_node(
         tmp_path,
         """
@@ -167,4 +169,4 @@ def test_cubegpt_static_list_scores_match_draft_lab(tmp_path):
         """,
         CUBEGPT,
     )
-    assert scores == pytest.approx([7.60188, 7.06282], abs=0.00002)
+    assert scores == pytest.approx([7.40544, 6.47789], abs=0.00002)

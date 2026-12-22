@@ -11,9 +11,16 @@ Only standalone, order-invariant IIA checkpoints are supported (``use_base=False
 ``when_taken=False``, ``pack_attn=False``), so the same exported file serves
 both 555-card rotisserie drafts and 15-card booster practice drafts.
 
-For the CubeGPT sort, use --cubegpt --draft jol --beta 0.88 with
-../draft_models/runs/tf-list-direct-nerva50-s0/weights.pt. Static list attention
-is folded into the tokens once for the full cube. Rebuild if the cube changes.
+The status page's CubeGPT sort has a file of its own (``--cubegpt``). It is
+CubeGPT 2, read through its rotisserie layer; rebuild it if the cube changes:
+
+    ../draft_models/.venv/bin/python scripts/rotisserie/build_tf_bot_model.py \\
+        --cubegpt --draft jol --beta 0.88 \\
+        --weights ../draft_models/runs/tf-cubegpt2-cc/weights.pt \\
+        --layer ../draft_models/results/roto-layer-cubegpt2-cc/layer.json
+
+A checkpoint with a list block has its static list attention folded into the
+tokens once for the full cube.
 
 Custom cards reuse ``CUSTOM_TWIN`` from ``build_bot_model.py``. Cards present in
 Scryfall / ``indexToOracleMap.json`` with ``row_of_card == 0`` (below the
@@ -48,9 +55,12 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import struct
 import sys
+import unicodedata
 from pathlib import Path
+from urllib.parse import unquote
 
 import numpy as np
 
@@ -83,6 +93,20 @@ def _load_scryfall_oracles(path: Path) -> tuple[dict[str, str], dict[str, str]]:
             if " // " in name:
                 by_front.setdefault(name.split(" // ")[0], oid)
     return by_name, by_front
+
+
+def _page_of(name: str) -> str:
+    """The last part of a card's Scryfall address: its name in small letters and hyphens."""
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower().replace("'", "")).strip("-")
+
+
+def _oracle_by_address(address: str, by_page: dict[str, str]) -> str | None:
+    """The Oracle id behind a Scryfall address, which ends in the card's real name
+    whatever is printed on it: Marvel's cards go by other names on Arena."""
+    if "scryfall.com/card/" not in address:
+        return None
+    return by_page.get(_page_of(unquote(address.split("?")[0].rstrip("/").split("/")[-1])))
 
 
 def _as_np(tensor) -> np.ndarray:
@@ -275,6 +299,7 @@ def main(argv: list[str] | None = None) -> int:
 
     oracle_to_idx = {oid: int(i) for i, oid in json.loads(args.index_map.read_text(encoding="utf-8")).items()}
     by_name, by_front = _load_scryfall_oracles(args.scryfall)
+    by_page = {_page_of(name): oid for name, oid in by_name.items()}
     twin_spec = build_bot_model.CUSTOM_TWIN.get(draft.slug, {})
 
     card_indices: list[int | None] = []
@@ -286,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             full = (cards_meta.get(name) or {}).get("name") or name
             oid = by_name.get(full) or by_front.get(full) or by_name.get(name) or by_front.get(name)
+            oid = oid or _oracle_by_address((cards_meta.get(name) or {}).get("scryfall_uri") or "", by_page)
         card_indices.append(oracle_to_idx.get(oid) if oid else None)
 
     ckpt = torch.load(args.weights, map_location="cpu", weights_only=True)
