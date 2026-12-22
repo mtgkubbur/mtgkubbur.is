@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T07:15:53Z",
-  "source_digest": "sha256:a8d7e01cd7cc3f5a299bea767dd4ec87a11e8658f6de1743edc493137cf36465",
+  "generated_at": "2026-12-22T07:27:12Z",
+  "source_digest": "sha256:f50669e18b9de45be723cfcb052b177f23c67b4335ebfa9cb4cab022b2a6d27b",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 189,
+  "picks_made": 190,
   "current_round": 24,
-  "next_player": "Binni",
+  "next_player": "Aron Freyr",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1534,7 +1534,8 @@
       "Mystic Confluence",
       "Path to Exile",
       "Teferi, Hero of Dominaria",
-      "Marsh Flats"
+      "Marsh Flats",
+      "Narset, Parter of Veils"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1753,7 +1754,6 @@
     "Cryogen Relic",
     "Proft's Eidetic Memory",
     "Dream Halls",
-    "Narset, Parter of Veils",
     "Jace, the Mind Sculptor",
     "The Theorist, Jace Beleren",
     "Otawara, Soaring City",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 24,
+      "seq": 190,
+      "player": "Binni",
+      "card": "Narset, Parter of Veils",
+      "first_seen": "2026-12-22T07:27:12Z"
+    },
     {
       "round": 24,
       "seq": 189,
