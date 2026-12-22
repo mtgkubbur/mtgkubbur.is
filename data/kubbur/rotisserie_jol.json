@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T19:32:01Z",
-  "source_digest": "sha256:cf024873c1aafe2b704d030f70e05624618b4ca48a7dc46b53e56a540287bb98",
+  "generated_at": "2026-12-22T19:43:33Z",
+  "source_digest": "sha256:74c09adfdcf47cf033c964edf427740cbd5d5080448573a1fac37fe906f316c4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 230,
-  "current_round": 28,
-  "next_player": "Aron Gauti",
+  "picks_made": 236,
+  "current_round": 30,
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1676,7 +1676,9 @@
       "Elite Spellbinder",
       "Scrubland",
       "Overlord of the Balemurk",
-      "Salt Vampire"
+      "Salt Vampire",
+      "Skyclave Apparition",
+      "Smuggler's Copter"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1705,7 +1707,11 @@
       "Bitter Triumph",
       "Moonshadow",
       "The Theorist, Jace Beleren",
-      "Cut Down"
+      "Cut Down",
+      "Metamorphosis Fanatic",
+      "Piercing Glare",
+      "Animate Dead",
+      "Sheoldred's Edict"
     ]
   },
   "remaining": [
@@ -1721,7 +1727,6 @@
     "Flickerwisp",
     "Monastery Mentor",
     "Sage of the Skies",
-    "Skyclave Apparition",
     "Combat Calligrapher",
     "Serra Paragon",
     "Enlightened Tutor",
@@ -1795,17 +1800,14 @@
     "Voq, Torchbearer",
     "Yawgmoth, Thran Physician",
     "Harvester of Misery",
-    "Metamorphosis Fanatic",
     "Archon of Cruelty",
     "Griselbrand",
     "Slaughter Pact",
     "Booster Tutor",
     "Cling to Dust",
-    "Piercing Glare",
     "Demonic Revelation",
     "Infernal Grasp",
     "Shallow Grave",
-    "Sheoldred's Edict",
     "Breath of Belzenlok",
     "Bloodchief's Thirst",
     "Bone Shards",
@@ -1823,7 +1825,6 @@
     "Damnation",
     "Tendrils of Agony",
     "Wishclaw Talisman",
-    "Animate Dead",
     "Obsessive Pursuit",
     "Necromancy",
     "Recurring Nightmare",
@@ -2035,7 +2036,6 @@
     "Agatha's Soul Cauldron",
     "Pentad Prism",
     "Shrine of Burning Rage",
-    "Smuggler's Copter",
     "The Echoverse Fulcrum",
     "Umezawa's Jitte",
     "Basalt Monolith",
@@ -2056,6 +2056,48 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 31,
+      "seq": 236,
+      "player": "Aron Ívars",
+      "card": "Smuggler's Copter",
+      "first_seen": "2026-12-22T19:43:33Z"
+    },
+    {
+      "round": 30,
+      "seq": 235,
+      "player": "Aron Ívars",
+      "card": "Skyclave Apparition",
+      "first_seen": "2026-12-22T19:43:33Z"
+    },
+    {
+      "round": 31,
+      "seq": 234,
+      "player": "Aron Gauti",
+      "card": "Sheoldred's Edict",
+      "first_seen": "2026-12-22T19:43:33Z"
+    },
+    {
+      "round": 30,
+      "seq": 233,
+      "player": "Aron Gauti",
+      "card": "Animate Dead",
+      "first_seen": "2026-12-22T19:43:33Z"
+    },
+    {
+      "round": 29,
+      "seq": 232,
+      "player": "Aron Gauti",
+      "card": "Piercing Glare",
+      "first_seen": "2026-12-22T19:43:33Z"
+    },
+    {
+      "round": 28,
+      "seq": 231,
+      "player": "Aron Gauti",
+      "card": "Metamorphosis Fanatic",
+      "first_seen": "2026-12-22T19:43:33Z"
+    },
     {
       "round": 29,
       "seq": 230,
