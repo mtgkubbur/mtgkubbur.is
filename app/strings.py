@@ -9,6 +9,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "spila_desc": "Lítið tauganet sem kenndi sjálfu sér Magic með kubbnum",
         "spila_how": "Þú færð deck úr drafti og netið annað úr sama drafti. "
         "Þú þarft lykilorð til að setjast við borðið.",
+        "spila_decks": "Þú getur líka valið deck af alvöru mótum, til dæmis Pro Tour og heimsmeistaramótum, "
+        "bæði fyrir þig og netið.",
         "spila_fair": "Þegar netið hugsar fram í tímann veit það hvaða spil eru í deckinu þínu, "
         "en ekki hvað þú ert með á hendi.",
         "spila_wake": "Borðið sefur þegar enginn er að spila, svo fyrsta heimsóknin getur tekið smástund.",

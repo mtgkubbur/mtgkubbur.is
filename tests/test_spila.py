@@ -10,6 +10,7 @@ def test_the_page_is_unlisted_and_links_to_the_table():
     assert r.status_code == 200
     assert 'content="noindex, nofollow"' in r.text
     assert 'href="https://mtgkubbur-table.fly.dev/"' in r.text
+    assert "Pro Tour" in r.text
 
 
 def test_no_other_page_links_to_it():
