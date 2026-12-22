@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T19:20:12Z",
-  "source_digest": "sha256:5dd7073009b2d7e06742919b15de293a3d3309b98c900aee61ba8005e282d730",
+  "generated_at": "2026-12-22T19:32:01Z",
+  "source_digest": "sha256:cf024873c1aafe2b704d030f70e05624618b4ca48a7dc46b53e56a540287bb98",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 226,
+  "picks_made": 230,
   "current_round": 28,
-  "next_player": "Aron Ívars",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1612,7 +1612,9 @@
       "Currency Converter",
       "Aether Spellbomb",
       "Pinnacle Emissary",
-      "Abhorrent Oculus"
+      "Abhorrent Oculus",
+      "Upheaval",
+      "Time Spiral"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1672,7 +1674,9 @@
       "Blood Crypt",
       "Dauthi Voidwalker",
       "Elite Spellbinder",
-      "Scrubland"
+      "Scrubland",
+      "Overlord of the Balemurk",
+      "Salt Vampire"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1773,8 +1777,6 @@
     "Show and Tell",
     "Time Warp",
     "Echo of Eons",
-    "Time Spiral",
-    "Upheaval",
     "Sewer-veillance Cam",
     "Cryogen Relic",
     "Proft's Eidetic Memory",
@@ -1785,8 +1787,6 @@
     "Nethergoyf",
     "Caustic Bronco",
     "Dark Confidant",
-    "Overlord of the Balemurk",
-    "Salt Vampire",
     "Super Shredder",
     "Sedgemoor Witch",
     "Sephiroth, Fabled SOLDIER",
@@ -2058,17 +2058,45 @@
   "log": [
     {
       "round": 29,
-      "seq": 226,
+      "seq": 230,
+      "player": "Aron Ívars",
+      "card": "Salt Vampire",
+      "first_seen": "2026-12-22T19:32:01Z"
+    },
+    {
+      "round": 28,
+      "seq": 229,
+      "player": "Aron Ívars",
+      "card": "Overlord of the Balemurk",
+      "first_seen": "2026-12-22T19:32:01Z"
+    },
+    {
+      "round": 29,
+      "seq": 228,
       "player": "Atli",
       "card": "Watery Grave",
       "first_seen": "2026-12-22T19:20:12Z"
     },
     {
       "round": 28,
-      "seq": 225,
+      "seq": 227,
       "player": "Atli",
       "card": "Dark Ritual",
       "first_seen": "2026-12-22T19:20:12Z"
+    },
+    {
+      "round": 29,
+      "seq": 226,
+      "player": "Örvar",
+      "card": "Time Spiral",
+      "first_seen": "2026-12-22T19:32:01Z"
+    },
+    {
+      "round": 28,
+      "seq": 225,
+      "player": "Örvar",
+      "card": "Upheaval",
+      "first_seen": "2026-12-22T19:32:01Z"
     },
     {
       "round": 29,
