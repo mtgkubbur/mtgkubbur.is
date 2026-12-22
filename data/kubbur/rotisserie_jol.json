@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T14:04:32Z",
-  "source_digest": "sha256:f9281ad5a0003fd9e33c9a088f2d3ff9643a782d3b8d0469989a32d417052238",
+  "generated_at": "2026-12-22T14:15:45Z",
+  "source_digest": "sha256:64fb83f03ffb725ab5189bdc322a08609f4332cbe649f89d6cdf849d56dcf0b6",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 196,
+  "picks_made": 197,
   "current_round": 25,
-  "next_player": "Örvar",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1593,7 +1593,8 @@
       "Urza, Lord High Artificer",
       "Woodfall Primus",
       "Tezzeret, Cruel Captain",
-      "Currency Converter"
+      "Currency Converter",
+      "Aether Spellbomb"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1752,7 +1753,6 @@
     "Echo of Eons",
     "Time Spiral",
     "Upheaval",
-    "Aether Spellbomb",
     "Sewer-veillance Cam",
     "Cryogen Relic",
     "Proft's Eidetic Memory",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 25,
+      "seq": 197,
+      "player": "Örvar",
+      "card": "Aether Spellbomb",
+      "first_seen": "2026-12-22T14:15:45Z"
+    },
     {
       "round": 25,
       "seq": 196,
