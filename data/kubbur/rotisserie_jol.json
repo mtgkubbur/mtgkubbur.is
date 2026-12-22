@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T17:31:38Z",
-  "source_digest": "sha256:906ff6a887e139a48d4d6662bf66354fba7f47bb63b5dc720fdd34491cb45d71",
+  "generated_at": "2026-12-22T17:52:11Z",
+  "source_digest": "sha256:2eea71830e13ccd79c97484d56ca8618726f449875d9b066180762b0408c71df",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 210,
+  "picks_made": 212,
   "current_round": 26,
-  "next_player": "Binni",
+  "next_player": "Aron Freyr",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1540,7 +1540,9 @@
       "Teferi, Hero of Dominaria",
       "Marsh Flats",
       "Narset, Parter of Veils",
-      "Ephemerate"
+      "Ephemerate",
+      "Clarion Conqueror",
+      "No More Lies"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1698,7 +1700,6 @@
     "Jacked Rabbit",
     "Lion Sash",
     "Selfless Spirit",
-    "Clarion Conqueror",
     "Enduring Innocence",
     "Flickerwisp",
     "Loran of the Third Path",
@@ -1919,7 +1920,6 @@
     "Gaea's Cradle",
     "Shifting Woodland",
     "Makdee and Itla, Skysnarers",
-    "No More Lies",
     "Supreme Verdict",
     "Talisman of Progress",
     "Celestial Colonnade",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 27,
+      "seq": 212,
+      "player": "Binni",
+      "card": "No More Lies",
+      "first_seen": "2026-12-22T17:52:11Z"
+    },
+    {
+      "round": 26,
+      "seq": 211,
+      "player": "Binni",
+      "card": "Clarion Conqueror",
+      "first_seen": "2026-12-22T17:52:11Z"
+    },
     {
       "round": 27,
       "seq": 210,
