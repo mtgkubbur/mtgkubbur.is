@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T18:49:05Z",
-  "source_digest": "sha256:4c02c916231c9e74d5a321fcfe16ceab333a0d0376f9b4450d845aa07c7968f7",
+  "generated_at": "2026-12-22T19:20:12Z",
+  "source_digest": "sha256:5dd7073009b2d7e06742919b15de293a3d3309b98c900aee61ba8005e282d730",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 224,
+  "picks_made": 226,
   "current_round": 28,
-  "next_player": "Örvar",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1641,7 +1641,9 @@
       "City of Traitors",
       "Vampiric Tutor",
       "Portal to Phyrexia",
-      "Goblin Welder"
+      "Goblin Welder",
+      "Dark Ritual",
+      "Watery Grave"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1800,7 +1802,6 @@
     "Booster Tutor",
     "Cling to Dust",
     "Piercing Glare",
-    "Dark Ritual",
     "Demonic Revelation",
     "Infernal Grasp",
     "Shallow Grave",
@@ -1958,7 +1959,6 @@
     "Talisman of Dominance",
     "Kaito, Bane of Nightmares",
     "Undercity Sewers",
-    "Watery Grave",
     "Third Path Iconoclast",
     "Vivi Ornitier",
     "Fire // Ice",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 29,
+      "seq": 226,
+      "player": "Atli",
+      "card": "Watery Grave",
+      "first_seen": "2026-12-22T19:20:12Z"
+    },
+    {
+      "round": 28,
+      "seq": 225,
+      "player": "Atli",
+      "card": "Dark Ritual",
+      "first_seen": "2026-12-22T19:20:12Z"
+    },
     {
       "round": 29,
       "seq": 224,
