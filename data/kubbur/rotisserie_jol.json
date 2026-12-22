@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-22T14:15:45Z",
-  "source_digest": "sha256:64fb83f03ffb725ab5189bdc322a08609f4332cbe649f89d6cdf849d56dcf0b6",
+  "generated_at": "2026-12-22T14:27:12Z",
+  "source_digest": "sha256:0235f917498018cacadeccbfc94a341189008b2146d17416199da9f5bbf5b0c3",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 197,
-  "current_round": 25,
+  "picks_made": 203,
+  "current_round": 26,
   "next_player": "Atli",
   "players": [
     "Anna",
@@ -1620,7 +1620,8 @@
       "Entomb",
       "Excavate",
       "Badlands",
-      "City of Traitors"
+      "City of Traitors",
+      "Vampiric Tutor"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1646,7 +1647,10 @@
       "Snuff Out",
       "The Naked Time",
       "Verdant Catacombs",
-      "Blood Crypt"
+      "Blood Crypt",
+      "Dauthi Voidwalker",
+      "Elite Spellbinder",
+      "Scrubland"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1672,7 +1676,9 @@
       "Fatal Push",
       "Anthropological Mission",
       "Consider",
-      "Bitter Triumph"
+      "Bitter Triumph",
+      "Moonshadow",
+      "The Theorist, Jace Beleren"
     ]
   },
   "remaining": [
@@ -1686,7 +1692,6 @@
     "Lion Sash",
     "Selfless Spirit",
     "Clarion Conqueror",
-    "Elite Spellbinder",
     "Enduring Innocence",
     "Flickerwisp",
     "Loran of the Third Path",
@@ -1758,15 +1763,12 @@
     "Proft's Eidetic Memory",
     "Dream Halls",
     "Jace, the Mind Sculptor",
-    "The Theorist, Jace Beleren",
     "Otawara, Soaring City",
     "Shelldock Isle",
     "Gravecrawler",
-    "Moonshadow",
     "Nethergoyf",
     "Caustic Bronco",
     "Dark Confidant",
-    "Dauthi Voidwalker",
     "Overlord of the Balemurk",
     "Salt Vampire",
     "Super Shredder",
@@ -1787,7 +1789,6 @@
     "Cut Down",
     "Dark Ritual",
     "Demonic Revelation",
-    "Vampiric Tutor",
     "Infernal Grasp",
     "Shallow Grave",
     "Sheoldred's Edict",
@@ -1927,7 +1928,6 @@
     "Vindicate",
     "Godless Shrine",
     "Godless Shrine",
-    "Scrubland",
     "Shadowy Backstreet",
     "Silent Clearing",
     "Figure of Destiny",
@@ -2056,6 +2056,48 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 27,
+      "seq": 203,
+      "player": "Aron Ívars",
+      "card": "Scrubland",
+      "first_seen": "2026-12-22T14:27:12Z"
+    },
+    {
+      "round": 26,
+      "seq": 202,
+      "player": "Aron Ívars",
+      "card": "Elite Spellbinder",
+      "first_seen": "2026-12-22T14:27:12Z"
+    },
+    {
+      "round": 26,
+      "seq": 201,
+      "player": "Aron Gauti",
+      "card": "The Theorist, Jace Beleren",
+      "first_seen": "2026-12-22T14:27:12Z"
+    },
+    {
+      "round": 25,
+      "seq": 200,
+      "player": "Aron Gauti",
+      "card": "Moonshadow",
+      "first_seen": "2026-12-22T14:27:12Z"
+    },
+    {
+      "round": 25,
+      "seq": 199,
+      "player": "Aron Ívars",
+      "card": "Dauthi Voidwalker",
+      "first_seen": "2026-12-22T14:27:12Z"
+    },
+    {
+      "round": 25,
+      "seq": 198,
+      "player": "Atli",
+      "card": "Vampiric Tutor",
+      "first_seen": "2026-12-22T14:27:12Z"
+    },
     {
       "round": 25,
       "seq": 197,
