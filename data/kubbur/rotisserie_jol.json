@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T18:03:22Z",
-  "source_digest": "sha256:c0d0765017e00936de42085bc31babb8ec256bafc255a40eed1be50e89e8acaa",
+  "generated_at": "2026-12-22T18:15:07Z",
+  "source_digest": "sha256:4de29538af9b47d5f824ced36b414efd708a0261320efb2b6a132ff604022905",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 214,
-  "current_round": 26,
-  "next_player": "Anna",
+  "picks_made": 220,
+  "current_round": 28,
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1486,7 +1486,11 @@
       "Luminarch Aspirant",
       "Treasure Whelp",
       "Inti, Seneschal of the Sun",
-      "Prismatic Ending"
+      "Prismatic Ending",
+      "Headliner Scarlett",
+      "Fiery Confluence",
+      "Loran of the Third Path",
+      "Enduring Innocence"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1515,7 +1519,9 @@
       "Oust",
       "Delighted Halfling",
       "Bristly Bill, Spine Sower",
-      "Shelldock Isle"
+      "Shelldock Isle",
+      "Emeritus of Abundance",
+      "Kaldra Compleat"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1702,9 +1708,7 @@
     "Jacked Rabbit",
     "Lion Sash",
     "Selfless Spirit",
-    "Enduring Innocence",
     "Flickerwisp",
-    "Loran of the Third Path",
     "Monastery Mentor",
     "Sage of the Skies",
     "Skyclave Apparition",
@@ -1846,7 +1850,6 @@
     "Detective's Phoenix",
     "Irencrag Pyromancer",
     "Seasoned Pyromancer",
-    "Headliner Scarlett",
     "Glorybringer",
     "Sabin, Master Monk",
     "Oliphaunt",
@@ -1864,7 +1867,6 @@
     "Flame Slash",
     "Trash for Treasure",
     "Wheel of Fortune",
-    "Fiery Confluence",
     "Pyrite Spellbomb",
     "Embercleave",
     "Cool but Rude",
@@ -1884,7 +1886,6 @@
     "Satyr Wayfinder",
     "Springheart Nantuko",
     "Tarmogoyf",
-    "Emeritus of Abundance",
     "Eternal Witness",
     "Formidable Speaker",
     "Pia, Aether Ascetic",
@@ -2046,7 +2047,6 @@
     "Memory Jar",
     "Paradox Engine",
     "Coveted Jewel",
-    "Kaldra Compleat",
     "The Endstone",
     "Karn, Scion of Urza",
     "Bazaar of Baghdad",
@@ -2056,6 +2056,48 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 29,
+      "seq": 220,
+      "player": "Aron Freyr",
+      "card": "Kaldra Compleat",
+      "first_seen": "2026-12-22T18:15:07Z"
+    },
+    {
+      "round": 28,
+      "seq": 219,
+      "player": "Aron Freyr",
+      "card": "Emeritus of Abundance",
+      "first_seen": "2026-12-22T18:15:07Z"
+    },
+    {
+      "round": 29,
+      "seq": 218,
+      "player": "Anna",
+      "card": "Enduring Innocence",
+      "first_seen": "2026-12-22T18:15:07Z"
+    },
+    {
+      "round": 28,
+      "seq": 217,
+      "player": "Anna",
+      "card": "Loran of the Third Path",
+      "first_seen": "2026-12-22T18:15:07Z"
+    },
+    {
+      "round": 27,
+      "seq": 216,
+      "player": "Anna",
+      "card": "Fiery Confluence",
+      "first_seen": "2026-12-22T18:15:07Z"
+    },
+    {
+      "round": 26,
+      "seq": 215,
+      "player": "Anna",
+      "card": "Headliner Scarlett",
+      "first_seen": "2026-12-22T18:15:07Z"
+    },
     {
       "round": 27,
       "seq": 214,
