@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T07:27:12Z",
-  "source_digest": "sha256:f50669e18b9de45be723cfcb052b177f23c67b4335ebfa9cb4cab022b2a6d27b",
+  "generated_at": "2026-12-22T08:06:33Z",
+  "source_digest": "sha256:0a66d2cbe1b7a442b4db635bc655b1b9c0745a9b5fbae68cc5d1663585faa7f4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 190,
+  "picks_made": 191,
   "current_round": 24,
-  "next_player": "Aron Freyr",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1509,7 +1509,8 @@
       "Miscalculation",
       "Candelabra of Tawnos",
       "Erode",
-      "Windswept Heath"
+      "Windswept Heath",
+      "Oust"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1696,7 +1697,6 @@
     "Continue?",
     "Prophesied End",
     "Unexpectedly Absent",
-    "Oust",
     "Prismatic Ending",
     "Balance",
     "Exorcise",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 24,
+      "seq": 191,
+      "player": "Aron Freyr",
+      "card": "Oust",
+      "first_seen": "2026-12-22T08:06:33Z"
+    },
     {
       "round": 24,
       "seq": 190,
