@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T14:27:12Z",
-  "source_digest": "sha256:0235f917498018cacadeccbfc94a341189008b2146d17416199da9f5bbf5b0c3",
+  "generated_at": "2026-12-22T14:38:45Z",
+  "source_digest": "sha256:c97264d0af1ac06476f0c64af39070edd41a7fc3380396d773e1826e0445c33a",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 203,
+  "picks_made": 204,
   "current_round": 26,
   "next_player": "Atli",
   "players": [
@@ -1678,7 +1678,8 @@
       "Consider",
       "Bitter Triumph",
       "Moonshadow",
-      "The Theorist, Jace Beleren"
+      "The Theorist, Jace Beleren",
+      "Cut Down"
     ]
   },
   "remaining": [
@@ -1786,7 +1787,6 @@
     "Booster Tutor",
     "Cling to Dust",
     "Piercing Glare",
-    "Cut Down",
     "Dark Ritual",
     "Demonic Revelation",
     "Infernal Grasp",
@@ -2058,17 +2058,24 @@
   "log": [
     {
       "round": 27,
-      "seq": 203,
+      "seq": 204,
       "player": "Aron Ívars",
       "card": "Scrubland",
       "first_seen": "2026-12-22T14:27:12Z"
     },
     {
       "round": 26,
-      "seq": 202,
+      "seq": 203,
       "player": "Aron Ívars",
       "card": "Elite Spellbinder",
       "first_seen": "2026-12-22T14:27:12Z"
+    },
+    {
+      "round": 27,
+      "seq": 202,
+      "player": "Aron Gauti",
+      "card": "Cut Down",
+      "first_seen": "2026-12-22T14:38:45Z"
     },
     {
       "round": 26,
