@@ -4,6 +4,15 @@ import json
 
 STRINGS: dict[str, dict[str, str]] = {
     "is": {
+        # ---- /spila (unlisted) ----
+        "spila_title": "Spilaðu við tauganetið",
+        "spila_desc": "Lítið tauganet sem kenndi sjálfu sér Magic með kubbnum",
+        "spila_how": "Þú færð deck úr drafti og netið annað úr sama drafti. "
+        "Þú þarft lykilorð til að setjast við borðið.",
+        "spila_fair": "Þegar netið hugsar fram í tímann veit það hvaða spil eru í deckinu þínu, "
+        "en ekki hvað þú ert með á hendi.",
+        "spila_wake": "Borðið sefur þegar enginn er að spila, svo fyrsta heimsóknin getur tekið smástund.",
+        "spila_go": "Setjast við borðið",
         # ---- site chrome ----
         "brand": "MtG Kubbur",
         "tagline": "Magic: The Gathering Cube Drafts á Íslandi",
