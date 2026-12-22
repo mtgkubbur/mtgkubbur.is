@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T23:28:28Z",
-  "source_digest": "sha256:67904ef194821aa877c35d3cdfa681a210354f81f9a03a6ca16e078a61c3aa26",
+  "generated_at": "2026-12-22T00:17:35Z",
+  "source_digest": "sha256:79be3f618da96c1957bd9d964e7d9a2955c5337862c6e980965b776bbaf04a17",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 187,
+  "picks_made": 188,
   "current_round": 24,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1584,7 +1584,8 @@
       "Retrofitter Foundry",
       "Urza, Lord High Artificer",
       "Woodfall Primus",
-      "Tezzeret, Cruel Captain"
+      "Tezzeret, Cruel Captain",
+      "Currency Converter"
     ],
     "Atli": [
       "Mana Crypt",
@@ -2023,7 +2024,6 @@
     "Blightsteel Colossus",
     "Zuran Orb",
     "Chromatic Star",
-    "Currency Converter",
     "Ghost Vacuum",
     "Manifold Key",
     "Shadowspear",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 24,
+      "seq": 188,
+      "player": "Örvar",
+      "card": "Currency Converter",
+      "first_seen": "2026-12-22T00:17:35Z"
+    },
     {
       "round": 24,
       "seq": 187,
