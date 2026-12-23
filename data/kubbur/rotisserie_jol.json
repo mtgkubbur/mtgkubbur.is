@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T19:03:38Z",
-  "source_digest": "sha256:85f2c1d6bdf9fce9ce00acf419de0ccf94b96001087d4fd52f7b45f5cc213813",
+  "generated_at": "2026-12-23T19:15:21Z",
+  "source_digest": "sha256:39e553fe0d5d4539e1316b3b793843f1bb257abdc4be312eb5735804e2a692b1",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 300,
+  "picks_made": 302,
   "current_round": 38,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1693,7 +1693,9 @@
       "Wheel of Fortune",
       "Starting Town",
       "Frantic Search",
-      "Brain Freeze"
+      "Brain Freeze",
+      "Vivi Ornitier",
+      "Opt"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1817,7 +1819,6 @@
     "Daze",
     "High Tide",
     "Occult Epiphany",
-    "Opt",
     "Paradoxical Outcome",
     "Treasure Cruise",
     "Flow State",
@@ -1973,7 +1974,6 @@
     "Fallen Shinobi",
     "Theorix Charm",
     "Talisman of Dominance",
-    "Vivi Ornitier",
     "Fire // Ice",
     "Traumatic Critique",
     "Invert Polarity",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 39,
+      "seq": 302,
+      "player": "Atli",
+      "card": "Opt",
+      "first_seen": "2026-12-23T19:15:21Z"
+    },
+    {
+      "round": 38,
+      "seq": 301,
+      "player": "Atli",
+      "card": "Vivi Ornitier",
+      "first_seen": "2026-12-23T19:15:21Z"
+    },
     {
       "round": 39,
       "seq": 300,
