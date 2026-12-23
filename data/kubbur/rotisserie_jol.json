@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T14:19:34Z",
-  "source_digest": "sha256:dcef2fc6d6a0b0c17a38e7e01372f14f4734c0acdad4ae2668c3daeb9cdb3ca0",
+  "generated_at": "2026-12-23T14:41:11Z",
+  "source_digest": "sha256:ce7256f2607107ab7a59d4540b86ecb2931fc51c02aefbe1c32d5d3df02f58e2",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 270,
-  "current_round": 34,
-  "next_player": "Örvar",
+  "picks_made": 282,
+  "current_round": 36,
+  "next_player": "Aron Freyr",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1494,7 +1494,11 @@
       "Pyrite Spellbomb",
       "Jacked Rabbit",
       "Selfless Spirit",
-      "Elspeth, Storm Slayer"
+      "Elspeth, Storm Slayer",
+      "Mana Tithe",
+      "Abandoned Air Temple",
+      "Otharri, Suns' Glory",
+      "Balance"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1529,7 +1533,9 @@
       "Otawara, Soaring City",
       "Ouroboroid",
       "Llanowar Elves",
-      "Show and Tell"
+      "Show and Tell",
+      "Uro, Titan of Nature's Wrath",
+      "Savannah"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1564,7 +1570,9 @@
       "Hallowed Fountain",
       "The Wandering Emperor",
       "Faerie Mastermind",
-      "Jace, the Mind Sculptor"
+      "Jace, the Mind Sculptor",
+      "Vendilion Clique",
+      "Stern Scolding"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1599,7 +1607,9 @@
       "Pyrokinesis",
       "Formidable Speaker",
       "Orcish Lumberjack",
-      "Natural Order"
+      "Natural Order",
+      "Haywire Mite",
+      "Flame Slash"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1634,7 +1644,9 @@
       "Ghost Vacuum",
       "Echo of Eons",
       "Pentad Prism",
-      "Cryptic Command"
+      "Cryptic Command",
+      "The Echoverse Fulcrum",
+      "Multiversal Passage"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1762,12 +1774,10 @@
     "Serra Paragon",
     "Enlightened Tutor",
     "Loyal Tutor",
-    "Mana Tithe",
     "March of Otherworldly Light",
     "Continue?",
     "Prophesied End",
     "Unexpectedly Absent",
-    "Balance",
     "Exorcise",
     "Council's Judgment",
     "Wrath of God",
@@ -1776,7 +1786,6 @@
     "Staff of the Storyteller",
     "Aang's Iceberg",
     "Leyline Binding",
-    "Abandoned Air Temple",
     "Wonder",
     "Emry, Lurker of the Loch",
     "Geist of Saint Thalia",
@@ -1788,7 +1797,6 @@
     "Forensic Gadgeteer",
     "Thieving Skydiver",
     "Tishana's Tidebinder",
-    "Vendilion Clique",
     "Displacer Kitten",
     "Enduring Curiosity",
     "Phyrexian Metamorph",
@@ -1798,7 +1806,6 @@
     "High Tide",
     "Occult Epiphany",
     "Opt",
-    "Stern Scolding",
     "Thought Scour",
     "Brain Freeze",
     "Frantic Search",
@@ -1885,7 +1892,6 @@
     "Sear",
     "Through the Breach",
     "Faithless Looting",
-    "Flame Slash",
     "Trash for Treasure",
     "Embercleave",
     "Cool but Rude",
@@ -1894,7 +1900,6 @@
     "Ajani Unrelenting",
     "Arena of Glory",
     "Basking Rootwalla",
-    "Haywire Mite",
     "Hexdrinker",
     "Carnivorous Cultivator",
     "Fanatic of Rhonas",
@@ -1948,7 +1953,6 @@
     "Shadowy Backstreet",
     "Silent Clearing",
     "Figure of Destiny",
-    "Otharri, Suns' Glory",
     "Talisman of Conviction",
     "Warleader's Call",
     "Elegant Parlor",
@@ -1959,7 +1963,6 @@
     "Knight of Autumn",
     "Okoye, Mighty and Adored",
     "Lush Portico",
-    "Savannah",
     "Temple Garden",
     "Temple Garden",
     "Master of Death",
@@ -1976,7 +1979,6 @@
     "Talisman of Creativity",
     "Dack Fayden",
     "Thundering Falls",
-    "Uro, Titan of Nature's Wrath",
     "Talisman of Curiosity",
     "Tamiyo, Collector of Tales",
     "Hedge Maze",
@@ -2037,7 +2039,6 @@
     "Springleaf Drum",
     "Agatha's Soul Cauldron",
     "Shrine of Burning Rage",
-    "The Echoverse Fulcrum",
     "Umezawa's Jitte",
     "Basalt Monolith",
     "Coalition Relic",
@@ -2052,10 +2053,93 @@
     "Karn, Scion of Urza",
     "Bazaar of Baghdad",
     "Fabled Passage",
-    "Mishra's Workshop",
-    "Multiversal Passage"
+    "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 37,
+      "seq": 282,
+      "player": "Anna",
+      "card": "Balance",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 36,
+      "seq": 281,
+      "player": "Anna",
+      "card": "Otharri, Suns' Glory",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 35,
+      "seq": 280,
+      "player": "Anna",
+      "card": "Abandoned Air Temple",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 34,
+      "seq": 279,
+      "player": "Anna",
+      "card": "Mana Tithe",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 35,
+      "seq": 278,
+      "player": "Aron Freyr",
+      "card": "Savannah",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 34,
+      "seq": 277,
+      "player": "Aron Freyr",
+      "card": "Uro, Titan of Nature's Wrath",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 35,
+      "seq": 276,
+      "player": "Binni",
+      "card": "Stern Scolding",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 34,
+      "seq": 275,
+      "player": "Binni",
+      "card": "Vendilion Clique",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 35,
+      "seq": 274,
+      "player": "Aron Elvar",
+      "card": "Flame Slash",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 34,
+      "seq": 273,
+      "player": "Aron Elvar",
+      "card": "Haywire Mite",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 35,
+      "seq": 272,
+      "player": "Örvar",
+      "card": "Multiversal Passage",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
+    {
+      "round": 34,
+      "seq": 271,
+      "player": "Örvar",
+      "card": "The Echoverse Fulcrum",
+      "first_seen": "2026-12-23T14:41:11Z"
+    },
     {
       "round": 35,
       "seq": 270,
