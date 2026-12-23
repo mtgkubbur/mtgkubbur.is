@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-22T20:30:49Z",
-  "source_digest": "sha256:82452d6ccc811ac168c37b6c57bd1a004c13b831341baab7806f908a26acc0b2",
+  "generated_at": "2026-12-23T09:10:20Z",
+  "source_digest": "sha256:b2d51a76be4b43d797acc1301fe04ab5e1465f8f40e63d75c2ae7f9f3effa983",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 242,
-  "current_round": 30,
-  "next_player": "Binni",
+  "picks_made": 258,
+  "current_round": 32,
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1490,7 +1490,11 @@
       "Headliner Scarlett",
       "Fiery Confluence",
       "Loran of the Third Path",
-      "Enduring Innocence"
+      "Enduring Innocence",
+      "Pyrite Spellbomb",
+      "Jacked Rabbit",
+      "Selfless Spirit",
+      "Elspeth, Storm Slayer"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1521,7 +1525,11 @@
       "Bristly Bill, Spine Sower",
       "Shelldock Isle",
       "Emeritus of Abundance",
-      "Kaldra Compleat"
+      "Kaldra Compleat",
+      "Otawara, Soaring City",
+      "Ouroboroid",
+      "Llanowar Elves",
+      "Show and Tell"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1552,7 +1560,11 @@
       "Clarion Conqueror",
       "No More Lies",
       "Brazen Borrower",
-      "Smirking Spelljacker"
+      "Smirking Spelljacker",
+      "Hallowed Fountain",
+      "The Wandering Emperor",
+      "Faerie Mastermind",
+      "Jace, the Mind Sculptor"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1585,7 +1597,9 @@
       "Green Sun's Zenith",
       "Stomping Ground",
       "Pyrokinesis",
-      "Formidable Speaker"
+      "Formidable Speaker",
+      "Orcish Lumberjack",
+      "Natural Order"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1618,7 +1632,9 @@
       "Upheaval",
       "Time Spiral",
       "Ghost Vacuum",
-      "Echo of Eons"
+      "Echo of Eons",
+      "Pentad Prism",
+      "Cryptic Command"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1727,9 +1743,7 @@
     "Thraben Inspector",
     "Cathar Commando",
     "Glimmer Lens",
-    "Jacked Rabbit",
     "Lion Sash",
-    "Selfless Spirit",
     "Flickerwisp",
     "Monastery Mentor",
     "Sage of the Skies",
@@ -1751,12 +1765,9 @@
     "Staff of the Storyteller",
     "Aang's Iceberg",
     "Leyline Binding",
-    "The Wandering Emperor",
-    "Elspeth, Storm Slayer",
     "Abandoned Air Temple",
     "Wonder",
     "Emry, Lurker of the Loch",
-    "Faerie Mastermind",
     "Geist of Saint Thalia",
     "Jace, Vryn's Prodigy",
     "Malcolm, Alluring Scoundrel",
@@ -1781,17 +1792,13 @@
     "Thought Scour",
     "Brain Freeze",
     "Frantic Search",
-    "Cryptic Command",
     "Paradoxical Outcome",
     "Treasure Cruise",
     "Flow State",
-    "Show and Tell",
     "Time Warp",
     "Cryogen Relic",
     "Proft's Eidetic Memory",
     "Dream Halls",
-    "Jace, the Mind Sculptor",
-    "Otawara, Soaring City",
     "Gravecrawler",
     "Nethergoyf",
     "Caustic Bronco",
@@ -1874,7 +1881,6 @@
     "Flame Slash",
     "Trash for Treasure",
     "Wheel of Fortune",
-    "Pyrite Spellbomb",
     "Embercleave",
     "Cool but Rude",
     "Chandra, Torch of Defiance",
@@ -1884,7 +1890,6 @@
     "Basking Rootwalla",
     "Haywire Mite",
     "Hexdrinker",
-    "Llanowar Elves",
     "Carnivorous Cultivator",
     "Fanatic of Rhonas",
     "Keen-Eyed Curator",
@@ -1904,7 +1909,6 @@
     "Caldaia Guardian",
     "Esika's Chariot",
     "Mightform Harmonizer",
-    "Ouroboroid",
     "Railway Brawler",
     "Old One Eye",
     "Vaultborn Tyrant",
@@ -1915,7 +1919,6 @@
     "Smuggler's Surprise",
     "Worldly Tutor",
     "Regrowth",
-    "Natural Order",
     "Scapeshift",
     "Plow Under",
     "Fastbond",
@@ -1929,7 +1932,6 @@
     "Supreme Verdict",
     "Talisman of Progress",
     "Celestial Colonnade",
-    "Hallowed Fountain",
     "Meticulous Archive",
     "Tidehollow Sculler",
     "Lurrus of the Dream-Den",
@@ -1996,7 +1998,6 @@
     "Overgrown Tomb",
     "Overgrown Tomb",
     "Underground Mortuary",
-    "Orcish Lumberjack",
     "Burning-Tree Emissary",
     "Mawloc",
     "Vibrance",
@@ -2034,7 +2035,6 @@
     "Soul-Guide Lantern",
     "Springleaf Drum",
     "Agatha's Soul Cauldron",
-    "Pentad Prism",
     "Shrine of Burning Rage",
     "The Echoverse Fulcrum",
     "Umezawa's Jitte",
@@ -2056,6 +2056,118 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 33,
+      "seq": 258,
+      "player": "Örvar",
+      "card": "Cryptic Command",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 32,
+      "seq": 257,
+      "player": "Örvar",
+      "card": "Pentad Prism",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 33,
+      "seq": 256,
+      "player": "Aron Elvar",
+      "card": "Natural Order",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 32,
+      "seq": 255,
+      "player": "Aron Elvar",
+      "card": "Orcish Lumberjack",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 33,
+      "seq": 254,
+      "player": "Binni",
+      "card": "Jace, the Mind Sculptor",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 32,
+      "seq": 253,
+      "player": "Binni",
+      "card": "Faerie Mastermind",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 33,
+      "seq": 252,
+      "player": "Aron Freyr",
+      "card": "Show and Tell",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 32,
+      "seq": 251,
+      "player": "Aron Freyr",
+      "card": "Llanowar Elves",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 33,
+      "seq": 250,
+      "player": "Anna",
+      "card": "Elspeth, Storm Slayer",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 32,
+      "seq": 249,
+      "player": "Anna",
+      "card": "Selfless Spirit",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 31,
+      "seq": 248,
+      "player": "Anna",
+      "card": "Jacked Rabbit",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 30,
+      "seq": 247,
+      "player": "Anna",
+      "card": "Pyrite Spellbomb",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 31,
+      "seq": 246,
+      "player": "Aron Freyr",
+      "card": "Ouroboroid",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 30,
+      "seq": 245,
+      "player": "Aron Freyr",
+      "card": "Otawara, Soaring City",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 31,
+      "seq": 244,
+      "player": "Binni",
+      "card": "The Wandering Emperor",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
+    {
+      "round": 30,
+      "seq": 243,
+      "player": "Binni",
+      "card": "Hallowed Fountain",
+      "first_seen": "2026-12-23T09:10:20Z"
+    },
     {
       "round": 31,
       "seq": 242,
