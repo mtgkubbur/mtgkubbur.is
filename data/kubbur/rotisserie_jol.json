@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T16:49:57Z",
-  "source_digest": "sha256:88e17fd966d981cccf3e85deb9cac2ab0195b39ef002caf1859a94fd7f664628",
+  "generated_at": "2026-12-23T18:08:55Z",
+  "source_digest": "sha256:3c349c59cac937c0956e86c88e2b717df51acb8b4f28c193aca778e289ccef5e",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 290,
+  "picks_made": 292,
   "current_round": 36,
-  "next_player": "Atli",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1691,7 +1691,9 @@
       "Abrade",
       "Soul-Guide Lantern",
       "Wheel of Fortune",
-      "Starting Town"
+      "Starting Town",
+      "Frantic Search",
+      "Brain Freeze"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1812,8 +1814,6 @@
     "Occult Epiphany",
     "Opt",
     "Thought Scour",
-    "Brain Freeze",
-    "Frantic Search",
     "Paradoxical Outcome",
     "Treasure Cruise",
     "Flow State",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 37,
+      "seq": 292,
+      "player": "Atli",
+      "card": "Brain Freeze",
+      "first_seen": "2026-12-23T18:08:55Z"
+    },
+    {
+      "round": 36,
+      "seq": 291,
+      "player": "Atli",
+      "card": "Frantic Search",
+      "first_seen": "2026-12-23T18:08:55Z"
+    },
     {
       "round": 37,
       "seq": 290,
