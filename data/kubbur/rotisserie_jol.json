@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T14:41:11Z",
-  "source_digest": "sha256:ce7256f2607107ab7a59d4540b86ecb2931fc51c02aefbe1c32d5d3df02f58e2",
+  "generated_at": "2026-12-23T14:53:08Z",
+  "source_digest": "sha256:7a84e0087b8229b93f43b1a5a57236f126292451b4dea6f36ad852f025be42aa",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 282,
+  "picks_made": 288,
   "current_round": 36,
-  "next_player": "Aron Freyr",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1535,7 +1535,9 @@
       "Llanowar Elves",
       "Show and Tell",
       "Uro, Titan of Nature's Wrath",
-      "Savannah"
+      "Savannah",
+      "Tamiyo, Collector of Tales",
+      "Enlightened Tutor"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1572,7 +1574,9 @@
       "Faerie Mastermind",
       "Jace, the Mind Sculptor",
       "Vendilion Clique",
-      "Stern Scolding"
+      "Stern Scolding",
+      "Tishana's Tidebinder",
+      "Sphinx of False Conclusions"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1609,7 +1613,9 @@
       "Orcish Lumberjack",
       "Natural Order",
       "Haywire Mite",
-      "Flame Slash"
+      "Flame Slash",
+      "Crop Rotation",
+      "Baloth Prime"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1772,7 +1778,6 @@
     "Sage of the Skies",
     "Combat Calligrapher",
     "Serra Paragon",
-    "Enlightened Tutor",
     "Loyal Tutor",
     "March of Otherworldly Light",
     "Continue?",
@@ -1796,11 +1801,9 @@
     "Thassa's Oracle",
     "Forensic Gadgeteer",
     "Thieving Skydiver",
-    "Tishana's Tidebinder",
     "Displacer Kitten",
     "Enduring Curiosity",
     "Phyrexian Metamorph",
-    "Sphinx of False Conclusions",
     "Kappa Cannoneer",
     "Daze",
     "High Tide",
@@ -1915,7 +1918,6 @@
     "Simulacrum Shaper",
     "Six",
     "Ursine Monstrosity",
-    "Baloth Prime",
     "Brightcap Badger",
     "Caldaia Guardian",
     "Esika's Chariot",
@@ -1926,7 +1928,6 @@
     "Craterhoof Behemoth",
     "Mutagenic Growth",
     "Berserk",
-    "Crop Rotation",
     "Smuggler's Surprise",
     "Worldly Tutor",
     "Regrowth",
@@ -1980,7 +1981,6 @@
     "Dack Fayden",
     "Thundering Falls",
     "Talisman of Curiosity",
-    "Tamiyo, Collector of Tales",
     "Hedge Maze",
     "Bloodtithe Harvester",
     "Carnage Interpreter",
@@ -2056,6 +2056,48 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 37,
+      "seq": 288,
+      "player": "Aron Elvar",
+      "card": "Baloth Prime",
+      "first_seen": "2026-12-23T14:53:08Z"
+    },
+    {
+      "round": 36,
+      "seq": 287,
+      "player": "Aron Elvar",
+      "card": "Crop Rotation",
+      "first_seen": "2026-12-23T14:53:08Z"
+    },
+    {
+      "round": 37,
+      "seq": 286,
+      "player": "Binni",
+      "card": "Sphinx of False Conclusions",
+      "first_seen": "2026-12-23T14:53:08Z"
+    },
+    {
+      "round": 36,
+      "seq": 285,
+      "player": "Binni",
+      "card": "Tishana's Tidebinder",
+      "first_seen": "2026-12-23T14:53:08Z"
+    },
+    {
+      "round": 37,
+      "seq": 284,
+      "player": "Aron Freyr",
+      "card": "Enlightened Tutor",
+      "first_seen": "2026-12-23T14:53:08Z"
+    },
+    {
+      "round": 36,
+      "seq": 283,
+      "player": "Aron Freyr",
+      "card": "Tamiyo, Collector of Tales",
+      "first_seen": "2026-12-23T14:53:08Z"
+    },
     {
       "round": 37,
       "seq": 282,
