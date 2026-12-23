@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T12:51:40Z",
-  "source_digest": "sha256:0067d9917077e468b43fb00b26abe5ea5ecf011ff9fdc2470660ab15c8457c51",
+  "generated_at": "2026-12-23T14:19:34Z",
+  "source_digest": "sha256:dcef2fc6d6a0b0c17a38e7e01372f14f4734c0acdad4ae2668c3daeb9cdb3ca0",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 268,
+  "picks_made": 270,
   "current_round": 34,
-  "next_player": "Atli",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1669,7 +1669,9 @@
       "Chromatic Star",
       "Sewer-veillance Cam",
       "Abrade",
-      "Soul-Guide Lantern"
+      "Soul-Guide Lantern",
+      "Wheel of Fortune",
+      "Starting Town"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1885,7 +1887,6 @@
     "Faithless Looting",
     "Flame Slash",
     "Trash for Treasure",
-    "Wheel of Fortune",
     "Embercleave",
     "Cool but Rude",
     "Chandra, Torch of Defiance",
@@ -2052,10 +2053,23 @@
     "Bazaar of Baghdad",
     "Fabled Passage",
     "Mishra's Workshop",
-    "Multiversal Passage",
-    "Starting Town"
+    "Multiversal Passage"
   ],
   "log": [
+    {
+      "round": 35,
+      "seq": 270,
+      "player": "Atli",
+      "card": "Starting Town",
+      "first_seen": "2026-12-23T14:19:34Z"
+    },
+    {
+      "round": 34,
+      "seq": 269,
+      "player": "Atli",
+      "card": "Wheel of Fortune",
+      "first_seen": "2026-12-23T14:19:34Z"
+    },
     {
       "round": 35,
       "seq": 268,
