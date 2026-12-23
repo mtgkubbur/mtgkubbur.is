@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T11:21:21Z",
-  "source_digest": "sha256:395f955617adb5eccc613aeec2a846cb83afff1e01e4cf8b69d480abc9dbc17e",
+  "generated_at": "2026-12-23T12:39:38Z",
+  "source_digest": "sha256:733091a0be1b7ff04676ffa10568744c23db5c9a692d011bad649a18e2bfdac8",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 262,
-  "current_round": 32,
-  "next_player": "Aron Gauti",
+  "picks_made": 266,
+  "current_round": 34,
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1737,7 +1737,11 @@
       "Metamorphosis Fanatic",
       "Piercing Glare",
       "Animate Dead",
-      "Sheoldred's Edict"
+      "Sheoldred's Edict",
+      "Kaito, Bane of Nightmares",
+      "Baleful Strix",
+      "Undercity Sewers",
+      "Gush"
     ]
   },
   "remaining": [
@@ -1788,7 +1792,6 @@
     "Sphinx of False Conclusions",
     "Kappa Cannoneer",
     "Daze",
-    "Gush",
     "High Tide",
     "Occult Epiphany",
     "Opt",
@@ -1957,14 +1960,11 @@
     "Savannah",
     "Temple Garden",
     "Temple Garden",
-    "Baleful Strix",
     "Master of Death",
     "Superior Spider-Man",
     "Fallen Shinobi",
     "Theorix Charm",
     "Talisman of Dominance",
-    "Kaito, Bane of Nightmares",
-    "Undercity Sewers",
     "Third Path Iconoclast",
     "Vivi Ornitier",
     "Fire // Ice",
@@ -2056,6 +2056,34 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 35,
+      "seq": 266,
+      "player": "Aron Gauti",
+      "card": "Gush",
+      "first_seen": "2026-12-23T12:39:38Z"
+    },
+    {
+      "round": 34,
+      "seq": 265,
+      "player": "Aron Gauti",
+      "card": "Undercity Sewers",
+      "first_seen": "2026-12-23T12:39:38Z"
+    },
+    {
+      "round": 33,
+      "seq": 264,
+      "player": "Aron Gauti",
+      "card": "Baleful Strix",
+      "first_seen": "2026-12-23T12:39:38Z"
+    },
+    {
+      "round": 32,
+      "seq": 263,
+      "player": "Aron Gauti",
+      "card": "Kaito, Bane of Nightmares",
+      "first_seen": "2026-12-23T12:39:38Z"
+    },
     {
       "round": 33,
       "seq": 262,
