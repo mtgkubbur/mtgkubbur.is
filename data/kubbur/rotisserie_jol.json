@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T18:51:35Z",
-  "source_digest": "sha256:4f9be330e0ab7ccc5a580786ecf65338750ca07816619e57930c3d6c4749de92",
+  "generated_at": "2026-12-23T19:03:38Z",
+  "source_digest": "sha256:85f2c1d6bdf9fce9ce00acf419de0ccf94b96001087d4fd52f7b45f5cc213813",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 298,
+  "picks_made": 300,
   "current_round": 38,
-  "next_player": "Aron Ívars",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1732,7 +1732,9 @@
       "Thraben Inspector",
       "Kolaghan's Command",
       "Cling to Dust",
-      "Mind Twist"
+      "Mind Twist",
+      "Esper Sentinel",
+      "Lion Sash"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1778,11 +1780,9 @@
   },
   "remaining": [
     "Elite Interceptor",
-    "Esper Sentinel",
     "Giver of Runes",
     "Cathar Commando",
     "Glimmer Lens",
-    "Lion Sash",
     "Flickerwisp",
     "Monastery Mentor",
     "Sage of the Skies",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 39,
+      "seq": 300,
+      "player": "Aron Ívars",
+      "card": "Lion Sash",
+      "first_seen": "2026-12-23T19:03:38Z"
+    },
+    {
+      "round": 38,
+      "seq": 299,
+      "player": "Aron Ívars",
+      "card": "Esper Sentinel",
+      "first_seen": "2026-12-23T19:03:38Z"
+    },
     {
       "round": 39,
       "seq": 298,
