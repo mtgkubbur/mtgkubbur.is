@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T12:39:38Z",
-  "source_digest": "sha256:733091a0be1b7ff04676ffa10568744c23db5c9a692d011bad649a18e2bfdac8",
+  "generated_at": "2026-12-23T12:51:40Z",
+  "source_digest": "sha256:0067d9917077e468b43fb00b26abe5ea5ecf011ff9fdc2470660ab15c8457c51",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 266,
+  "picks_made": 268,
   "current_round": 34,
-  "next_player": "Aron Ívars",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1704,7 +1704,9 @@
       "Skyclave Apparition",
       "Smuggler's Copter",
       "Dark Confidant",
-      "Hymn to Tourach"
+      "Hymn to Tourach",
+      "Thraben Inspector",
+      "Kolaghan's Command"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1748,7 +1750,6 @@
     "Elite Interceptor",
     "Esper Sentinel",
     "Giver of Runes",
-    "Thraben Inspector",
     "Cathar Commando",
     "Glimmer Lens",
     "Lion Sash",
@@ -1982,7 +1983,6 @@
     "Carnage Interpreter",
     "Mayhem Devil",
     "Fire Covenant",
-    "Kolaghan's Command",
     "Talisman of Indulgence",
     "Daretti, Ingenious Iconoclast",
     "Blood Crypt",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 35,
+      "seq": 268,
+      "player": "Aron Ívars",
+      "card": "Kolaghan's Command",
+      "first_seen": "2026-12-23T12:51:40Z"
+    },
+    {
+      "round": 34,
+      "seq": 267,
+      "player": "Aron Ívars",
+      "card": "Thraben Inspector",
+      "first_seen": "2026-12-23T12:51:40Z"
+    },
     {
       "round": 35,
       "seq": 266,
