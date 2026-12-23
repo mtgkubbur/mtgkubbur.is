@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T09:10:20Z",
-  "source_digest": "sha256:b2d51a76be4b43d797acc1301fe04ab5e1465f8f40e63d75c2ae7f9f3effa983",
+  "generated_at": "2026-12-23T10:57:10Z",
+  "source_digest": "sha256:4b3fc392cf99ac2bfc2e14ffc9076c59b9a919ceef080ef9f56b32afe043e215",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 258,
+  "picks_made": 260,
   "current_round": 32,
-  "next_player": "Atli",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1667,7 +1667,9 @@
       "Dark Ritual",
       "Watery Grave",
       "Chromatic Star",
-      "Sewer-veillance Cam"
+      "Sewer-veillance Cam",
+      "Abrade",
+      "Soul-Guide Lantern"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1874,7 +1876,6 @@
     "Galvanic Discharge",
     "Lava Dart",
     "Unholy Heat",
-    "Abrade",
     "Sear",
     "Through the Breach",
     "Faithless Looting",
@@ -2032,7 +2033,6 @@
     "Manifold Key",
     "Shadowspear",
     "Skateboard",
-    "Soul-Guide Lantern",
     "Springleaf Drum",
     "Agatha's Soul Cauldron",
     "Shrine of Burning Rage",
@@ -2056,6 +2056,20 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 33,
+      "seq": 260,
+      "player": "Atli",
+      "card": "Soul-Guide Lantern",
+      "first_seen": "2026-12-23T10:57:10Z"
+    },
+    {
+      "round": 32,
+      "seq": 259,
+      "player": "Atli",
+      "card": "Abrade",
+      "first_seen": "2026-12-23T10:57:10Z"
+    },
     {
       "round": 33,
       "seq": 258,
