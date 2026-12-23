@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T14:53:08Z",
-  "source_digest": "sha256:7a84e0087b8229b93f43b1a5a57236f126292451b4dea6f36ad852f025be42aa",
+  "generated_at": "2026-12-23T16:49:57Z",
+  "source_digest": "sha256:88e17fd966d981cccf3e85deb9cac2ab0195b39ef002caf1859a94fd7f664628",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 288,
+  "picks_made": 290,
   "current_round": 36,
-  "next_player": "Örvar",
+  "next_player": "Atli",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1652,7 +1652,9 @@
       "Pentad Prism",
       "Cryptic Command",
       "The Echoverse Fulcrum",
-      "Multiversal Passage"
+      "Multiversal Passage",
+      "Third Path Iconoclast",
+      "Dack Fayden"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1971,14 +1973,12 @@
     "Fallen Shinobi",
     "Theorix Charm",
     "Talisman of Dominance",
-    "Third Path Iconoclast",
     "Vivi Ornitier",
     "Fire // Ice",
     "Traumatic Critique",
     "Invert Polarity",
     "Expressive Iteration",
     "Talisman of Creativity",
-    "Dack Fayden",
     "Thundering Falls",
     "Talisman of Curiosity",
     "Hedge Maze",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 37,
+      "seq": 290,
+      "player": "Örvar",
+      "card": "Dack Fayden",
+      "first_seen": "2026-12-23T16:49:57Z"
+    },
+    {
+      "round": 36,
+      "seq": 289,
+      "player": "Örvar",
+      "card": "Third Path Iconoclast",
+      "first_seen": "2026-12-23T16:49:57Z"
+    },
     {
       "round": 37,
       "seq": 288,
