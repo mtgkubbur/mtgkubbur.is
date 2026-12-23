@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T18:08:55Z",
-  "source_digest": "sha256:3c349c59cac937c0956e86c88e2b717df51acb8b4f28c193aca778e289ccef5e",
+  "generated_at": "2026-12-23T18:39:28Z",
+  "source_digest": "sha256:b85c4062f76b00e98b273396a5cd24eb7244847ca156353f3a0b8f14deb1e963",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 292,
+  "picks_made": 294,
   "current_round": 36,
-  "next_player": "Aron Ívars",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1730,7 +1730,9 @@
       "Dark Confidant",
       "Hymn to Tourach",
       "Thraben Inspector",
-      "Kolaghan's Command"
+      "Kolaghan's Command",
+      "Cling to Dust",
+      "Mind Twist"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1836,7 +1838,6 @@
     "Griselbrand",
     "Slaughter Pact",
     "Booster Tutor",
-    "Cling to Dust",
     "Demonic Revelation",
     "Infernal Grasp",
     "Shallow Grave",
@@ -1844,7 +1845,6 @@
     "Bloodchief's Thirst",
     "Bone Shards",
     "Imperial Seal",
-    "Mind Twist",
     "Unearth",
     "Chain of Smog",
     "Collective Brutality",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 37,
+      "seq": 294,
+      "player": "Aron Ívars",
+      "card": "Mind Twist",
+      "first_seen": "2026-12-23T18:39:28Z"
+    },
+    {
+      "round": 36,
+      "seq": 293,
+      "player": "Aron Ívars",
+      "card": "Cling to Dust",
+      "first_seen": "2026-12-23T18:39:28Z"
+    },
     {
       "round": 37,
       "seq": 292,
