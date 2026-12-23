@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T10:57:10Z",
-  "source_digest": "sha256:4b3fc392cf99ac2bfc2e14ffc9076c59b9a919ceef080ef9f56b32afe043e215",
+  "generated_at": "2026-12-23T11:09:18Z",
+  "source_digest": "sha256:15d6a7d402f66ef72633b13ac25c4b749f7a200ed265e60dbe9f0a8b4bf43f15",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 260,
-  "current_round": 32,
+  "picks_made": 261,
+  "current_round": 33,
   "next_player": "Aron Ívars",
   "players": [
     "Anna",
@@ -1702,7 +1702,8 @@
       "Overlord of the Balemurk",
       "Salt Vampire",
       "Skyclave Apparition",
-      "Smuggler's Copter"
+      "Smuggler's Copter",
+      "Dark Confidant"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1804,7 +1805,6 @@
     "Gravecrawler",
     "Nethergoyf",
     "Caustic Bronco",
-    "Dark Confidant",
     "Super Shredder",
     "Sedgemoor Witch",
     "Sephiroth, Fabled SOLDIER",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 32,
+      "seq": 261,
+      "player": "Aron Ívars",
+      "card": "Dark Confidant",
+      "first_seen": "2026-12-23T11:09:18Z"
+    },
     {
       "round": 33,
       "seq": 260,
