@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T18:39:28Z",
-  "source_digest": "sha256:b85c4062f76b00e98b273396a5cd24eb7244847ca156353f3a0b8f14deb1e963",
+  "generated_at": "2026-12-23T18:51:35Z",
+  "source_digest": "sha256:4f9be330e0ab7ccc5a580786ecf65338750ca07816619e57930c3d6c4749de92",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 294,
-  "current_round": 36,
-  "next_player": "Aron Gauti",
+  "picks_made": 298,
+  "current_round": 38,
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1769,7 +1769,11 @@
       "Kaito, Bane of Nightmares",
       "Baleful Strix",
       "Undercity Sewers",
-      "Gush"
+      "Gush",
+      "Malcolm, Alluring Scoundrel",
+      "Collective Brutality",
+      "Thought Scour",
+      "Cryogen Relic"
     ]
   },
   "remaining": [
@@ -1801,7 +1805,6 @@
     "Emry, Lurker of the Loch",
     "Geist of Saint Thalia",
     "Jace, Vryn's Prodigy",
-    "Malcolm, Alluring Scoundrel",
     "Murktide Regent",
     "Phantasmal Image",
     "Thassa's Oracle",
@@ -1815,12 +1818,10 @@
     "High Tide",
     "Occult Epiphany",
     "Opt",
-    "Thought Scour",
     "Paradoxical Outcome",
     "Treasure Cruise",
     "Flow State",
     "Time Warp",
-    "Cryogen Relic",
     "Proft's Eidetic Memory",
     "Dream Halls",
     "Gravecrawler",
@@ -1847,7 +1848,6 @@
     "Imperial Seal",
     "Unearth",
     "Chain of Smog",
-    "Collective Brutality",
     "Night's Whisper",
     "Merchant's Plunder",
     "Toxic Deluge",
@@ -2056,6 +2056,34 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 39,
+      "seq": 298,
+      "player": "Aron Gauti",
+      "card": "Cryogen Relic",
+      "first_seen": "2026-12-23T18:51:35Z"
+    },
+    {
+      "round": 38,
+      "seq": 297,
+      "player": "Aron Gauti",
+      "card": "Thought Scour",
+      "first_seen": "2026-12-23T18:51:35Z"
+    },
+    {
+      "round": 37,
+      "seq": 296,
+      "player": "Aron Gauti",
+      "card": "Collective Brutality",
+      "first_seen": "2026-12-23T18:51:35Z"
+    },
+    {
+      "round": 36,
+      "seq": 295,
+      "player": "Aron Gauti",
+      "card": "Malcolm, Alluring Scoundrel",
+      "first_seen": "2026-12-23T18:51:35Z"
+    },
     {
       "round": 37,
       "seq": 294,
