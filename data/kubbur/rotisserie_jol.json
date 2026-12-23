@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T11:09:18Z",
-  "source_digest": "sha256:15d6a7d402f66ef72633b13ac25c4b749f7a200ed265e60dbe9f0a8b4bf43f15",
+  "generated_at": "2026-12-23T11:21:21Z",
+  "source_digest": "sha256:395f955617adb5eccc613aeec2a846cb83afff1e01e4cf8b69d480abc9dbc17e",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 261,
-  "current_round": 33,
-  "next_player": "Aron Ívars",
+  "picks_made": 262,
+  "current_round": 32,
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1703,7 +1703,8 @@
       "Salt Vampire",
       "Skyclave Apparition",
       "Smuggler's Copter",
-      "Dark Confidant"
+      "Dark Confidant",
+      "Hymn to Tourach"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1829,7 +1830,6 @@
     "Unearth",
     "Chain of Smog",
     "Collective Brutality",
-    "Hymn to Tourach",
     "Night's Whisper",
     "Merchant's Plunder",
     "Toxic Deluge",
@@ -2056,6 +2056,13 @@
     "Starting Town"
   ],
   "log": [
+    {
+      "round": 33,
+      "seq": 262,
+      "player": "Aron Ívars",
+      "card": "Hymn to Tourach",
+      "first_seen": "2026-12-23T11:21:21Z"
+    },
     {
       "round": 32,
       "seq": 261,
