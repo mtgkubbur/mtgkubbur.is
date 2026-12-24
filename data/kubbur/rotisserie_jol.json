@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T19:15:21Z",
-  "source_digest": "sha256:39e553fe0d5d4539e1316b3b793843f1bb257abdc4be312eb5735804e2a692b1",
+  "generated_at": "2026-12-24T01:00:05Z",
+  "source_digest": "sha256:e80c6b666581ebbb19b827c931c685b50012cb0ee400846fca04a55b0226ec78",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 302,
+  "picks_made": 304,
   "current_round": 38,
-  "next_player": "Örvar",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1654,7 +1654,9 @@
       "The Echoverse Fulcrum",
       "Multiversal Passage",
       "Third Path Iconoclast",
-      "Dack Fayden"
+      "Dack Fayden",
+      "Gaea's Cradle",
+      "Coalition Relic"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1941,7 +1943,6 @@
     "Survival of the Fittest",
     "Garruk, Curse Breaker",
     "Nissa, Who Shakes the World",
-    "Gaea's Cradle",
     "Shifting Woodland",
     "Makdee and Itla, Skysnarers",
     "Supreme Verdict",
@@ -2041,7 +2042,6 @@
     "Shrine of Burning Rage",
     "Umezawa's Jitte",
     "Basalt Monolith",
-    "Coalition Relic",
     "Crucible of Worlds",
     "Monument to Endurance",
     "Aetherflux Reservoir",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 39,
+      "seq": 304,
+      "player": "Örvar",
+      "card": "Coalition Relic",
+      "first_seen": "2026-12-24T01:00:05Z"
+    },
+    {
+      "round": 38,
+      "seq": 303,
+      "player": "Örvar",
+      "card": "Gaea's Cradle",
+      "first_seen": "2026-12-24T01:00:05Z"
+    },
     {
       "round": 39,
       "seq": 302,
