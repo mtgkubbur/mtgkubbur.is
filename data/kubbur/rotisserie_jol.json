@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T09:47:20Z",
-  "source_digest": "sha256:9840e61dbc9fe44ca2a07f49167d8b5e942d2351186ba2e3a655f9671868f1a0",
+  "generated_at": "2026-12-24T11:14:49Z",
+  "source_digest": "sha256:40909111b307b444ac27e5a35c9452e92825f99582bf861290c4525244736b2c",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 308,
+  "picks_made": 310,
   "current_round": 38,
-  "next_player": "Aron Freyr",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1537,7 +1537,9 @@
       "Uro, Titan of Nature's Wrath",
       "Savannah",
       "Tamiyo, Collector of Tales",
-      "Enlightened Tutor"
+      "Enlightened Tutor",
+      "Hedge Maze",
+      "Daze"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1821,7 +1823,6 @@
     "Enduring Curiosity",
     "Phyrexian Metamorph",
     "Kappa Cannoneer",
-    "Daze",
     "High Tide",
     "Occult Epiphany",
     "Paradoxical Outcome",
@@ -1982,7 +1983,6 @@
     "Talisman of Creativity",
     "Thundering Falls",
     "Talisman of Curiosity",
-    "Hedge Maze",
     "Bloodtithe Harvester",
     "Carnage Interpreter",
     "Mayhem Devil",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 39,
+      "seq": 310,
+      "player": "Aron Freyr",
+      "card": "Daze",
+      "first_seen": "2026-12-24T11:14:49Z"
+    },
+    {
+      "round": 38,
+      "seq": 309,
+      "player": "Aron Freyr",
+      "card": "Hedge Maze",
+      "first_seen": "2026-12-24T11:14:49Z"
+    },
     {
       "round": 39,
       "seq": 308,
