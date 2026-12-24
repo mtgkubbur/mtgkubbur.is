@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T11:14:49Z",
-  "source_digest": "sha256:40909111b307b444ac27e5a35c9452e92825f99582bf861290c4525244736b2c",
+  "generated_at": "2026-12-24T13:48:55Z",
+  "source_digest": "sha256:ecf69dbc1874011fb70ee576e55a15890c738c1f3ea24f5710c63acafec6c5da",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 310,
-  "current_round": 38,
-  "next_player": "Anna",
+  "picks_made": 314,
+  "current_round": 40,
+  "next_player": "Aron Freyr",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1498,7 +1498,11 @@
       "Mana Tithe",
       "Abandoned Air Temple",
       "Otharri, Suns' Glory",
-      "Balance"
+      "Balance",
+      "Sunbaked Canyon",
+      "Figure of Destiny",
+      "Glimmer Lens",
+      "Seasoned Pyromancer"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1792,7 +1796,6 @@
     "Elite Interceptor",
     "Giver of Runes",
     "Cathar Commando",
-    "Glimmer Lens",
     "Flickerwisp",
     "Monastery Mentor",
     "Sage of the Skies",
@@ -1891,7 +1894,6 @@
     "Death-Greeter's Champion",
     "Detective's Phoenix",
     "Irencrag Pyromancer",
-    "Seasoned Pyromancer",
     "Glorybringer",
     "Sabin, Master Monk",
     "Oliphaunt",
@@ -1958,11 +1960,9 @@
     "Godless Shrine",
     "Shadowy Backstreet",
     "Silent Clearing",
-    "Figure of Destiny",
     "Talisman of Conviction",
     "Warleader's Call",
     "Elegant Parlor",
-    "Sunbaked Canyon",
     "Avacyn's Pilgrim",
     "Figure of Fable",
     "Voice of Resurgence",
@@ -2056,6 +2056,34 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 41,
+      "seq": 314,
+      "player": "Anna",
+      "card": "Seasoned Pyromancer",
+      "first_seen": "2026-12-24T13:48:55Z"
+    },
+    {
+      "round": 40,
+      "seq": 313,
+      "player": "Anna",
+      "card": "Glimmer Lens",
+      "first_seen": "2026-12-24T13:48:55Z"
+    },
+    {
+      "round": 39,
+      "seq": 312,
+      "player": "Anna",
+      "card": "Figure of Destiny",
+      "first_seen": "2026-12-24T13:48:55Z"
+    },
+    {
+      "round": 38,
+      "seq": 311,
+      "player": "Anna",
+      "card": "Sunbaked Canyon",
+      "first_seen": "2026-12-24T13:48:55Z"
+    },
     {
       "round": 39,
       "seq": 310,
