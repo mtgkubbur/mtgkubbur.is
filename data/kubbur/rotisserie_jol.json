@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T14:10:22Z",
-  "source_digest": "sha256:61da09283988cdeee305b10cc42aaeb40d88c7b79019e6ee1ccbfedf55767b17",
+  "generated_at": "2026-12-24T14:21:57Z",
+  "source_digest": "sha256:e091ddf46a3f017d658f400f7775b2b360865c822416deda54f02fbd8d7445e2",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 318,
+  "picks_made": 320,
   "current_round": 40,
-  "next_player": "Aron Elvar",
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1629,7 +1629,9 @@
       "Crop Rotation",
       "Baloth Prime",
       "Keen-Eyed Curator",
-      "Galvanic Discharge"
+      "Galvanic Discharge",
+      "Sear",
+      "Greater Gargadon"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1877,7 +1879,6 @@
     "Squee, Goblin Nabob",
     "Blazing Rootwalla",
     "Dragon's Rage Channeler",
-    "Greater Gargadon",
     "Grim Lavamancer",
     "Marauding Mako",
     "Monastery Swiftspear",
@@ -1904,7 +1905,6 @@
     "Galvanic Blast",
     "Lava Dart",
     "Unholy Heat",
-    "Sear",
     "Through the Breach",
     "Faithless Looting",
     "Trash for Treasure",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 41,
+      "seq": 320,
+      "player": "Aron Elvar",
+      "card": "Greater Gargadon",
+      "first_seen": "2026-12-24T14:21:57Z"
+    },
+    {
+      "round": 40,
+      "seq": 319,
+      "player": "Aron Elvar",
+      "card": "Sear",
+      "first_seen": "2026-12-24T14:21:57Z"
+    },
     {
       "round": 41,
       "seq": 318,
