@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T01:00:05Z",
-  "source_digest": "sha256:e80c6b666581ebbb19b827c931c685b50012cb0ee400846fca04a55b0226ec78",
+  "generated_at": "2026-12-24T09:35:37Z",
+  "source_digest": "sha256:006a9308ea9a11b52a94c67cd9da102c087e92a7f20083f84265baf603936d08",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 304,
+  "picks_made": 306,
   "current_round": 38,
-  "next_player": "Aron Elvar",
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1615,7 +1615,9 @@
       "Haywire Mite",
       "Flame Slash",
       "Crop Rotation",
-      "Baloth Prime"
+      "Baloth Prime",
+      "Keen-Eyed Curator",
+      "Galvanic Discharge"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1894,7 +1896,6 @@
     "Fireblast",
     "Mine Collapse",
     "Galvanic Blast",
-    "Galvanic Discharge",
     "Lava Dart",
     "Unholy Heat",
     "Sear",
@@ -1911,7 +1912,6 @@
     "Hexdrinker",
     "Carnivorous Cultivator",
     "Fanatic of Rhonas",
-    "Keen-Eyed Curator",
     "Lotus Cobra",
     "Rofellos, Llanowar Emissary",
     "Satyr Wayfinder",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 39,
+      "seq": 306,
+      "player": "Aron Elvar",
+      "card": "Galvanic Discharge",
+      "first_seen": "2026-12-24T09:35:37Z"
+    },
+    {
+      "round": 38,
+      "seq": 305,
+      "player": "Aron Elvar",
+      "card": "Keen-Eyed Curator",
+      "first_seen": "2026-12-24T09:35:37Z"
+    },
     {
       "round": 39,
       "seq": 304,
