@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T09:35:37Z",
-  "source_digest": "sha256:006a9308ea9a11b52a94c67cd9da102c087e92a7f20083f84265baf603936d08",
+  "generated_at": "2026-12-24T09:47:20Z",
+  "source_digest": "sha256:9840e61dbc9fe44ca2a07f49167d8b5e942d2351186ba2e3a655f9671868f1a0",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 306,
+  "picks_made": 308,
   "current_round": 38,
-  "next_player": "Binni",
+  "next_player": "Aron Freyr",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1576,7 +1576,9 @@
       "Vendilion Clique",
       "Stern Scolding",
       "Tishana's Tidebinder",
-      "Sphinx of False Conclusions"
+      "Sphinx of False Conclusions",
+      "Meticulous Archive",
+      "Unexpectedly Absent"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1798,7 +1800,6 @@
     "March of Otherworldly Light",
     "Continue?",
     "Prophesied End",
-    "Unexpectedly Absent",
     "Exorcise",
     "Council's Judgment",
     "Wrath of God",
@@ -1948,7 +1949,6 @@
     "Supreme Verdict",
     "Talisman of Progress",
     "Celestial Colonnade",
-    "Meticulous Archive",
     "Tidehollow Sculler",
     "Lurrus of the Dream-Den",
     "Lingering Souls",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 39,
+      "seq": 308,
+      "player": "Binni",
+      "card": "Unexpectedly Absent",
+      "first_seen": "2026-12-24T09:47:20Z"
+    },
+    {
+      "round": 38,
+      "seq": 307,
+      "player": "Binni",
+      "card": "Meticulous Archive",
+      "first_seen": "2026-12-24T09:47:20Z"
+    },
     {
       "round": 39,
       "seq": 306,
