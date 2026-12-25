@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25T16:10:25Z",
-  "source_digest": "sha256:38acd3375f1f48d2822634d136cf73dc45511e15a3419f0d246786fe7483693a",
+  "generated_at": "2026-12-25T16:22:24Z",
+  "source_digest": "sha256:f2a46e9b5f82735a92777c7f1efae57b6e2cc0a64097bd4b87313abc62723fd8",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 331,
-  "current_round": 43,
-  "next_player": "Aron Ívars",
+  "picks_made": 334,
+  "current_round": 42,
+  "next_player": "Örvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1717,7 +1717,9 @@
       "Vivi Ornitier",
       "Opt",
       "Imperial Seal",
-      "Faithless Looting"
+      "Faithless Looting",
+      "Aetherflux Reservoir",
+      "Trash for Treasure"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1761,7 +1763,8 @@
       "Lion Sash",
       "Unearth",
       "Lingering Souls",
-      "Tidehollow Sculler"
+      "Tidehollow Sculler",
+      "Godless Shrine"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1911,7 +1914,6 @@
     "Lava Dart",
     "Unholy Heat",
     "Through the Breach",
-    "Trash for Treasure",
     "Embercleave",
     "Cool but Rude",
     "Chandra, Torch of Defiance",
@@ -1958,7 +1960,6 @@
     "Talisman of Progress",
     "Lurrus of the Dream-Den",
     "Vindicate",
-    "Godless Shrine",
     "Godless Shrine",
     "Shadowy Backstreet",
     "Silent Clearing",
@@ -2044,7 +2045,6 @@
     "Basalt Monolith",
     "Crucible of Worlds",
     "Monument to Endurance",
-    "Aetherflux Reservoir",
     "Batterskull",
     "Memory Jar",
     "Paradox Engine",
@@ -2056,6 +2056,27 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 43,
+      "seq": 334,
+      "player": "Atli",
+      "card": "Trash for Treasure",
+      "first_seen": "2026-12-25T16:22:24Z"
+    },
+    {
+      "round": 42,
+      "seq": 333,
+      "player": "Atli",
+      "card": "Aetherflux Reservoir",
+      "first_seen": "2026-12-25T16:22:24Z"
+    },
+    {
+      "round": 43,
+      "seq": 332,
+      "player": "Aron Ívars",
+      "card": "Godless Shrine",
+      "first_seen": "2026-12-25T16:22:24Z"
+    },
     {
       "round": 42,
       "seq": 331,
