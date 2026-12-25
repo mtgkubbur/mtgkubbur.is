@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-25T15:48:52Z",
-  "source_digest": "sha256:a25e40d513523ebf61b387acb7e7d49b9a8e15bbd187e8faf8a28f79ca698ad8",
+  "generated_at": "2026-12-25T16:10:25Z",
+  "source_digest": "sha256:38acd3375f1f48d2822634d136cf73dc45511e15a3419f0d246786fe7483693a",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 324,
-  "current_round": 40,
+  "picks_made": 331,
+  "current_round": 43,
   "next_player": "Aron Ívars",
   "players": [
     "Anna",
@@ -1758,7 +1758,10 @@
       "Cling to Dust",
       "Mind Twist",
       "Esper Sentinel",
-      "Lion Sash"
+      "Lion Sash",
+      "Unearth",
+      "Lingering Souls",
+      "Tidehollow Sculler"
     ],
     "Aron Gauti": [
       "Mox Sapphire",
@@ -1799,7 +1802,11 @@
       "Malcolm, Alluring Scoundrel",
       "Collective Brutality",
       "Thought Scour",
-      "Cryogen Relic"
+      "Cryogen Relic",
+      "Occult Epiphany",
+      "Jace, Vryn's Prodigy",
+      "Archon of Cruelty",
+      "Necromancy"
     ]
   },
   "remaining": [
@@ -1824,7 +1831,6 @@
     "Wonder",
     "Emry, Lurker of the Loch",
     "Geist of Saint Thalia",
-    "Jace, Vryn's Prodigy",
     "Murktide Regent",
     "Phantasmal Image",
     "Thassa's Oracle",
@@ -1835,7 +1841,6 @@
     "Phyrexian Metamorph",
     "Kappa Cannoneer",
     "High Tide",
-    "Occult Epiphany",
     "Paradoxical Outcome",
     "Treasure Cruise",
     "Flow State",
@@ -1853,7 +1858,6 @@
     "Voq, Torchbearer",
     "Yawgmoth, Thran Physician",
     "Harvester of Misery",
-    "Archon of Cruelty",
     "Griselbrand",
     "Slaughter Pact",
     "Booster Tutor",
@@ -1863,7 +1867,6 @@
     "Breath of Belzenlok",
     "Bloodchief's Thirst",
     "Bone Shards",
-    "Unearth",
     "Chain of Smog",
     "Night's Whisper",
     "Merchant's Plunder",
@@ -1874,7 +1877,6 @@
     "Tendrils of Agony",
     "Wishclaw Talisman",
     "Obsessive Pursuit",
-    "Necromancy",
     "Recurring Nightmare",
     "Liliana of the Veil",
     "Phyrexian Tower",
@@ -1954,9 +1956,7 @@
     "Makdee and Itla, Skysnarers",
     "Supreme Verdict",
     "Talisman of Progress",
-    "Tidehollow Sculler",
     "Lurrus of the Dream-Den",
-    "Lingering Souls",
     "Vindicate",
     "Godless Shrine",
     "Godless Shrine",
@@ -2056,6 +2056,55 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 42,
+      "seq": 331,
+      "player": "Aron Ívars",
+      "card": "Tidehollow Sculler",
+      "first_seen": "2026-12-25T16:10:25Z"
+    },
+    {
+      "round": 43,
+      "seq": 330,
+      "player": "Aron Gauti",
+      "card": "Necromancy",
+      "first_seen": "2026-12-25T16:10:25Z"
+    },
+    {
+      "round": 42,
+      "seq": 329,
+      "player": "Aron Gauti",
+      "card": "Archon of Cruelty",
+      "first_seen": "2026-12-25T16:10:25Z"
+    },
+    {
+      "round": 41,
+      "seq": 328,
+      "player": "Aron Gauti",
+      "card": "Jace, Vryn's Prodigy",
+      "first_seen": "2026-12-25T16:10:25Z"
+    },
+    {
+      "round": 40,
+      "seq": 327,
+      "player": "Aron Gauti",
+      "card": "Occult Epiphany",
+      "first_seen": "2026-12-25T16:10:25Z"
+    },
+    {
+      "round": 41,
+      "seq": 326,
+      "player": "Aron Ívars",
+      "card": "Lingering Souls",
+      "first_seen": "2026-12-25T16:10:25Z"
+    },
+    {
+      "round": 40,
+      "seq": 325,
+      "player": "Aron Ívars",
+      "card": "Unearth",
+      "first_seen": "2026-12-25T16:10:25Z"
+    },
     {
       "round": 41,
       "seq": 324,
