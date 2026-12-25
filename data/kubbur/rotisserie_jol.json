@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25T16:22:24Z",
-  "source_digest": "sha256:f2a46e9b5f82735a92777c7f1efae57b6e2cc0a64097bd4b87313abc62723fd8",
+  "generated_at": "2026-12-25T22:05:42Z",
+  "source_digest": "sha256:5eebc74e3b96bd3e5baafbd90b3733f24eb17af3f2537e1055684b847da641d4",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 334,
+  "picks_made": 342,
   "current_round": 42,
-  "next_player": "Örvar",
+  "next_player": "Anna",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1545,7 +1545,9 @@
       "Hedge Maze",
       "Daze",
       "Fastbond",
-      "March of Otherworldly Light"
+      "March of Otherworldly Light",
+      "Temple Garden",
+      "Knight of Autumn"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1588,7 +1590,9 @@
       "Meticulous Archive",
       "Unexpectedly Absent",
       "Celestial Colonnade",
-      "Sunfall"
+      "Sunfall",
+      "Supreme Verdict",
+      "Portable Hole"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1631,7 +1635,9 @@
       "Keen-Eyed Curator",
       "Galvanic Discharge",
       "Sear",
-      "Greater Gargadon"
+      "Greater Gargadon",
+      "Commercial District",
+      "Craterhoof Behemoth"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1674,7 +1680,9 @@
       "Gaea's Cradle",
       "Coalition Relic",
       "Thundering Falls",
-      "Relic of Sauron"
+      "Relic of Sauron",
+      "Expressive Iteration",
+      "Traumatic Critique"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1827,7 +1835,6 @@
     "Exorcise",
     "Council's Judgment",
     "Wrath of God",
-    "Portable Hole",
     "Staff of the Storyteller",
     "Aang's Iceberg",
     "Leyline Binding",
@@ -1942,7 +1949,6 @@
     "Railway Brawler",
     "Old One Eye",
     "Vaultborn Tyrant",
-    "Craterhoof Behemoth",
     "Mutagenic Growth",
     "Berserk",
     "Smuggler's Surprise",
@@ -1956,7 +1962,6 @@
     "Nissa, Who Shakes the World",
     "Shifting Woodland",
     "Makdee and Itla, Skysnarers",
-    "Supreme Verdict",
     "Talisman of Progress",
     "Lurrus of the Dream-Den",
     "Vindicate",
@@ -1969,10 +1974,8 @@
     "Avacyn's Pilgrim",
     "Figure of Fable",
     "Voice of Resurgence",
-    "Knight of Autumn",
     "Okoye, Mighty and Adored",
     "Lush Portico",
-    "Temple Garden",
     "Temple Garden",
     "Master of Death",
     "Superior Spider-Man",
@@ -1980,9 +1983,7 @@
     "Theorix Charm",
     "Talisman of Dominance",
     "Fire // Ice",
-    "Traumatic Critique",
     "Invert Polarity",
-    "Expressive Iteration",
     "Talisman of Creativity",
     "Talisman of Curiosity",
     "Bloodtithe Harvester",
@@ -2010,7 +2011,6 @@
     "Vibrance",
     "Etali, Primal Conqueror",
     "Raph & Mikey, Troublemakers",
-    "Commercial District",
     "Stomping Ground",
     "Raffine's Tower",
     "Jeskai Revelation",
@@ -2056,6 +2056,62 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 43,
+      "seq": 342,
+      "player": "Aron Freyr",
+      "card": "Knight of Autumn",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
+    {
+      "round": 42,
+      "seq": 341,
+      "player": "Aron Freyr",
+      "card": "Temple Garden",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
+    {
+      "round": 43,
+      "seq": 340,
+      "player": "Binni",
+      "card": "Portable Hole",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
+    {
+      "round": 42,
+      "seq": 339,
+      "player": "Binni",
+      "card": "Supreme Verdict",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
+    {
+      "round": 43,
+      "seq": 338,
+      "player": "Aron Elvar",
+      "card": "Craterhoof Behemoth",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
+    {
+      "round": 42,
+      "seq": 337,
+      "player": "Aron Elvar",
+      "card": "Commercial District",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
+    {
+      "round": 43,
+      "seq": 336,
+      "player": "Örvar",
+      "card": "Traumatic Critique",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
+    {
+      "round": 42,
+      "seq": 335,
+      "player": "Örvar",
+      "card": "Expressive Iteration",
+      "first_seen": "2026-12-25T22:05:42Z"
+    },
     {
       "round": 43,
       "seq": 334,
