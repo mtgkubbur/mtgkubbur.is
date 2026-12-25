@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-24T14:21:57Z",
-  "source_digest": "sha256:e091ddf46a3f017d658f400f7775b2b360865c822416deda54f02fbd8d7445e2",
+  "generated_at": "2026-12-25T15:48:52Z",
+  "source_digest": "sha256:a25e40d513523ebf61b387acb7e7d49b9a8e15bbd187e8faf8a28f79ca698ad8",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 320,
+  "picks_made": 324,
   "current_round": 40,
-  "next_player": "Örvar",
+  "next_player": "Aron Ívars",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1672,7 +1672,9 @@
       "Third Path Iconoclast",
       "Dack Fayden",
       "Gaea's Cradle",
-      "Coalition Relic"
+      "Coalition Relic",
+      "Thundering Falls",
+      "Relic of Sauron"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1713,7 +1715,9 @@
       "Frantic Search",
       "Brain Freeze",
       "Vivi Ornitier",
-      "Opt"
+      "Opt",
+      "Imperial Seal",
+      "Faithless Looting"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1859,7 +1863,6 @@
     "Breath of Belzenlok",
     "Bloodchief's Thirst",
     "Bone Shards",
-    "Imperial Seal",
     "Unearth",
     "Chain of Smog",
     "Night's Whisper",
@@ -1906,7 +1909,6 @@
     "Lava Dart",
     "Unholy Heat",
     "Through the Breach",
-    "Faithless Looting",
     "Trash for Treasure",
     "Embercleave",
     "Cool but Rude",
@@ -1981,7 +1983,6 @@
     "Invert Polarity",
     "Expressive Iteration",
     "Talisman of Creativity",
-    "Thundering Falls",
     "Talisman of Curiosity",
     "Bloodtithe Harvester",
     "Carnage Interpreter",
@@ -2018,7 +2019,6 @@
     "Indatha Triome",
     "Jetmir's Garden",
     "Cruel Ultimatum",
-    "Relic of Sauron",
     "Xander's Lounge",
     "Leovold, Emissary of Trest",
     "Sin, Spira's Punishment",
@@ -2056,6 +2056,34 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 41,
+      "seq": 324,
+      "player": "Atli",
+      "card": "Faithless Looting",
+      "first_seen": "2026-12-25T15:48:52Z"
+    },
+    {
+      "round": 40,
+      "seq": 323,
+      "player": "Atli",
+      "card": "Imperial Seal",
+      "first_seen": "2026-12-25T15:48:52Z"
+    },
+    {
+      "round": 41,
+      "seq": 322,
+      "player": "Örvar",
+      "card": "Relic of Sauron",
+      "first_seen": "2026-12-25T15:48:52Z"
+    },
+    {
+      "round": 40,
+      "seq": 321,
+      "player": "Örvar",
+      "card": "Thundering Falls",
+      "first_seen": "2026-12-25T15:48:52Z"
+    },
     {
       "round": 41,
       "seq": 320,
