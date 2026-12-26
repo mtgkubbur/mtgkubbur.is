@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-26T00:11:34Z",
-  "source_digest": "sha256:710ba8546cbfaa651fb7bd34e182884b131c7ef5e9f86b6b83a540fcd8371832",
+  "generated_at": "2026-12-26T10:18:48Z",
+  "source_digest": "sha256:df540ce5cdf9f5fd2c350ee3c0cf0cc5a99d270416056c741fdc7299b66132a0",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 348,
+  "picks_made": 350,
   "current_round": 44,
-  "next_player": "Binni",
+  "next_player": "Aron Elvar",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1598,7 +1598,9 @@
       "Celestial Colonnade",
       "Sunfall",
       "Supreme Verdict",
-      "Portable Hole"
+      "Portable Hole",
+      "Dream Halls",
+      "Jeskai Revelation"
     ],
     "Aron Elvar": [
       "Sol Ring",
@@ -1859,7 +1861,6 @@
     "Flow State",
     "Time Warp",
     "Proft's Eidetic Memory",
-    "Dream Halls",
     "Gravecrawler",
     "Nethergoyf",
     "Caustic Bronco",
@@ -2014,7 +2015,6 @@
     "Raph & Mikey, Troublemakers",
     "Stomping Ground",
     "Raffine's Tower",
-    "Jeskai Revelation",
     "Raugrin Triome",
     "Spara's Headquarters",
     "Savai Triome",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 45,
+      "seq": 350,
+      "player": "Binni",
+      "card": "Jeskai Revelation",
+      "first_seen": "2026-12-26T10:18:48Z"
+    },
+    {
+      "round": 44,
+      "seq": 349,
+      "player": "Binni",
+      "card": "Dream Halls",
+      "first_seen": "2026-12-26T10:18:48Z"
+    },
     {
       "round": 45,
       "seq": 348,
