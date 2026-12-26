@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-26T14:08:21Z",
-  "source_digest": "sha256:4b9ffd6d7df4bab899f80a9358648f7ac1cb65f6494150e77a109579472d65aa",
+  "generated_at": "2026-12-26T14:20:19Z",
+  "source_digest": "sha256:66bcf039b7246061405ad1614e383e7eb12f3fd0eef1a4c043dc01b5cf08d089",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 358,
-  "current_round": 44,
-  "next_player": "Aron Gauti",
+  "picks_made": 360,
+  "current_round": 45,
+  "next_player": null,
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1833,7 +1833,9 @@
       "Occult Epiphany",
       "Jace, Vryn's Prodigy",
       "Archon of Cruelty",
-      "Necromancy"
+      "Necromancy",
+      "Proft's Eidetic Memory",
+      "Toxic Deluge"
     ]
   },
   "remaining": [
@@ -1868,7 +1870,6 @@
     "Treasure Cruise",
     "Flow State",
     "Time Warp",
-    "Proft's Eidetic Memory",
     "Gravecrawler",
     "Nethergoyf",
     "Caustic Bronco",
@@ -1891,7 +1892,6 @@
     "Chain of Smog",
     "Night's Whisper",
     "Merchant's Plunder",
-    "Toxic Deluge",
     "Victimize",
     "Yawgmoth's Will",
     "Damnation",
@@ -2056,6 +2056,20 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 45,
+      "seq": 360,
+      "player": "Aron Gauti",
+      "card": "Toxic Deluge",
+      "first_seen": "2026-12-26T14:20:19Z"
+    },
+    {
+      "round": 44,
+      "seq": 359,
+      "player": "Aron Gauti",
+      "card": "Proft's Eidetic Memory",
+      "first_seen": "2026-12-26T14:20:19Z"
+    },
     {
       "round": 45,
       "seq": 358,
