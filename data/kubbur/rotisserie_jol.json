@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-26T10:18:48Z",
-  "source_digest": "sha256:df540ce5cdf9f5fd2c350ee3c0cf0cc5a99d270416056c741fdc7299b66132a0",
+  "generated_at": "2026-12-26T14:08:21Z",
+  "source_digest": "sha256:4b9ffd6d7df4bab899f80a9358648f7ac1cb65f6494150e77a109579472d65aa",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 350,
+  "picks_made": 358,
   "current_round": 44,
-  "next_player": "Aron Elvar",
+  "next_player": "Aron Gauti",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1645,7 +1645,9 @@
       "Sear",
       "Greater Gargadon",
       "Commercial District",
-      "Craterhoof Behemoth"
+      "Craterhoof Behemoth",
+      "Mawloc",
+      "Vibrance"
     ],
     "Örvar": [
       "Tolarian Academy",
@@ -1690,7 +1692,9 @@
       "Thundering Falls",
       "Relic of Sauron",
       "Expressive Iteration",
-      "Traumatic Critique"
+      "Traumatic Critique",
+      "Basalt Monolith",
+      "Manifold Key"
     ],
     "Atli": [
       "Mana Crypt",
@@ -1735,7 +1739,9 @@
       "Imperial Seal",
       "Faithless Looting",
       "Aetherflux Reservoir",
-      "Trash for Treasure"
+      "Trash for Treasure",
+      "Blood Crypt",
+      "Booster Tutor"
     ],
     "Aron Ívars": [
       "Mox Pearl",
@@ -1780,6 +1786,8 @@
       "Unearth",
       "Lingering Souls",
       "Tidehollow Sculler",
+      "Godless Shrine",
+      "Vindicate",
       "Godless Shrine"
     ],
     "Aron Gauti": [
@@ -1874,7 +1882,6 @@
     "Harvester of Misery",
     "Griselbrand",
     "Slaughter Pact",
-    "Booster Tutor",
     "Demonic Revelation",
     "Infernal Grasp",
     "Shallow Grave",
@@ -1967,8 +1974,6 @@
     "Makdee and Itla, Skysnarers",
     "Talisman of Progress",
     "Lurrus of the Dream-Den",
-    "Vindicate",
-    "Godless Shrine",
     "Shadowy Backstreet",
     "Silent Clearing",
     "Talisman of Conviction",
@@ -1994,7 +1999,6 @@
     "Fire Covenant",
     "Talisman of Indulgence",
     "Daretti, Ingenious Iconoclast",
-    "Blood Crypt",
     "Raucous Theater",
     "Deathrite Shaman",
     "Wight of the Reliquary",
@@ -2009,8 +2013,6 @@
     "Overgrown Tomb",
     "Underground Mortuary",
     "Burning-Tree Emissary",
-    "Mawloc",
-    "Vibrance",
     "Etali, Primal Conqueror",
     "Raph & Mikey, Troublemakers",
     "Stomping Ground",
@@ -2036,13 +2038,11 @@
     "Memnarch, the Warden",
     "Blightsteel Colossus",
     "Zuran Orb",
-    "Manifold Key",
     "Shadowspear",
     "Skateboard",
     "Agatha's Soul Cauldron",
     "Shrine of Burning Rage",
     "Umezawa's Jitte",
-    "Basalt Monolith",
     "Crucible of Worlds",
     "Monument to Endurance",
     "Batterskull",
@@ -2056,6 +2056,62 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 45,
+      "seq": 358,
+      "player": "Aron Ívars",
+      "card": "Godless Shrine",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
+    {
+      "round": 44,
+      "seq": 357,
+      "player": "Aron Ívars",
+      "card": "Vindicate",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
+    {
+      "round": 45,
+      "seq": 356,
+      "player": "Atli",
+      "card": "Booster Tutor",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
+    {
+      "round": 44,
+      "seq": 355,
+      "player": "Atli",
+      "card": "Blood Crypt",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
+    {
+      "round": 45,
+      "seq": 354,
+      "player": "Örvar",
+      "card": "Manifold Key",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
+    {
+      "round": 44,
+      "seq": 353,
+      "player": "Örvar",
+      "card": "Basalt Monolith",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
+    {
+      "round": 45,
+      "seq": 352,
+      "player": "Aron Elvar",
+      "card": "Vibrance",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
+    {
+      "round": 44,
+      "seq": 351,
+      "player": "Aron Elvar",
+      "card": "Mawloc",
+      "first_seen": "2026-12-26T14:08:21Z"
+    },
     {
       "round": 45,
       "seq": 350,
