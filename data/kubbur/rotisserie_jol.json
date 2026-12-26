@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25T22:05:42Z",
-  "source_digest": "sha256:5eebc74e3b96bd3e5baafbd90b3733f24eb17af3f2537e1055684b847da641d4",
+  "generated_at": "2026-12-26T00:11:34Z",
+  "source_digest": "sha256:710ba8546cbfaa651fb7bd34e182884b131c7ef5e9f86b6b83a540fcd8371832",
   "cube": "Nerva’s Cube",
   "cube_size": 555,
   "rounds_total": 45,
   "picks_total": 360,
-  "picks_made": 342,
-  "current_round": 42,
-  "next_player": "Anna",
+  "picks_made": 348,
+  "current_round": 44,
+  "next_player": "Binni",
   "players": [
     "Anna",
     "Aron Freyr",
@@ -1502,7 +1502,11 @@
       "Sunbaked Canyon",
       "Figure of Destiny",
       "Glimmer Lens",
-      "Seasoned Pyromancer"
+      "Seasoned Pyromancer",
+      "Springleaf Drum",
+      "Cathar Commando",
+      "Bonecrusher Giant",
+      "Warleader's Call"
     ],
     "Aron Freyr": [
       "Time Walk",
@@ -1547,7 +1551,9 @@
       "Fastbond",
       "March of Otherworldly Light",
       "Temple Garden",
-      "Knight of Autumn"
+      "Knight of Autumn",
+      "Combat Calligrapher",
+      "Exorcise"
     ],
     "Binni": [
       "Ancestral Recall",
@@ -1823,16 +1829,13 @@
   "remaining": [
     "Elite Interceptor",
     "Giver of Runes",
-    "Cathar Commando",
     "Flickerwisp",
     "Monastery Mentor",
     "Sage of the Skies",
-    "Combat Calligrapher",
     "Serra Paragon",
     "Loyal Tutor",
     "Continue?",
     "Prophesied End",
-    "Exorcise",
     "Council's Judgment",
     "Wrath of God",
     "Staff of the Storyteller",
@@ -1908,7 +1911,6 @@
     "Slickshot Show-Off",
     "Stingcaster Mage",
     "Anje's Ravager",
-    "Bonecrusher Giant",
     "Death-Greeter's Champion",
     "Detective's Phoenix",
     "Irencrag Pyromancer",
@@ -1969,7 +1971,6 @@
     "Shadowy Backstreet",
     "Silent Clearing",
     "Talisman of Conviction",
-    "Warleader's Call",
     "Elegant Parlor",
     "Avacyn's Pilgrim",
     "Figure of Fable",
@@ -2038,7 +2039,6 @@
     "Manifold Key",
     "Shadowspear",
     "Skateboard",
-    "Springleaf Drum",
     "Agatha's Soul Cauldron",
     "Shrine of Burning Rage",
     "Umezawa's Jitte",
@@ -2056,6 +2056,48 @@
     "Mishra's Workshop"
   ],
   "log": [
+    {
+      "round": 45,
+      "seq": 348,
+      "player": "Aron Freyr",
+      "card": "Exorcise",
+      "first_seen": "2026-12-26T00:11:34Z"
+    },
+    {
+      "round": 44,
+      "seq": 347,
+      "player": "Aron Freyr",
+      "card": "Combat Calligrapher",
+      "first_seen": "2026-12-26T00:11:34Z"
+    },
+    {
+      "round": 45,
+      "seq": 346,
+      "player": "Anna",
+      "card": "Warleader's Call",
+      "first_seen": "2026-12-26T00:11:34Z"
+    },
+    {
+      "round": 44,
+      "seq": 345,
+      "player": "Anna",
+      "card": "Bonecrusher Giant",
+      "first_seen": "2026-12-26T00:11:34Z"
+    },
+    {
+      "round": 43,
+      "seq": 344,
+      "player": "Anna",
+      "card": "Cathar Commando",
+      "first_seen": "2026-12-26T00:11:34Z"
+    },
+    {
+      "round": 42,
+      "seq": 343,
+      "player": "Anna",
+      "card": "Springleaf Drum",
+      "first_seen": "2026-12-26T00:11:34Z"
+    },
     {
       "round": 43,
       "seq": 342,
