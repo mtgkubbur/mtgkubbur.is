@@ -15,6 +15,26 @@ STRINGS: dict[str, dict[str, str]] = {
         "en ekki hvað þú ert með á hendi.",
         "spila_wake": "Borðið sefur þegar enginn er að spila, svo fyrsta heimsóknin getur tekið smástund.",
         "spila_go": "Setjast við borðið",
+        # ---- /kvold (unlisted): the network plays the Christmas rotisserie against itself ----
+        "kvold_title": "Tauganetið spilar jóla-rotisserie",
+        "kvold_desc": "Nerva’s Cube — allir á móti öllum, best af þremur",
+        "kvold_share": "Horfðu á netið spila öll átta deckin úr draftinu, spil fyrir spil.",
+        "kvold_share_match": "Tauganetið spilar báðar hliðar. Horfðu á, spil fyrir spil.",
+        "kvold_intro": "Tauganetið valdi 40 spila deck úr hverju pooli í jóla-rotisserie-draftinu og spilaði svo þrjú "
+        "kvöld við sjálft sig. Á hverju kvöldi mætast öll deckin einu sinni og netið skiptir inn spilum úr "
+        "sideboardinu eftir fyrsta leik. Áður hafði það æft sig í rúmum fimm milljónum leikja með þessum átta deckum.",
+        "kvold_watch": "Smelltu á úrslit til að horfa á viðureignina, spil fyrir spil. Þú sérð á spilin hjá báðum og "
+        "línurit sýnir jafnóðum hvernig netið metur sigurlíkurnar. Textinn í viðureignunum er á ensku, eins og spilin.",
+        "kvold_nights": "Kvöld",
+        "kvold_night_n": "Kvöld {n}",
+        "kvold_results": "Úrslit",
+        "kvold_results_note": "Lestu töfluna frá vinstri: 2–1 þýðir að deckið vinstra megin vann tvo leiki og tapaði "
+        "einum gegn deckinu fyrir ofan. Unnar viðureignir eru gylltar. Tölurnar eru sætin í draftinu.",
+        "kvold_places": "Lokastaða",
+        "kvold_col_deck": "Deck",
+        "kvold_col_matches": "Viðureignir",
+        "kvold_col_games": "Leikir",
+        "kvold_luck": "Heppni ræður miklu á einu kvöldi, svo hér eru þrjú.",
         # ---- site chrome ----
         "brand": "MtG Kubbur",
         "tagline": "Magic: The Gathering Cube Drafts á Íslandi",

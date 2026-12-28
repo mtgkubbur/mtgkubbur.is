@@ -1,0 +1,88 @@
+{% extends "base.html" %} {% block title %}{{ S.kvold_title }} — {{ S.brand }}{% endblock %}
+
+{% block head %}
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:title" content="{{ S.kvold_title }}" />
+<meta property="og:description" content="{{ S.kvold_share }}" />
+<meta property="og:type" content="website" />
+<style>
+  .kv { max-width: 1160px; margin: 0 auto; }
+  .kv-text { max-width: 680px; display: grid; gap: 0.75rem; }
+  .kv-nights { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+  .kv-nights a { padding: 0.5rem 1.1rem; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: var(--surface-card); color: var(--text-body); font-weight: 600; text-decoration: none; }
+  .kv-nights a:hover { border-color: var(--gold-line); }
+  .kv-nights a[aria-current] { background: var(--gold-soft); border-color: var(--mtg-gold); color: var(--text-primary); }
+  .kv-two { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .kv h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; color: var(--text-primary); margin: 0 0 0.6rem; }
+  .kv-note { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.75rem; }
+  .kv table { width: 100%; font-variant-numeric: tabular-nums; }
+  .kv-grid { border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+  .kv-grid th { font-weight: 500; font-size: 0.8rem; color: var(--text-muted); text-align: left; padding: 0 4px 2px 0; }
+  .kv-grid thead th { text-align: center; padding: 0 0 4px; line-height: 1.2; font-size: 0.74rem; vertical-align: bottom; }
+  .kv-grid th:first-child { width: 178px; }
+  .kv-grid tbody th { font-size: 0.9rem; color: var(--text-primary); }
+  .kv-seat { color: var(--text-muted); font-weight: 400; }
+  .kv-name { display: grid; grid-template-columns: 1.2em minmax(0, 1fr); line-height: 1.25; }
+  .kv-grid td { padding: 0; height: 46px; }
+  .kv-grid td a { display: flex; align-items: center; justify-content: center; height: 100%; border: 1px solid var(--border-default); border-radius: 6px; background: var(--surface-card); color: var(--text-muted); text-decoration: none; white-space: nowrap; }
+  .kv-grid td a.won { background: rgba(201, 168, 76, 0.26); border-color: var(--mtg-gold); color: var(--text-primary); font-weight: 700; }
+  .kv-grid td a:hover, .kv-grid td a:focus-visible { outline: 2px solid var(--mtg-gold); outline-offset: 1px; }
+  .kv-grid td.self { background: var(--surface-soft); border-radius: 6px; }
+  .kv-places { border-collapse: collapse; }
+  .kv-places th { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+  .kv-places th, .kv-places td { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--border-default); text-align: right; white-space: nowrap; }
+  .kv-places th:nth-child(2), .kv-places td:nth-child(2) { text-align: left; white-space: normal; color: var(--text-primary); width: 99%; }
+  .kv-places tbody tr:first-child td:nth-child(2) { font-weight: 700; }
+  .kv-short { display: none; }
+  @media (max-width: 1100px) { .kv-two { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+  @media (max-width: 640px) {
+    .kv-grid { border-spacing: 2px; }
+    .kv-grid th:first-child { width: 84px; }
+    .kv-grid tbody th { font-size: 0.78rem; line-height: 1.2; }
+    .kv-grid td { height: 44px; }
+    .kv-grid td a { font-size: 0.8rem; }
+    .kv-grid thead .kv-short, .kv-long { display: none; }
+    .kv-grid tbody .kv-short { display: inline; }
+  }
+</style>
+{% endblock %}
+
+{% block content %} {% include "components/page_header.html" %}
+<div class="kv">
+  <div class="kv-text">
+    <p>{{ S.kvold_intro }}</p>
+    <p>{{ S.kvold_watch }}</p>
+  </div>
+  <nav class="kv-nights" aria-label="{{ S.kvold_nights }}">
+    {% for n in numbers %}<a href="/kvold/{{ n }}"{% if n == night %} aria-current="page"{% endif %}>{{ S.kvold_night_n.format(n=n) }}</a>{% endfor %}
+  </nav>
+  <div class="kv-two">
+    <section>
+      <h2>{{ S.kvold_results }}</h2>
+      <table class="kv-grid">
+        <thead><tr><th></th>{% for c in range(1, 9) %}<th scope="col" title="{{ decks[c] }}"><span class="kv-seat">{{ c }}</span><span class="kv-long"><br />{{ short[c] }}</span></th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <th scope="row"><span class="kv-name"><span class="kv-seat">{{ row.seat }}</span><span class="kv-long">{{ decks[row.seat] }}</span><span class="kv-short">{{ short[row.seat] }}</span></span></th>
+            {% for cell in row.cells %}{% if cell %}<td><a href="{{ cell.href }}" class="{{ 'won' if cell.won else 'lost' }}" title="{{ decks[row.seat] }} {{ cell.mine }}, {{ decks[cell.column] }} {{ cell.theirs }}">{{ cell.mine }}–{{ cell.theirs }}</a></td>{% else %}<td class="self"></td>{% endif %}{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="kv-note">{{ S.kvold_results_note }}</p>
+    </section>
+    <section>
+      <h2>{{ S.kvold_places }}</h2>
+      <table class="kv-places">
+        <thead><tr><th></th><th scope="col">{{ S.kvold_col_deck }}</th><th scope="col">{{ S.kvold_col_matches }}</th><th scope="col">{{ S.kvold_col_games }}</th></tr></thead>
+        <tbody>
+          {% for p in places %}<tr><td>{{ p.place }}</td><td>{{ decks[p.deck] }}</td><td>{{ p.won }}–{{ p.lost }}</td><td>{{ p.games[0] }}–{{ p.games[1] }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="kv-note">{{ S.kvold_luck }}</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

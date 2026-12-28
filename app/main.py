@@ -11,7 +11,7 @@ from starlette.types import Scope
 
 from app import data
 from app.config import STATIC_DIR
-from app.routes import dagatal, data_api, einvigi, kubbar, methods, rankings, rotisserie, spila, throun
+from app.routes import dagatal, data_api, einvigi, kubbar, kvold, methods, rankings, rotisserie, spila, throun
 from app.templating import templates
 
 logger = logging.getLogger(__name__)
@@ -50,6 +50,7 @@ app.include_router(dagatal.router)
 app.include_router(methods.router)
 app.include_router(rotisserie.router)
 app.include_router(spila.router)
+app.include_router(kvold.router)
 
 
 @app.get("/healthz")

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ S.brand }}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ S.kvold_share_match }}">
+<meta property="og:type" content="website">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+{# The match view of the learned player's own table (night.html there), on its own page. English, as the plays and the cards are. #}
+<style>
+:root { --ink: #e9e6df; --soft: #a5a196; --felt: #1f2b27; --edge: #35463f; --panel: #18211e; --go: #e0a83a; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--felt); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+h1 { font-size: 22px; margin: 0; } p { margin: 0; color: var(--soft); } a { color: inherit; }
+button, #home { font: inherit; color: var(--ink); background: #26342f; border: 1px solid var(--edge); border-radius: 6px; padding: 7px 10px; cursor: pointer; text-decoration: none; }
+button:hover, button:focus-visible, #home:hover, #home:focus-visible { border-color: var(--go); outline: 0; }
+#load { padding: 24px 16px; font-size: 16px; }
+/* The look of the table where people play the network, with both hands open. */
+:root { --low: #3987e5; --high: #d95926; --cw: clamp(44px, 11.2vh, 128px); }
+#match { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+#felt { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; padding: 8px 14px; gap: 6px; }
+.who { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; color: var(--soft); } .who strong { color: var(--ink); font-weight: 600; } .who .life { color: var(--ink); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; background: var(--low); flex: none; } .dot.high { background: var(--high); } .who u { cursor: pointer; text-underline-offset: 3px; }
+.row { display: flex; flex-wrap: wrap; gap: 5px; align-items: flex-end; } .hand { min-height: calc(var(--cw) * .7); --w: calc(var(--cw) * .72); } .side { --w: var(--cw); display: flex; flex-direction: column; gap: 5px; min-height: 0; overflow: auto; padding: 3px; } .side.high > :first-child { margin-top: auto; } .side.lands-first { flex-direction: column; }
+.card { position: relative; width: var(--w); aspect-ratio: 5 / 7; border-radius: 6px; background: #0e1412 center / cover; border: 0; padding: 0; flex: none; font-size: 11px; } .card.land { --w: calc(var(--cw) * .72); }
+.side.s1 { --w: calc(var(--cw) * .82); } .side.s1 .land { --w: calc(var(--cw) * .6); } .side.s2 { --w: calc(var(--cw) * .66); } .side.s2 .land { --w: calc(var(--cw) * .5); } .side.s3 { --w: calc(var(--cw) * .52); } .side.s3 .land { --w: calc(var(--cw) * .42); } .side.s4 { --w: calc(var(--cw) * .4); } .side.s4 .land { --w: calc(var(--cw) * .33); }
+.card span { position: absolute; inset: auto 0 0 0; padding: 1px 4px; font-size: 11px; background: #000b; border-radius: 0 0 6px 6px; text-align: right; } .card em { position: absolute; inset: 0 0 auto 0; padding: 1px 4px; font-size: 10px; font-style: normal; background: #000b; border-radius: 6px 6px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.card i { position: absolute; top: 3px; right: 3px; min-width: 20px; padding: 0 4px; border-radius: 9px; background: #000d; font: 600 12px/18px system-ui, sans-serif; text-align: center; }
+.tapped { opacity: .55; transform: rotate(5deg); } .fresh { box-shadow: 0 0 0 3px var(--go); } .attacking { box-shadow: 0 0 0 3px #d8573f; } .blocking { box-shadow: 0 0 0 3px #5f9ddb; }
+#pile { min-height: 32px; padding: 6px 10px; border-block: 1px solid var(--edge); color: var(--soft); max-height: 96px; overflow: auto; } #pile b { color: var(--ink); } #pile .dot { width: 8px; height: 8px; }
+#book { background: var(--panel); border-left: 1px solid var(--edge); padding: 12px; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 10px; min-height: 0; }
+#book h1 { font-size: 17px; } #games { display: flex; gap: 6px; } #games button { flex: 1; padding: 6px 4px; } #games button[aria-pressed=true] { border-color: var(--go); background: #33402f; } #home { display: inline-flex; align-items: center; margin-bottom: 8px; }
+#line { position: relative; } #line svg { display: block; width: 100%; height: 74px; touch-action: none; cursor: pointer; } #odds { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; } #odds b { color: var(--ink); } #what { font-size: 12px; margin-top: 2px; }
+#tip { position: absolute; top: 24px; padding: 4px 8px; background: #0e1412; border: 1px solid var(--edge); border-radius: 6px; font-size: 12px; pointer-events: none; white-space: nowrap; z-index: 2; }
+#log { overflow: auto; font-size: 13px; display: flex; flex-direction: column; gap: 1px; min-height: 0; } #log .turn { color: var(--go); font-size: 12px; margin-top: 6px; } #log button { all: unset; cursor: pointer; padding: 2px 6px; border-radius: 5px; color: var(--soft); display: block; } #log button:hover, #log button:focus-visible { background: #26342f; } #log button[aria-current=true] { background: #33402f; color: var(--ink); }
+.play b { font-weight: 600; } .play { display: flex; align-items: baseline; } .play .dot { width: 8px; height: 8px; } #log .note { color: var(--soft); padding: 2px 6px; }
+#end { border-top: 1px solid var(--edge); padding-top: 8px; margin-top: 8px; color: var(--ink); display: grid; gap: 6px; } #end button { color: var(--ink); background: #26342f; padding: 7px 9px; }
+#keys { display: grid; grid-template-columns: 1fr 1.3fr 1.3fr 1.3fr; gap: 6px; } #keys button { min-height: 44px; touch-action: manipulation; padding: 4px; } #keys .go { background: var(--go); color: #1b1503; border-color: var(--go); font-weight: 600; } #keys button:disabled { opacity: .4; cursor: default; } #now { display: none; }
+#big { position: fixed; right: 376px; bottom: 12px; width: 300px; border-radius: 14px; pointer-events: none; display: none; box-shadow: 0 10px 40px #000a; z-index: 4; }
+#heap { position: fixed; inset: 60px 380px auto 30px; max-height: 70vh; overflow: auto; padding: 14px; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; z-index: 3; cursor: pointer; --w: 92px; } #heap p { margin-bottom: 8px; color: var(--ink); }
+@media (max-width: 800px) {
+  :root { --cw: 50px; }
+  #match { height: auto; min-height: 100dvh; display: flex; flex-wrap: wrap; align-content: flex-start; padding-bottom: 168px; } #match > *, #book > * { flex: 0 0 100%; min-width: 0; } #book { display: contents; }
+  #book > header { order: -3; flex: 1 1 0; padding: 6px 0 0 8px; } #book > header > div { display: none; } #home { min-height: 40px; padding: 4px 10px; margin: 0; white-space: nowrap; }
+  #games { order: -2; flex: 0 0 auto; padding: 6px 8px 0; } #games button { min-height: 40px; min-width: 66px; font-size: 13px; } #line { order: -1; padding: 5px 8px 0; } #line svg { height: 40px; } #what { display: none; } #tip { display: none; }
+  #felt { display: grid; grid-template-rows: none; padding: 3px 8px; gap: 3px; } .side { overflow: visible; min-height: 52px; flex-flow: row wrap; gap: 4px 12px; align-items: flex-end; } .side.high > :first-child { margin-top: 0; } .row { gap: 3px; } .hand { min-height: 50px; }
+  .who { gap: 0 10px; font-size: 13px; line-height: 1.3; } .who .life { font-size: 18px; } .who u { padding: 3px 0; } .count { display: none; } #pile { min-height: 0; padding: 3px 4px; font-size: 13px; max-height: 60px; } .card span { font-size: 10px; padding: 0 2px; }
+  #log { padding: 8px; border-top: 1px solid var(--edge); }
+  #end { order: -1; border-top: 0; margin: 0 0 8px; padding: 0; }
+  #bar { position: fixed; inset: auto 0 0 0; background: var(--panel); border-top: 1px solid var(--edge); padding: 6px 8px max(8px, env(safe-area-inset-bottom)); z-index: 2; } #now { display: block; height: 88px; overflow: auto; margin-bottom: 6px; font-size: 14px; line-height: 1.3; } #now .turn { color: var(--go); font-size: 12px; }
+  #big { inset: 8% auto auto 50%; transform: translateX(-50%); width: min(300px, 80vw); } #heap { inset: 60px 10px auto 10px; --w: 74px; }
+}
+</style>
+</head>
+<body>
+<p id="load">Loading the match…</p>
+<div id="match" hidden>
+  <main id="felt"><div><div class="who" id="who1"></div><div class="row hand" id="hand1"></div></div><div class="side high" id="side1"></div><div id="pile"></div><div class="side" id="side0"></div><div><div class="row hand" id="hand0"></div><div class="who" id="who0"></div></div></main>
+  <aside id="book">
+    <header><a id="home" href="{{ home_url }}">← All matches</a><div><h1 id="title"></h1><p id="score"></p></div></header>
+    <div id="games"></div>
+    <div id="line"><div id="odds"></div><div id="svg"></div><p id="what">Chance of winning, as the network sees it</p><div id="tip" hidden></div></div>
+    <div id="log"></div>
+    <div id="bar"><div id="now"></div><div id="keys"><button type="button" id="back">Back</button><button type="button" id="next" class="go">Next</button><button type="button" id="turn">Next turn</button><button type="button" id="run">Play on</button></div></div>
+  </aside>
+</div>
+<div id="heap" hidden></div>
+<img id="big" alt="">
+<script type="application/json" id="about">{{ match | tojson }}</script>
+<script>
+const $ = id => document.getElementById(id), make = (tag, set = {}, ...kids) => { const el = Object.assign(document.createElement(tag), set); el.append(...kids); return el; };
+// Decks by seat: a long name, and a short one that the plays use too. Never a person's name.
+const ABOUT = JSON.parse($("about").textContent), SHORT = ABOUT.short, long = n => ABOUT.decks[n];
+// `low` is the side that sits below: the first deck of the address. Everything of side `low` comes first in what `flip` gives.
+let told = null, low = 0, game = 0, at = 0, timer = 0;
+const flip = x => low ? [x[1], x[0]] : x, G = () => told.games[game], F = () => G().frames[at], seatOf = side => told.seats[side], name = side => SHORT[seatOf(side)];
+const dot = side => make("span", {className: "dot" + (side === low ? "" : " high")}), pct = x => `${Math.round(100 * x)}%`;
+const STEPS = {Untap: "untap", Upkeep: "upkeep", Draw: "draw", Main: "first main phase", BeginningOfCombat: "start of combat", DeclareAttackers: "attackers", DeclareBlockers: "blockers", FirstStrikeCombatDamage: "first strike damage", CombatDamage: "combat damage", EndOfCombat: "end of combat", PostcombatMain: "second main phase", End: "end step", Cleanup: "clean-up"};
+function zoom(el, url) {
+  if (!url) return;
+  const show = on => { $("big").style.display = on ? "block" : "none"; if (on) $("big").src = url; };
+  el.onpointerenter = e => e.pointerType === "mouse" && show(true); el.onpointerleave = e => e.pointerType === "mouse" && show(false);
+  el.addEventListener("click", e => { if (matchMedia("(hover: none), (max-width: 800px)").matches) { e.stopPropagation(); show($("big").style.display !== "block" || $("big").src !== url); } });
+}
+addEventListener("click", () => { $("big").style.display = "none"; });
+// Pictures: small ones on a phone. One that doesn't come gives way to the card's name.
+const phone = matchMedia("(max-width: 800px)"), asked = new Set(), bad = new Set();
+const picture = n => { const url = told.pictures[n]; return url && phone.matches ? url.replace("/normal/", "/small/") : url; };
+function load(url) {
+  if (!url || asked.has(url)) return;
+  asked.add(url);
+  const img = new Image(); img.onerror = () => { bad.add(url); draw(); }; img.src = url;
+}
+// Those of the next plays are fetched ahead, so that no card comes to the table without its face.
+const ahead = () => { for (const f of G().frames.slice(at + 1, at + 9)) for (const n of [...f.hand.flat(), ...f.board.flat().map(q => q.name)]) load(picture(n)); };
+function face(n, more = "") {
+  const url = picture(n), el = make("div", {className: `card ${more}`, title: n});
+  el.dataset.name = n;
+  load(url);
+  if (url && !bad.has(url)) { el.style.backgroundImage = `url("${url}")`; zoom(el, told.pictures[n]); } else el.append(make("em", {textContent: n}));
+  return el;
+}
+function stands(q, many, fresh) {
+  const el = face(q.name, [q.land && "land", q.tapped && "tapped", fresh.has(q.name) && "fresh", q.attacking && "attacking", q.blocking != null && "blocking"].filter(Boolean).join(" "));
+  const marks = Object.entries(q.counters || {}).map(([k, n]) => k === "+1/+1" ? "" : `${n} ${k === "minus_one_minus_one" ? "−1/−1" : k.replaceAll("_", " ")}`).filter(Boolean);
+  const words = [marks.join(", "), q.body && q.body + (q.damage ? ` (${q.damage} damage)` : "")].filter(Boolean).join(" · ");
+  if (words) el.append(make("span", {textContent: words}));
+  if (many > 1) el.append(make("i", {textContent: `×${many}`}));
+  el.dataset.ids = many;
+  return el;
+}
+// Permanents that look the same in every way lie on one another, with their number.
+function heaps(all) {
+  const by = new Map();
+  for (const q of all) { const k = JSON.stringify({...q, id: 0}); by.set(k, [q, (by.get(k)?.[1] || 0) + 1]); }
+  return [...by.values()];
+}
+function side(id, all, fresh, high) {
+  const rows = [all.filter(q => !q.land), all.filter(q => q.land)].map(r => make("div", {className: "row"}, ...heaps(r).map(([q, n]) => stands(q, n, fresh))));
+  if (high) rows.reverse();
+  const el = $(id); el.replaceChildren(...rows);
+  // A full board gets smaller cards, so that all of it can be seen at once.
+  for (const size of ["", "s1", "s2", "s3", "s4"]) { el.classList.remove("s1", "s2", "s3", "s4"); if (size) el.classList.add(size); if (matchMedia("(max-width: 800px)").matches ? el.scrollHeight <= 134 : el.scrollHeight <= el.clientHeight + 1) break; }
+}
+function who(id, f, s) {
+  const heap = (zone, title) => { const u = make("u", {textContent: `${f[zone][s].length} in ${title}`, onclick: e => { e.stopPropagation(); $("heap").hidden = false; $("heap").replaceChildren(make("p", {textContent: `${name(s)}: ${title} (click to close)`}), make("div", {className: "row"}, ...f[zone][s].map(n => face(n)))); }}); return u; };
+  const more = Object.entries(f.counters[s]).map(([k, n]) => `${n} ${k.replaceAll("_", " ")}`);
+  $(id).replaceChildren(make("strong", {}, dot(s), long(seatOf(s))), make("span", {className: "life", textContent: f.life[s]}), make("span", {className: "count", textContent: `${f.hand[s].length} in hand`}), make("span", {textContent: [`${f.library[s]} in library`, ...more].join(" · ")}), heap("grave", "graveyard"), ...(f.exile[s].length ? [heap("exile", "exile")] : []), ...(f.beside[s].length ? [make("span", {textContent: `with ${f.beside[s].map(n => n.split(",")[0]).join(", ")}`, title: "companion"})] : []));
+}
+const plays = f => f.did.map(d => make("div", {className: "play"}, dot(d.side), make("span", {}, ...(/^[a-z]/.test(d.text) && !/^an? |^the /.test(d.text) ? [make("b", {textContent: name(d.side)}), " "] : []), d.text)));
+const turned = t => { const f = G().frames.find(f => f.turn === t); return `Turn ${t}${f ? `, ${name(f.active)}` : ""}`; };
+function draw() {
+  const f = F(), g = G(), high = 1 - low, last = at === g.frames.length - 1, fresh = new Set(f.did.map(d => d.card).filter(Boolean));
+  who("who1", f, high); who("who0", f, low);
+  $("hand1").replaceChildren(...f.hand[high].map(n => face(n))); $("hand0").replaceChildren(...f.hand[low].map(n => face(n)));
+  $("pile").replaceChildren(...(last ? [make("b", {textContent: g.won == null ? "Nobody won this game" : `${long(seatOf(g.won))} wins game ${game + 1}`}), " · the table as it stood before the last play"] : f.stack.length ? f.stack.map((k, i) => make("div", {}, dot(k.side), i || f.stack.length < 2 ? "" : "Next: ", make("b", {textContent: k.name + (k.x ? ` with X = ${k.x}` : "")}), ` ${k.spell ? "" : k.words || ""}${k.targets.length ? " → " + k.targets.join(", ") : ""}`)) : [`${f.turn ? `Turn ${f.turn}, ${name(f.active)}: ${STEPS[f.step] || f.step}` : "Opening hands"}`]));
+  // The boards come last: how large their cards can be depends on the room that hands and stack have left them.
+  side("side1", f.board[high], fresh, true); side("side0", f.board[low], fresh);
+  $("title").textContent = `${long(seatOf(low))} against ${long(seatOf(high))}`;
+  const won = told.games.slice(0, game + (last ? 1 : 0)).map(x => x.won), count = s => won.filter(w => w === s).length;
+  $("score").textContent = `Best of three: ${count(low)}–${count(high)}${last && game === told.games.length - 1 ? ", the match is over" : ` · game ${game + 1}`}`;
+  $("games").replaceChildren(...told.games.map((x, i) => { const b = make("button", {type: "button", textContent: `Game ${i + 1}`, onclick: () => jump(i, 0)}); b.setAttribute("aria-pressed", i === game); return b; }));
+  line(); log(last);
+  const now = f.did[0]?.turn || f.turn, head = at && now ? turned(now) : "";
+  $("now").replaceChildren(make("div", {className: "turn", textContent: head || "Opening hands"}), ...(at ? plays(f) : [make("div", {textContent: begins()})])); $("now").scrollTop = 0;
+  $("back").disabled = !at && !game; $("next").disabled = last && game === told.games.length - 1; $("next").textContent = last && game < told.games.length - 1 ? `Game ${game + 2}` : "Next"; $("turn").disabled = last; $("run").textContent = timer ? "Stop" : "Play on"; $("run").disabled = $("next").disabled && !timer;
+  try { history.replaceState(null, "", `#${game + 1}/${at}`); } catch {}  // Safari allows a hundred of these in half a minute
+  clearTimeout(ahead.timer); ahead.timer = setTimeout(ahead, 60);
+}
+const listed = all => Object.entries(all).map(([c, k]) => (k > 1 ? `${k} ` : "") + c).join(", ") || "nothing";
+const begins = () => `${long(seatOf(G().began))} begins: ${G().chosen_by == null ? "by lot" : `it lost game ${game}`}.`;
+function log(last) {
+  const g = G(), out = [make("div", {className: "note", textContent: begins()})];
+  if (game) for (const s of flip([0, 1])) { const [o, i] = g.swaps[s]; out.push(make("div", {className: "note", textContent: Object.keys(o).length + Object.keys(i).length ? `${name(s)} swaps: out ${listed(o)}; in ${listed(i)}` : `${name(s)} swaps nothing`})); }
+  let turn = -1;
+  g.frames.slice(0, at + 1).forEach((f, k) => {
+    if (!k) return;
+    const lines = plays(f);
+    let part = [];
+    const put = () => { if (!part.length) return; const b = make("button", {type: "button", onclick: () => jump(game, k)}, ...part); b.setAttribute("aria-current", k === at); out.push(b); part = []; };
+    f.did.forEach((d, i) => { if (d.turn !== turn) { put(); turn = d.turn; out.push(make("div", {className: "turn", textContent: turn ? turned(turn) : "Opening hands"})); } part.push(lines[i]); });
+    put();
+  });
+  if (last) out.push(make("div", {id: "end"}, make("b", {textContent: g.won == null ? "Nobody won this game." : `${long(seatOf(g.won))} wins game ${game + 1} on turn ${g.turns}.`}), ...(g.swings.length ? [make("span", {textContent: "The turning points:"})] : []), ...g.swings.map(w => make("button", {type: "button", onclick: () => jump(game, w.from)}, make("div", {className: "play"}, dot(w.side), make("span", {textContent: `Turn ${w.turn}: ${w.words}. ${name(w.side)} from ${pct(w.before)} to ${pct(w.after)}`}))))));
+  $("log").replaceChildren(...out); if (!matchMedia("(max-width: 800px)").matches) $("log").scrollTop = 1e9;
+}
+// The chance of winning over the game, seen from the side below: up is good for it. The whole line is faint, what has been played is bright.
+const chance = f => low ? 1 - f.win : f.win;
+function line() {
+  const fr = G().frames, W = 336, H = 74, top = 4, h = H - 8, x = k => 4 + (W - 8) * k / Math.max(1, fr.length - 1), y = p => top + h * (1 - p), svg = (tag, set) => { const el = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.entries(set).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
+  const path = to => fr.slice(0, to + 1).map((f, k) => `${k ? "L" : "M"}${x(k).toFixed(1)} ${y(chance(f)).toFixed(1)}`).join(""), root = svg("svg", {viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", role: "img", "aria-label": `Chance of winning over the game, now ${pct(chance(F()))} for ${name(low)}`});
+  const still = {"vector-effect": "non-scaling-stroke", fill: "none", "stroke-linejoin": "round"};
+  root.append(svg("line", {x1: 4, x2: W - 4, y1: y(.5), y2: y(.5), stroke: "#35463f", ...still}), svg("path", {d: path(fr.length - 1), stroke: "#6d756c", "stroke-width": 1.5, ...still}), svg("path", {d: path(at), stroke: "#e9e6df", "stroke-width": 2, ...still}), svg("line", {x1: x(at), x2: x(at), y1: 0, y2: H, stroke: "#e0a83a", "stroke-width": 1.5, ...still}));
+  $("svg").replaceChildren(root);
+  $("odds").replaceChildren(make("span", {}, dot(low), `${name(low)} `, make("b", {textContent: pct(chance(F()))})), make("span", {}, `${name(1 - low)} `, make("b", {textContent: pct(1 - chance(F()))}), " ", Object.assign(dot(1 - low), {style: "margin: 0 0 0 5px"})));
+  // Turning points: rings in the page's own size, for the drawing is stretched.
+  $("svg").style.position = "relative";
+  for (const w of G().swings) $("svg").append(make("span", {className: "ring", title: `Turn ${w.turn}: ${w.words}`, style: `position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px var(--panel);background:var(--${w.side === low ? "low" : "high"});left:${100 * x(w.frame) / W}%;top:${100 * y(chance(fr[w.frame])) / H}%`}));
+  const k = e => { const b = root.getBoundingClientRect(); return Math.max(0, Math.min(fr.length - 1, Math.round(((e.clientX - b.left) / b.width * W - 4) / (W - 8) * (fr.length - 1)))); };
+  root.onclick = e => jump(game, k(e));
+  root.onpointermove = e => { if (e.pointerType !== "mouse") return; const i = k(e), b = root.getBoundingClientRect(); $("tip").hidden = false; $("tip").textContent = `Turn ${fr[i].turn}: ${name(low)} ${pct(chance(fr[i]))}`; const wide = $("tip").offsetWidth; $("tip").style.left = `${Math.max(0, Math.min(b.width - wide, e.clientX - b.left - wide / 2))}px`; };
+  root.onpointerleave = () => $("tip").hidden = true;
+}
+const halt = () => { clearInterval(timer); timer = 0; };
+function go(g, k) { game = g; at = Math.max(0, Math.min(k, told.games[g].frames.length - 1)); $("heap").hidden = true; $("big").style.display = "none"; draw(); }
+const jump = (g, k) => { halt(); go(g, k); };
+const step = () => at < G().frames.length - 1 ? go(game, at + 1) : game < told.games.length - 1 && go(game + 1, 0);
+$("next").onclick = () => { halt(); step(); };
+$("back").onclick = () => { halt(); at ? go(game, at - 1) : game && go(game - 1, told.games[game - 1].frames.length - 1); };
+$("turn").onclick = () => { halt(); const now = F().turn, k = G().frames.findIndex((f, i) => i > at && f.turn > now); go(game, k < 0 ? G().frames.length - 1 : k); };
+$("run").onclick = () => { if (timer) { halt(); return draw(); } timer = setInterval(() => { if (at === G().frames.length - 1 && game === told.games.length - 1) { halt(); return draw(); } step(); }, 2000); step(); };
+$("heap").onclick = () => $("heap").hidden = true;
+addEventListener("keydown", e => {
+  if (!told || e.metaKey || e.ctrlKey || e.altKey) return;
+  const press = {ArrowRight: "next", ArrowLeft: "back", ArrowDown: "turn", " ": "run"}[e.key];
+  if (e.key === "Escape") $("heap").hidden = true;
+  if (press) { e.preventDefault(); if (!$(press).disabled) $(press).click(); }
+});
+addEventListener("resize", () => told && draw());
+// The address can name a moment: #GAME/PLAY.
+async function open() {
+  halt(); $("heap").hidden = true;
+  told ||= await fetch(ABOUT.url).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!told) { $("load").textContent = "This match can't be loaded right now. Try again in a while."; return; }
+  low = told.seats.indexOf(ABOUT.row);
+  $("load").hidden = true; $("match").hidden = false;
+  const m = location.hash.match(/^#(\d+)\/(\d+)$/);
+  go(Math.min(told.games.length, Math.max(1, +(m?.[1] || 1))) - 1, +(m?.[2] || 0));
+}
+addEventListener("hashchange", open);
+open();
+</script>
+</body>
+</html>
