@@ -74,6 +74,27 @@ def test_every_step_tells_something_and_none_sounds_like_the_engine(night):
             assert not re.search(r"…|\bnull\b|undefined| ors |Lose Focus with X|discards No\b", words)
 
 
+@pytest.mark.parametrize("night", sorted(nights()))
+def test_a_play_stands_beside_the_table_of_its_own_turn(night):
+    """The lands that paid for a spell must be seen tapped: a table from a later turn has them untapped again."""
+    for pair in PAIRS:
+        for n, g in enumerate(told(night, pair)["games"], 1):
+            for k, f in enumerate(g["frames"]):
+                turns = {d["turn"] for d in f["did"]} - {0}  # the opening hands are kept before turn 1
+                assert turns <= {f["turn"]}, f"{pair}, game {n}, play {k}"
+            last, loser = g["frames"][-1], 1 - g["won"]
+            assert last["final"] and (last["life"][loser] <= 0 or not last["library"][loser]), f"{pair}, game {n}"
+
+
+def test_supreme_verdict_is_paid_with_lands_and_mana_drain_pays_only_the_rest():
+    """Seen by a visitor: the lands looked untapped, as if two colourless mana had paid for {1}{W}{W}{U}."""
+    frames = told(1, "2-3")["games"][1]["frames"]
+    k = next(k for k, f in enumerate(frames) if any(d["text"].startswith("casts Supreme Verdict") for d in f["did"]))
+    assert frames[k - 1]["mana"][1] == [0, 0, 0, 0, 0, 2]
+    lands = [[bool(q.get("tapped")) for q in f["board"][1] if q.get("land")] for f in frames[k - 1 : k + 1]]
+    assert lands == [[False] * 3, [True] * 3]
+
+
 def test_nothing_of_the_workshop_is_in_the_files():
     text = (NIGHTS_DIR / "nights.json").read_text(encoding="utf-8")
     text += "".join(json.dumps(told(n, p)) for n in nights() for p in PAIRS)

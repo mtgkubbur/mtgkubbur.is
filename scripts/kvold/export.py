@@ -345,7 +345,7 @@ def mended(game, names, cards):
                 fixes["resolves first"] += 1
         aimed = {k["id"] for k in f["stack"] if k["targets"] or k["id"] in aimed}
     last, won = frames[-1], game["won"]
-    if last["did"][-1]["text"] == "wins the game":
+    if last["did"][-1]["text"] == "wins the game" and not last.get("final"):  # else the last board says how it ended
         attackers = [q for q in last["board"][won] if q.get("attacking")]
         blocked = {q.get("blocking") for q in last["board"][1 - won]}
         free = sum(int(q["body"].split("/")[0]) for q in attackers if q["id"] not in blocked)

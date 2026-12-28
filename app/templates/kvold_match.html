@@ -23,7 +23,7 @@ button:hover, button:focus-visible, #home:hover, #home:focus-visible { border-co
 #match { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
 #felt { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; padding: 8px 14px; gap: 6px; }
 .who { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; color: var(--soft); } .who strong { color: var(--ink); font-weight: 600; } .who .life { color: var(--ink); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; background: var(--low); flex: none; } .dot.high { background: var(--high); } .who u { cursor: pointer; text-underline-offset: 3px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; background: var(--low); flex: none; } .dot.high { background: var(--high); } .who u { cursor: pointer; text-underline-offset: 3px; } .who .mana { color: var(--go); }
 .row { display: flex; flex-wrap: wrap; gap: 5px; align-items: flex-end; } .hand { min-height: calc(var(--cw) * .7); --w: calc(var(--cw) * .72); } .side { --w: var(--cw); display: flex; flex-direction: column; gap: 5px; min-height: 0; overflow: auto; padding: 3px; } .side.high > :first-child { margin-top: auto; } .side.lands-first { flex-direction: column; }
 .card { position: relative; width: var(--w); aspect-ratio: 5 / 7; border-radius: 6px; background: #0e1412 center / cover; border: 0; padding: 0; flex: none; font-size: 11px; } .card.land { --w: calc(var(--cw) * .72); }
 .side.s1 { --w: calc(var(--cw) * .82); } .side.s1 .land { --w: calc(var(--cw) * .6); } .side.s2 { --w: calc(var(--cw) * .66); } .side.s2 .land { --w: calc(var(--cw) * .5); } .side.s3 { --w: calc(var(--cw) * .52); } .side.s3 .land { --w: calc(var(--cw) * .42); } .side.s4 { --w: calc(var(--cw) * .4); } .side.s4 .land { --w: calc(var(--cw) * .33); }
@@ -78,7 +78,8 @@ const ABOUT = JSON.parse($("about").textContent), SHORT = ABOUT.short, long = n 
 let told = null, low = 0, game = 0, at = 0, timer = 0;
 const flip = x => low ? [x[1], x[0]] : x, G = () => told.games[game], F = () => G().frames[at], seatOf = side => told.seats[side], name = side => SHORT[seatOf(side)];
 const dot = side => make("span", {className: "dot" + (side === low ? "" : " high")}), pct = x => `${Math.round(100 * x)}%`;
-const STEPS = {Untap: "untap", Upkeep: "upkeep", Draw: "draw", Main: "first main phase", BeginningOfCombat: "start of combat", DeclareAttackers: "attackers", DeclareBlockers: "blockers", FirstStrikeCombatDamage: "first strike damage", CombatDamage: "combat damage", EndOfCombat: "end of combat", PostcombatMain: "second main phase", End: "end step", Cleanup: "clean-up"};
+const COLOURS = ["white", "blue", "black", "red", "green", "colourless"];
+const STEPS = {Untap: "untap", Upkeep: "upkeep", Draw: "draw", Main: "first main phase", BeginningOfCombat: "start of combat", DeclareAttackers: "attackers", DeclareBlockers: "blockers", FirstStrikeCombatDamage: "first strike damage", CombatDamage: "combat damage", EndOfCombat: "end of combat", PostcombatMain: "second main phase", End: "end step", Cleanup: "end of the turn"};
 function zoom(el, url) {
   if (!url) return;
   const show = on => { $("big").style.display = on ? "block" : "none"; if (on) $("big").src = url; };
@@ -128,7 +129,7 @@ function side(id, all, fresh, high) {
 function who(id, f, s) {
   const heap = (zone, title) => { const u = make("u", {textContent: `${f[zone][s].length} in ${title}`, onclick: e => { e.stopPropagation(); $("heap").hidden = false; $("heap").replaceChildren(make("p", {textContent: `${name(s)}: ${title} (click to close)`}), make("div", {className: "row"}, ...f[zone][s].map(n => face(n)))); }}); return u; };
   const more = Object.entries(f.counters[s]).map(([k, n]) => `${n} ${k.replaceAll("_", " ")}`);
-  $(id).replaceChildren(make("strong", {}, dot(s), long(seatOf(s))), make("span", {className: "life", textContent: f.life[s]}), make("span", {className: "count", textContent: `${f.hand[s].length} in hand`}), make("span", {textContent: [`${f.library[s]} in library`, ...more].join(" · ")}), heap("grave", "graveyard"), ...(f.exile[s].length ? [heap("exile", "exile")] : []), ...(f.beside[s].length ? [make("span", {textContent: `with ${f.beside[s].map(n => n.split(",")[0]).join(", ")}`, title: "companion"})] : []));
+  $(id).replaceChildren(make("strong", {}, dot(s), long(seatOf(s))), make("span", {className: "life", textContent: f.life[s]}), make("span", {className: "count", textContent: `${f.hand[s].length} in hand`}), make("span", {textContent: [`${f.library[s]} in library`, ...more].join(" · ")}), ...(f.mana?.[s].some(Boolean) ? [make("span", {className: "mana", textContent: `${f.mana[s].map((n, i) => n && `${n} ${COLOURS[i]}`).filter(Boolean).join(", ")} mana in the pool`})] : []), heap("grave", "graveyard"), ...(f.exile[s].length ? [heap("exile", "exile")] : []), ...(f.beside[s].length ? [make("span", {textContent: `with ${f.beside[s].map(n => n.split(",")[0]).join(", ")}`, title: "companion"})] : []));
 }
 const plays = f => f.did.map(d => make("div", {className: "play"}, dot(d.side), make("span", {}, ...(/^[a-z]/.test(d.text) && !/^an? |^the /.test(d.text) ? [make("b", {textContent: name(d.side)}), " "] : []), d.text)));
 const turned = t => { const f = G().frames.find(f => f.turn === t); return `Turn ${t}${f ? `, ${name(f.active)}` : ""}`; };
@@ -136,7 +137,7 @@ function draw() {
   const f = F(), g = G(), high = 1 - low, last = at === g.frames.length - 1, fresh = new Set(f.did.map(d => d.card).filter(Boolean));
   who("who1", f, high); who("who0", f, low);
   $("hand1").replaceChildren(...f.hand[high].map(n => face(n))); $("hand0").replaceChildren(...f.hand[low].map(n => face(n)));
-  $("pile").replaceChildren(...(last ? [make("b", {textContent: g.won == null ? "Nobody won this game" : `${long(seatOf(g.won))} wins game ${game + 1}`}), " · the table as it stood before the last play"] : f.stack.length ? f.stack.map((k, i) => make("div", {}, dot(k.side), i || f.stack.length < 2 ? "" : "Next: ", make("b", {textContent: k.name + (k.x ? ` with X = ${k.x}` : "")}), ` ${k.spell ? "" : k.words || ""}${k.targets.length ? " → " + k.targets.join(", ") : ""}`)) : [`${f.turn ? `Turn ${f.turn}, ${name(f.active)}: ${STEPS[f.step] || f.step}` : "Opening hands"}`]));
+  $("pile").replaceChildren(...(last ? [make("b", {textContent: g.won == null ? "Nobody won this game" : `${long(seatOf(g.won))} wins game ${game + 1}`}), g.frames[at].final ? "" : " · the table as it stood before the last play"] : f.stack.length ? f.stack.map((k, i) => make("div", {}, dot(k.side), i || f.stack.length < 2 ? "" : "Next: ", make("b", {textContent: k.name + (k.x ? ` with X = ${k.x}` : "")}), ` ${k.spell ? "" : k.words || ""}${k.targets.length ? " → " + k.targets.join(", ") : ""}`)) : [`${f.turn ? `Turn ${f.turn}, ${name(f.active)}: ${STEPS[f.step] || f.step}` : "Opening hands"}`]));
   // The boards come last: how large their cards can be depends on the room that hands and stack have left them.
   side("side1", f.board[high], fresh, true); side("side0", f.board[low], fresh);
   $("title").textContent = `${long(seatOf(low))} against ${long(seatOf(high))}`;
